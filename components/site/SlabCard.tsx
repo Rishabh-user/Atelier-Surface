@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 
-import SlabSwatch from "@/components/site/SlabSwatch";
+import SlabVisual from "@/components/site/SlabVisual";
 import { Badge } from "@/components/ui/badge";
 import type { Design } from "@/content/designs";
 
@@ -10,7 +10,7 @@ export default function SlabCard({ d }: { d: Design }) {
     <Link href={d.href} className="group block">
       <div className="relative aspect-[5/7] overflow-hidden bg-sand">
         <div className="size-full transition-transform duration-[900ms] ease-out group-hover:scale-[1.05]">
-          <SlabSwatch id={d.slug} palette={d.palette} solid={d.look === "Color"} />
+          <SlabVisual id={d.slug} image={d.image} palette={d.palette} look={d.look} alt={`${d.name} porcelain slab`} />
         </div>
         <div className="absolute left-3 top-3 flex flex-wrap gap-1.5">
           {d.codes.map((c) => (

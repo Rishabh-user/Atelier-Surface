@@ -4,7 +4,7 @@ import { ArrowRight } from "lucide-react";
 
 import CtaBand from "@/components/site/CtaBand";
 import PageHero from "@/components/site/PageHero";
-import SlabSwatch from "@/components/site/SlabSwatch";
+import SlabVisual from "@/components/site/SlabVisual";
 import { basisCopy, designs, parts, type BasisTag } from "@/content/designs";
 
 export const metadata: Metadata = {
@@ -79,7 +79,7 @@ export default function DesignOriginsPage() {
                     >
                       <div className="aspect-[3/4] overflow-hidden">
                         <div className="size-full transition-transform duration-700 group-hover:scale-110">
-                          <SlabSwatch id={`o-${d.slug}`} palette={d.palette} solid={d.look === "Color"} />
+                          <SlabVisual id={`o-${d.slug}`} image={d.image} palette={d.palette} look={d.look} alt={`${d.name} porcelain slab`} sizes="110px" />
                         </div>
                       </div>
                       <div className="flex flex-col justify-center p-5">

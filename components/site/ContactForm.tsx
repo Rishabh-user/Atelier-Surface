@@ -10,6 +10,7 @@ import { cn } from "@/lib/utils";
 
 const topics = [
   { id: "samples", label: "Request samples" },
+  { id: "quote", label: "Project quote" },
   { id: "trade", label: "Trade account / pricing" },
   { id: "visit", label: "Plan a slab-yard visit" },
   { id: "other", label: "Something else" },
@@ -39,7 +40,14 @@ export default function ContactForm() {
     if (get("company")) lines.push(`Company: ${get("company")}`);
     lines.push(`Role: ${get("role")}`, `Email: ${get("email")}`);
     if (get("phone")) lines.push(`Phone: ${get("phone")}`);
-    if (get("designs")) lines.push(`Designs of interest: ${get("designs")}`);
+    if (t === "quote") {
+      if (get("location")) lines.push(`Project city / ZIP: ${get("location")}`);
+      if (get("timing")) lines.push(`Target installation date: ${get("timing")}`);
+      if (get("application")) lines.push(`Application: ${get("application")}`);
+      if (get("count")) lines.push(`Estimated slab count: ${get("count")}`);
+      if (get("help")) lines.push(`Looking for: ${get("help")}`);
+    }
+    if (get("designs")) lines.push(`Designs / finish / article number: ${get("designs")}`);
     lines.push("", get("message"));
     const body = lines.join("\n");
     window.location.href = `mailto:${contact.email}?subject=${encodeURIComponent(`Florim Stone: ${label}`)}&body=${encodeURIComponent(body)}`;
@@ -93,12 +101,40 @@ export default function ContactForm() {
             ))}
           </select>
         </label>
+        {t === "quote" && (
+          <>
+            <label className="block">
+              <span className="eyebrow mb-2 block text-sage">Project city / ZIP</span>
+              <input name="location" className={field} />
+            </label>
+            <label className="block">
+              <span className="eyebrow mb-2 block text-sage">Target installation date</span>
+              <input name="timing" placeholder="e.g. March 2027" className={field} />
+            </label>
+            <label className="block">
+              <span className="eyebrow mb-2 block text-sage">Application</span>
+              <input name="application" placeholder="Countertop, backsplash, vanity, etc." className={field} />
+            </label>
+            <label className="block">
+              <span className="eyebrow mb-2 block text-sage">Estimated slab count, if known</span>
+              <input name="count" className={field} />
+            </label>
+            <label className="block sm:col-span-2">
+              <span className="eyebrow mb-2 block text-sage">I am looking for</span>
+              <select name="help" defaultValue="Quote" className={field}>
+                {["Quote", "Samples", "Slab-yard visit"].map((r) => (
+                  <option key={r}>{r}</option>
+                ))}
+              </select>
+            </label>
+          </>
+        )}
         <label className="block sm:col-span-2">
           <span className="eyebrow mb-2 block text-sage">Designs of interest</span>
-          <input name="designs" defaultValue={design} placeholder="e.g. Verde Alpi, Eternal Gold A" className={field} />
+          <input name="designs" defaultValue={design} placeholder={t === "quote" ? "Design, finish or article number" : "e.g. Verde Alpi, Eternal Gold A"} className={field} />
         </label>
         <label className="block sm:col-span-2">
-          <span className="eyebrow mb-2 block text-sage">Tell us about the project</span>
+          <span className="eyebrow mb-2 block text-sage">{t === "quote" ? "Approximate dimensions / additional notes" : "Tell us about the project"}</span>
           <textarea name="message" rows={5} className={field} />
         </label>
       </div>

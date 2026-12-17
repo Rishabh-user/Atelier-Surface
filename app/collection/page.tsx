@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { Suspense } from "react";
 
 import CollectionBrowser from "@/components/site/CollectionBrowser";
 import CtaBand from "@/components/site/CtaBand";
@@ -27,10 +28,12 @@ export default function CollectionPage() {
       />
       <section className="section-pad">
         <div className="mx-auto max-w-[1440px]">
-          <CollectionBrowser />
+          <Suspense fallback={<div className="h-96" />}>
+            <CollectionBrowser />
+          </Suspense>
           <p className="mt-14 text-[12px] text-sage">
-            Swatches are illustrative until full-slab photography is added. Request physical samples for true color and
-            finish. Availability changes: contact us for current stock.
+            Slab photography courtesy of Florim. Request physical samples for true color and finish. Availability changes:
+            contact us for current stock.
           </p>
         </div>
       </section>

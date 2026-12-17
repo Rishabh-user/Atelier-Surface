@@ -40,6 +40,7 @@ export const parts = [
 export const designs = [
   {
     "slug": "verde-alpi",
+    "image": "/slabs/verde-alpi.jpg",
     "name": "Verde Alpi",
     "part": 1,
     "paletteText": "Forest green, emerald, white",
@@ -66,6 +67,7 @@ export const designs = [
   },
   {
     "slug": "bianco-lasa",
+    "image": "/slabs/bianco-lasa.jpg",
     "name": "Bianco Lasa",
     "part": 1,
     "paletteText": "White, soft beige, warm gray",
@@ -96,6 +98,7 @@ export const designs = [
   },
   {
     "slug": "marble-gray",
+    "image": "/slabs/marble-gray.jpg",
     "name": "Marble Gray",
     "part": 1,
     "paletteText": "Smoke gray, charcoal, white",
@@ -122,6 +125,7 @@ export const designs = [
   },
   {
     "slug": "eternal-gold-a",
+    "image": "/slabs/eternal-gold-a.jpg",
     "name": "Eternal Gold A",
     "part": 1,
     "paletteText": "White, warm gold, taupe, gray",
@@ -148,6 +152,7 @@ export const designs = [
   },
   {
     "slug": "eternal-gold-b",
+    "image": "/slabs/eternal-gold-b.jpg",
     "name": "Eternal Gold B",
     "part": 1,
     "paletteText": "White, warm gold, taupe, gray",
@@ -174,6 +179,7 @@ export const designs = [
   },
   {
     "slug": "apuano-oro",
+    "image": "/slabs/apuano-oro.jpg",
     "name": "Apuano Oro",
     "part": 1,
     "paletteText": "Creamy white, pale gold, light gray",
@@ -200,6 +206,7 @@ export const designs = [
   },
   {
     "slug": "marble-capraia",
+    "image": "/slabs/marble-capraia.jpg",
     "name": "Marble Capraia",
     "part": 1,
     "paletteText": "White, ivory, copper, caramel",
@@ -230,6 +237,7 @@ export const designs = [
   },
   {
     "slug": "dusty-rose",
+    "image": "/slabs/dusty-rose.jpg",
     "name": "Dusty Rose",
     "part": 1,
     "paletteText": "Dusty rose, taupe, warm gray, ivory",
@@ -260,6 +268,7 @@ export const designs = [
   },
   {
     "slug": "bronze-fantasy",
+    "image": "/slabs/bronze-fantasy.jpg",
     "name": "Bronze Fantasy",
     "part": 1,
     "paletteText": "Cream, caramel, bronze, ochre, gray",
@@ -286,6 +295,7 @@ export const designs = [
   },
   {
     "slug": "pearl-travertine",
+    "image": "/slabs/pearl-travertine.jpg",
     "name": "Pearl Travertine",
     "part": 2,
     "paletteText": "Pearl gray, cream, pale beige",
@@ -312,6 +322,7 @@ export const designs = [
   },
   {
     "slug": "arena-conchiglia",
+    "image": "/slabs/arena-conchiglia.jpg",
     "name": "Arena Conchiglia",
     "part": 2,
     "paletteText": "Warm sand, shell cream, beige",
@@ -338,6 +349,7 @@ export const designs = [
   },
   {
     "slug": "stone-lucania",
+    "image": "/slabs/stone-lucania.jpg",
     "name": "Stone Lucania",
     "part": 2,
     "paletteText": "Warm gray, beige, cream",
@@ -364,6 +376,7 @@ export const designs = [
   },
   {
     "slug": "stone-gris",
+    "image": "/slabs/stone-gris.jpg",
     "name": "Stone Gris",
     "part": 2,
     "paletteText": "Warm gray, greige, taupe",
@@ -390,6 +403,7 @@ export const designs = [
   },
   {
     "slug": "yamuna",
+    "image": "/slabs/yamuna.jpg",
     "name": "Yamuna",
     "part": 3,
     "paletteText": "Light beige, ivory, warm gray",
@@ -420,6 +434,7 @@ export const designs = [
   },
   {
     "slug": "marble-yamuna-opal",
+    "image": "/slabs/marble-yamuna-opal.jpg",
     "name": "Marble Yamuna Opal",
     "part": 3,
     "paletteText": "Warm ivory, pale gray, taupe",
@@ -446,6 +461,7 @@ export const designs = [
   },
   {
     "slug": "marble-yamuna-moka",
+    "image": "/slabs/marble-yamuna-moka.jpg",
     "name": "Marble Yamuna Moka",
     "part": 3,
     "paletteText": "Mocha, warm gray, taupe, cream",
@@ -476,6 +492,7 @@ export const designs = [
   },
   {
     "slug": "marble-mahal",
+    "image": "/slabs/marble-mahal.jpg",
     "name": "Marble Mahal",
     "part": 3,
     "paletteText": "Warm ivory, beige, taupe, copper",
@@ -502,6 +519,7 @@ export const designs = [
   },
   {
     "slug": "marble-brun",
+    "image": "/slabs/marble-brun.jpg",
     "name": "Marble Brun",
     "part": 3,
     "paletteText": "Coffee, chestnut, charcoal-brown, white",
@@ -528,6 +546,7 @@ export const designs = [
   },
   {
     "slug": "marble-beryl",
+    "image": "/slabs/marble-beryl.jpg",
     "name": "Marble Beryl",
     "part": 3,
     "paletteText": "Pale sage, blue-gray, beige, charcoal",
@@ -554,6 +573,7 @@ export const designs = [
   },
   {
     "slug": "tundra-a",
+    "image": "/slabs/tundra-a.jpg",
     "name": "Tundra A",
     "part": 3,
     "paletteText": "Warm ivory, mineral gray, rust, ink",
@@ -580,6 +600,7 @@ export const designs = [
   },
   {
     "slug": "marfil",
+    "image": "/slabs/marfil.jpg",
     "name": "Marfil",
     "part": 4,
     "paletteText": "Cream, ivory, warm beige",
@@ -610,6 +631,7 @@ export const designs = [
   },
   {
     "slug": "stone-brown",
+    "image": "/slabs/stone-brown.jpg",
     "name": "Stone Brown",
     "part": 4,
     "paletteText": "Warm brown, taupe, soft gray",
@@ -636,6 +658,7 @@ export const designs = [
   },
   {
     "slug": "marble-aubisque",
+    "image": "/slabs/marble-aubisque.jpg",
     "name": "Marble Aubisque",
     "part": 4,
     "paletteText": "Taupe, warm gray, cocoa, cream",
@@ -662,6 +685,7 @@ export const designs = [
   },
   {
     "slug": "travertine-nut",
+    "image": "/slabs/travertine-nut.jpg",
     "name": "Travertine Nut",
     "part": 4,
     "paletteText": "Walnut, tan, taupe",
@@ -688,6 +712,7 @@ export const designs = [
   },
   {
     "slug": "marble-breach-a",
+    "image": "/slabs/marble-breach-a.jpg",
     "name": "Marble Breach A",
     "part": 5,
     "paletteText": "White, charcoal, cool gray",
@@ -714,6 +739,7 @@ export const designs = [
   },
   {
     "slug": "color-white",
+    "image": "/slabs/color-white.jpg",
     "name": "Color White",
     "part": 5,
     "paletteText": "Soft white",
@@ -740,6 +766,7 @@ export const designs = [
   },
   {
     "slug": "color-black",
+    "image": "/slabs/color-black.jpg",
     "name": "Color Black",
     "part": 5,
     "paletteText": "Deep black",
@@ -766,6 +793,7 @@ export const designs = [
   },
   {
     "slug": "solid-black",
+    "image": "/slabs/solid-black.jpg",
     "name": "Solid Black",
     "part": 5,
     "paletteText": "Intense near-black",

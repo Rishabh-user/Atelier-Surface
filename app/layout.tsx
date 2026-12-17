@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import { Geist } from "next/font/google";
 import localFont from "next/font/local";
+import CartDrawer from "@/components/cart/CartDrawer";
+import { CartProvider } from "@/components/cart/CartProvider";
 import SiteFooter from "@/components/site/SiteFooter";
 import SiteNav from "@/components/site/SiteNav";
 import "./globals.css";
@@ -33,9 +35,12 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       className={`${geistSans.variable} ${serifDisplay.variable} h-full antialiased`}
     >
       <body className="flex min-h-full flex-col font-sans">
-        <SiteNav />
-        <main id="top" className="flex-1">{children}</main>
-        <SiteFooter />
+        <CartProvider>
+          <SiteNav />
+          <main id="top" className="flex-1">{children}</main>
+          <SiteFooter />
+          <CartDrawer />
+        </CartProvider>
       </body>
     </html>
   );

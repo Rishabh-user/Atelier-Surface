@@ -204,3 +204,19 @@
 @keyframes hero-zoom { from { transform: scale(1.12); } to { transform: scale(1); } }
 .hero-zoom { animation: hero-zoom 8s ease-out both; }
 @media (prefers-reduced-motion: reduce) { .hero-wipe, .hero-zoom { animation: none; } }
+
+@media print {
+  header, footer, .no-print { display: none !important; }
+  body { background: #fff !important; }
+  .section-pad { padding-block: 24px !important; }
+  a { text-decoration: none !important; }
+}
+
+@keyframes slab-marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+.slab-marquee { animation: slab-marquee 90s linear infinite; }
+.slab-marquee-wrap:hover .slab-marquee, .slab-marquee-wrap:focus-within .slab-marquee { animation-play-state: paused; }
+@media (prefers-reduced-motion: reduce) { .slab-marquee { animation: none; } .slab-marquee-wrap { overflow-x: auto; } }
+
+@keyframes img-settle { from { transform: scale(1.12); } to { transform: scale(1); } }
+.img-settle { animation: img-settle 2.2s cubic-bezier(.2,.7,.2,1) both; }
+@media (prefers-reduced-motion: reduce) { .img-settle { animation: none; } }

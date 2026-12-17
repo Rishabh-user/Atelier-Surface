@@ -5,6 +5,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { ArrowUpRight, Mail, MapPin, Menu, Phone, X } from "lucide-react";
 
+import { CartButton } from "@/components/cart/CartDrawer";
 import Logo from "@/components/site/Logo";
 import { buttonVariants } from "@/components/ui/button";
 import { contact } from "@/content/surfaces";
@@ -15,8 +16,8 @@ const links = [
   { label: "Design Origins", href: "/design-origins" },
   { label: "Performance", href: "/performance" },
   { label: "Applications", href: "/applications" },
+  { label: "Pricing", href: "/pricing" },
   { label: "Trade", href: "/trade" },
-  { label: "About", href: "/about" },
 ];
 
 export default function SiteNav() {
@@ -26,7 +27,13 @@ export default function SiteNav() {
 
 
   React.useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 24);
+    // Hysteresis: the utility bar changes the header height, which shifts the page.
+    // Collapse well past the top and only expand again at the very top, so the bar
+    // can never flicker between states around a single threshold.
+    const onScroll = () => {
+      const y = window.scrollY;
+      setScrolled((was) => (was ? y > 6 : y > 80));
+    };
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
@@ -37,7 +44,7 @@ export default function SiteNav() {
       {/* Utility bar: collapses away once the page scrolls */}
       <div
         className={cn(
-          "hidden overflow-hidden bg-forest-deep text-off-white/85 transition-[max-height] duration-300 md:block",
+          "hidden overflow-clip bg-forest-deep text-off-white/85 transition-[max-height] duration-300 md:block",
           scrolled ? "max-h-0" : "max-h-10",
         )}
       >
@@ -92,6 +99,7 @@ export default function SiteNav() {
           </ul>
 
           <div className="flex items-center gap-3">
+            <CartButton />
             <Link href="/contact?topic=samples" className={cn(buttonVariants({ size: "default" }), "hidden sm:inline-flex")}>
               Request samples <ArrowUpRight />
             </Link>
@@ -119,6 +127,7 @@ export default function SiteNav() {
               </li>
             ))}
           </ul>
+          <div className="mt-4 grid grid-cols-2 gap-3 text-[13px] uppercase tracking-[0.14em]"><Link href="/resources" onClick={() => setOpen(false)} className="border border-line py-3 text-center">Resources</Link><Link href="/about" onClick={() => setOpen(false)} className="border border-line py-3 text-center">About</Link></div>
           <Link href="/contact?topic=samples" onClick={() => setOpen(false)} className={cn(buttonVariants({ size: "lg" }), "mt-6 w-full")}>
             Request samples
           </Link>

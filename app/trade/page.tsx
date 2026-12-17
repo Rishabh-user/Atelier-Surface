@@ -20,10 +20,9 @@ const services = [
 ];
 
 const steps = [
-  { t: "Specify", c: "A designer, architect, builder or remodeler (including professional association members) specifies Florim Stone for the project." },
-  { t: "Order", c: "The fabricator orders the slabs from Atelier Surfaces. The PO names the referrer and the project." },
-  { t: "Qualify", c: "The homeowner pays at or above the program's minimum slab price, and the project meets the minimum slab count." },
-  { t: "Get rewarded", c: "Atelier Surfaces pays the SPIFF to the specifier once the order qualifies." },
+  { t: "Specify the material", c: "Eligible referrers are designers, architects, builders and remodelers who belong to NARI or another professional association. Showroom-employed designers need written employer approval." },
+  { t: "Register the project", c: "Ask the fabricator to list your name and the project on its purchase order to Atelier Surfaces, with at least two Florim Stone slabs on the order." },
+  { t: "Receive payment", c: "Atelier Surfaces pays the registered referrer after the fabricator's invoice is paid in full. Submit a W-9 before payment." },
 ];
 
 export default function TradePage() {
@@ -67,12 +66,22 @@ export default function TradePage() {
       <section className="section-pad bg-forest text-off-white">
         <div className="mx-auto grid max-w-[1440px] gap-14 lg:grid-cols-[1fr_1.4fr] lg:gap-24">
           <div>
-            <p className="eyebrow mb-4 text-champagne">Designer &amp; builder SPIFF</p>
+            <p className="eyebrow mb-4 text-champagne">Trade referral program</p>
             <h2 className="display-h2 !text-off-white">Specify it. Get rewarded.</h2>
             <p className="mt-6 max-w-[42ch] text-[16px] leading-[1.75] text-off-white/80">
-              Specifiers who bring Florim Stone to a project are rewarded per slab. Ask us for the current program terms
-              and amounts.
+              Referral fees for qualifying Florim Stone specifications, paid to the designer, architect, builder or remodeler who registers the project.
             </p>
+            <dl className="mt-10 grid max-w-[460px] grid-cols-2 gap-px bg-off-white/20">
+              <div className="bg-forest py-6 pr-4">
+                <dt className="text-[11px] uppercase tracking-[0.16em] text-champagne">Per qualifying slab</dt>
+                <dd className="mt-2 font-serif text-[56px] leading-none">$200</dd>
+              </div>
+              <div className="bg-forest py-6 pl-6">
+                <dt className="text-[11px] uppercase tracking-[0.16em] text-champagne">Qualifying two-slab project</dt>
+                <dd className="mt-2 font-serif text-[56px] leading-none">$400</dd>
+              </div>
+            </dl>
+            <p className="mt-6 text-[13px] leading-[1.7] text-off-white/70">Minimum of two qualifying slabs per project.</p>
           </div>
           <ol className="divide-y divide-off-white/20 border-y border-off-white/20">
             {steps.map((s, i) => (

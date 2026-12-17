@@ -4,8 +4,9 @@ import HeroSlider from "@/components/site/HeroSlider";
 import Link from "next/link";
 import MaterialLibrary from "@/components/site/MaterialLibrary";
 import Reveal from "@/components/site/Reveal";
-import SlabSwatch from "@/components/site/SlabSwatch";
+import SlabVisual from "@/components/site/SlabVisual";
 import { buttonVariants } from "@/components/ui/button";
+import { money, priceGroups } from "@/content/pricing";
 import { contact, designOrigins, surfaces } from "@/content/surfaces";
 import { cn } from "@/lib/utils";
 
@@ -30,7 +31,7 @@ const applications = [
 const trade = [
   { n: "01", t: "Request samples", c: "Samples and the current price list, sent to your studio or shop." },
   { n: "02", t: "Select your slabs", c: "Visit our Atlanta slab yard and choose the exact slab for the job." },
-  { n: "03", t: "Name the specifier", c: "Add the designer or builder to your PO to register the SPIFF." },
+  { n: "03", t: "Name the specifier", c: "Add the designer or builder to your PO to register the $200-per-slab referral." },
 ];
 
 export default function Home() {
@@ -80,9 +81,9 @@ export default function Home() {
                 return (
                   <Reveal as="li" key={o.part} delay={i * 80} className="bg-forest-deep">
                     <div className="group h-full">
-                      <div className="aspect-[4/5] overflow-hidden">
+                      <div className="aspect-[16/10] overflow-hidden md:aspect-[4/3] lg:aspect-[4/5]">
                         <div className="size-full transition-transform duration-[900ms] group-hover:scale-105">
-                          <SlabSwatch id={`origin-${s.slug}`} palette={s.palette} solid={s.look === "Color"} />
+                          <SlabVisual id={`origin-${s.slug}`} image={s.image} palette={s.palette} look={s.look} alt={`${s.name} porcelain slab`} sizes="(min-width:1024px) 20vw, 50vw" />
                         </div>
                       </div>
                       <div className="p-6">
@@ -102,7 +103,7 @@ export default function Home() {
         <section className="section-pad bg-off-white">
           <div className="mx-auto grid max-w-[1440px] items-center gap-12 lg:grid-cols-2 lg:gap-24">
             <Reveal className="aspect-[4/5] overflow-hidden bg-sand">
-              <SlabSwatch id="story-gold" palette={story.palette} />
+              <SlabVisual id="story-gold" image={story.image} palette={story.palette} look={story.look} alt="Eternal Gold porcelain slab" sizes="(min-width:1024px) 45vw, 100vw" />
             </Reveal>
             <Reveal delay={120}>
               <p className="eyebrow mb-5 text-sage">Slab story · Eternal Gold</p>
@@ -147,13 +148,65 @@ export default function Home() {
               ))}
             </ul>
 
-            <Reveal className="mt-14 flex flex-wrap gap-x-10 gap-y-3 font-serif text-[22px] text-ink/80">
+            <Reveal className="mt-14 grid gap-y-3 font-serif text-[22px] text-ink/80 md:flex md:flex-wrap md:gap-x-10">
               {applications.map((a) => (
-                <span key={a} className="after:ml-10 after:text-champagne after:content-['/'] last:after:hidden">
+                <span key={a} className="flex items-center gap-3 before:size-1.5 before:shrink-0 before:bg-champagne before:content-[''] md:block md:before:hidden md:after:ml-10 md:after:text-champagne md:after:content-['/'] md:last:after:hidden">
                   {a}
                 </span>
               ))}
             </Reveal>
+          </div>
+        </section>
+
+        {/* SAMPLE TO QUOTE */}
+        <section className="section-pad">
+          <div className="mx-auto grid max-w-[1440px] gap-12 lg:grid-cols-[1fr_1.6fr] lg:gap-24">
+            <div>
+              <p className="eyebrow mb-4 text-sage">From sample to quote</p>
+              <h2 className="display-h2 max-w-[14ch]">Three steps to your slab.</h2>
+              <p className="mt-6 max-w-[40ch] text-[16px] leading-[1.75] text-foreground/85">Nominal slab size 63 × 126 in. Samples and slab-yard visits are available in Atlanta.</p>
+            </div>
+            <ol className="divide-y divide-line border-y border-line">
+              {[
+                { t: "Choose a design", c: "Compare four palettes and pick a few favorites.", href: "/collection", cta: "Browse the collection" },
+                { t: "See the finish in person", c: "Request samples or visit our Atlanta slab yard.", href: "/contact?topic=samples", cta: "Request samples" },
+                { t: "Get a project quote", c: "Share your dimensions and ask for fabrication, delivery and installation pricing.", href: "/cart", cta: "Build a quote" },
+              ].map((s, i) => (
+                <li key={s.t} className="grid grid-cols-[56px_1fr] gap-4 py-7 sm:grid-cols-[56px_1fr_auto] sm:items-center">
+                  <span className="font-serif text-[32px] leading-none text-champagne">{i + 1}</span>
+                  <div>
+                    <h3 className="font-serif text-[28px] leading-none">{s.t}</h3>
+                    <p className="mt-3 max-w-[52ch] text-[15px] leading-[1.7] text-foreground/80">{s.c}</p>
+                  </div>
+                  <Link href={s.href} className="text-link col-start-2 text-ink sm:col-start-3">{s.cta}</Link>
+                </li>
+              ))}
+            </ol>
+          </div>
+        </section>
+
+        {/* PRICING */}
+        <section className="section-pad bg-ivory">
+          <div className="mx-auto max-w-[1440px]">
+            <div className="flex flex-wrap items-end justify-between gap-6">
+              <div>
+                <p className="eyebrow mb-4 text-sage">Pricing</p>
+                <h2 className="display-h2 max-w-[18ch]">Six price groups. One clear list.</h2>
+              </div>
+              <Link href="/pricing" className={buttonVariants({ size: "lg" })}>
+                Full price list <ArrowRight />
+              </Link>
+            </div>
+            <ul className="mt-12 grid gap-px bg-line sm:grid-cols-2 lg:grid-cols-6">
+              {priceGroups.map((g) => (
+                <li key={g.group} className="bg-off-white p-6">
+                  <p className="eyebrow text-sage">Group {g.group}</p>
+                  <p className="mt-3 min-h-[2.4em] font-serif text-[22px] leading-tight">{g.name}</p>
+                  <p className="mt-5 font-serif text-[34px] leading-none tabular-nums">{money(g.msrp)}</p>
+                  <p className="mt-1.5 text-[11px] uppercase tracking-[0.12em] text-sage">per slab, MSRP</p>
+                </li>
+              ))}
+            </ul>
           </div>
         </section>
 

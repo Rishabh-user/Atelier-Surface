@@ -13,6 +13,7 @@ export type Surface = {
   inspiredBy: string;
   palette: Design["palette"];
   href: string;
+  image?: string;
 };
 
 const featured = [
@@ -42,6 +43,7 @@ export const surfaces: Surface[] = featured.map((slug) => {
     inspiredBy: d.stone,
     palette: d.palette,
     href: d.href,
+    image: d.image,
   };
 });
 
@@ -55,7 +57,7 @@ export const designOrigins = [
 
 export const contact = {
   address: "1395 Chattahoochee Avenue, Atlanta, GA 30318",
-  phone: "470-663-6605",
-  phoneHref: "tel:+14706636605",
+  phone: "678-395-7060",
+  phoneHref: "tel:+16783957060",
   email: "mani.majano@mitt2.com",
 };

@@ -98,6 +98,7 @@ export default function PerformancePage() {
         <div className="mx-auto max-w-[1440px]">
           <p className="eyebrow mb-4 text-sage">Side by side</p>
           <h2 className="display-h2 mb-12 max-w-[22ch]">Florim Stone vs. quartz and granite.</h2>
+          <p className="mb-3 text-[11px] uppercase tracking-[0.16em] text-sage md:hidden">Swipe sideways to compare →</p>
           <div className="overflow-x-auto">
             <table className="w-full min-w-[820px] border-collapse text-left text-[14px]">
               <thead>

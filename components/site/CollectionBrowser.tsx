@@ -1,9 +1,11 @@
 "use client";
 
 import * as React from "react";
+import { useSearchParams } from "next/navigation";
 import { Search } from "lucide-react";
 
 import SlabCard from "@/components/site/SlabCard";
+import { designSets, type SetId } from "@/content/sets";
 import { designs, finishes, parts, type Finish, type Look } from "@/content/designs";
 import { cn } from "@/lib/utils";
 
@@ -31,6 +33,10 @@ export default function CollectionBrowser({ initialPart }: { initialPart?: numbe
   const [finish, setFinish] = React.useState<"All" | Finish>("All");
   const [look, setLook] = React.useState<"All" | Look>("All");
   const [part, setPart] = React.useState<number>(initialPart ?? 0);
+  const sp = useSearchParams();
+  const fromUrl = designSets.find((s) => s.id === sp.get("set"))?.id;
+  const [set, setSet] = React.useState<"all" | SetId>(fromUrl ?? "all");
+  const activeSet = designSets.find((s) => s.id === set);
 
   const shown = designs.filter((d) => {
     const hay = `${d.name} ${d.stone} ${d.region} ${d.paletteText} ${d.codes.map((c) => c.sku).join(" ")}`.toLowerCase();
@@ -38,7 +44,8 @@ export default function CollectionBrowser({ initialPart }: { initialPart?: numbe
       (!q || hay.includes(q.toLowerCase())) &&
       (finish === "All" || d.codes.some((c) => c.finish === finish)) &&
       (look === "All" || d.look === look) &&
-      (part === 0 || d.part === part)
+      (part === 0 || d.part === part) &&
+      (!activeSet || (activeSet.slugs as readonly string[]).includes(d.slug))
     );
   });
 
@@ -47,10 +54,26 @@ export default function CollectionBrowser({ initialPart }: { initialPart?: numbe
     setFinish("All");
     setLook("All");
     setPart(0);
+    setSet("all");
   };
 
   return (
     <div>
+      <div role="tablist" aria-label="Browse by palette" className="mb-8 grid grid-cols-2 gap-px bg-line lg:grid-cols-5">
+        {[{ id: "all" as const, title: "All designs", line: "28 designs, 34 product codes" }, ...designSets].map((s) => (
+          <button
+            key={s.id}
+            type="button"
+            role="tab"
+            aria-selected={set === s.id}
+            onClick={() => setSet(s.id)}
+            className={cn("p-5 text-left transition-colors", s.id === "all" && "col-span-2 lg:col-span-1", set === s.id ? "bg-forest text-off-white" : "bg-off-white text-ink hover:bg-ivory")}
+          >
+            <span className="block font-serif text-[24px] leading-tight">{s.title}</span>
+            <span className={cn("mt-1 block text-[12px] leading-snug", set === s.id ? "text-off-white/75" : "text-sage")}>{s.line}</span>
+          </button>
+        ))}
+      </div>
       <div className="space-y-5 border-y border-line py-6">
         <label className="flex items-center gap-3 border border-line bg-off-white px-4 py-3 focus-within:border-forest">
           <Search className="size-4 text-sage" aria-hidden="true" />
@@ -62,7 +85,7 @@ export default function CollectionBrowser({ initialPart }: { initialPart?: numbe
             className="w-full bg-transparent text-[15px] text-ink outline-none placeholder:text-sage"
           />
         </label>
-        <div className="grid gap-5 lg:grid-cols-3">
+        <div className="grid gap-5 xl:grid-cols-3">
           <div role="group" aria-label="Filter by finish" className="flex flex-wrap items-center gap-2">
             <span className="eyebrow mr-2 w-14 text-sage">Finish</span>
             {(["All", ...finishes] as const).map((f) => (

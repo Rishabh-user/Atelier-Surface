@@ -5,7 +5,7 @@ import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 
 import Reveal from "@/components/site/Reveal";
-import SlabSwatch from "@/components/site/SlabSwatch";
+import SlabVisual from "@/components/site/SlabVisual";
 import { Badge } from "@/components/ui/badge";
 import { surfaces, type Finish, type Look } from "@/content/surfaces";
 import { cn } from "@/lib/utils";
@@ -80,7 +80,7 @@ export default function MaterialLibrary() {
               <Link href={s.href} className="group block">
                 <div className="relative aspect-[5/7] overflow-hidden bg-sand">
                   <div className="size-full transition-transform duration-[900ms] ease-out group-hover:scale-[1.05]">
-                    <SlabSwatch id={s.slug} palette={s.palette} solid={s.look === "Color"} />
+                    <SlabVisual id={s.slug} image={s.image} palette={s.palette} look={s.look} alt={`${s.name} porcelain slab`} />
                   </div>
                   <Badge className="absolute left-3 top-3 rounded-none bg-off-white/90 text-[10px] uppercase tracking-[0.14em] text-ink">
                     {s.finish}
