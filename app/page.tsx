@@ -1,6 +1,7 @@
 import { ArrowRight, Flame, Droplets, ShieldCheck, Weight } from "lucide-react";
 
 import HeroSlider from "@/components/site/HeroSlider";
+import Image from "next/image";
 import Link from "next/link";
 import MaterialLibrary from "@/components/site/MaterialLibrary";
 import Reveal from "@/components/site/Reveal";
@@ -20,12 +21,12 @@ const performance = [
 ];
 
 const applications = [
-  "Kitchen islands & countertops",
-  "Bath & shower walls",
-  "Fireplace surrounds",
-  "Interior feature walls",
-  "Bars & furniture",
-  "Floors",
+  { t: "Kitchen worktops & islands", c: "One slab covers most islands without a seam.", img: "/img/home-kitchen-worktop.jpg", alt: "Stone-effect kitchen worktop with hob and tap" },
+  { t: "Splashbacks & feature walls", c: "Continuous surfaces with fewer joints.", img: "/img/home-kitchen-backsplash.jpg", alt: "Porcelain kitchen backsplash and worktop" },
+  { t: "Tables & furniture", c: "Book-matched veining, edge to edge.", img: "/img/home-marble-table.jpg", alt: "Marble-effect porcelain table top" },
+  { t: "Living & interior spaces", c: "Floors, walls and fireplace surrounds.", img: "/img/home-living-room.jpg", alt: "Elegant living room interior" },
+  { t: "Bars, hospitality & dining", c: "Built for heat, stains and daily use.", img: "/img/home-dining-table.jpg", alt: "Restaurant dining table in a hotel interior" },
+  { t: "Outdoors & pools", c: "UV-stable, frost-proof and slip-aware.", img: "/img/home-rooftop-pool.jpg", alt: "Rooftop terrace with marble-effect porcelain pool" },
 ];
 
 const trade = [
@@ -54,6 +55,18 @@ export default function Home() {
               bring material depth to residential and commercial interiors. One slab covers most
               islands without a seam.
             </p>
+          </Reveal>
+
+          <Reveal className="mx-auto mt-14 grid max-w-[1440px] gap-4 sm:grid-cols-3 lg:mt-20 lg:gap-6">
+            {[
+              { src: "/img/home-kitchen-backsplash.jpg", alt: "Kitchen with porcelain backsplash and worktop", cls: "" },
+              { src: "/img/home-marble-table.jpg", alt: "Marble-effect porcelain table top", cls: "sm:translate-y-8" },
+              { src: "/img/home-living-room.jpg", alt: "Living room interior", cls: "" },
+            ].map((p) => (
+              <div key={p.src} className={`group relative aspect-[4/5] overflow-hidden bg-sand ${p.cls}`}>
+                <Image src={p.src} alt={p.alt} fill sizes="(min-width:640px) 33vw, 100vw" className="object-cover transition-transform duration-[1400ms] ease-out group-hover:scale-[1.06]" />
+              </div>
+            ))}
           </Reveal>
         </section>
 
@@ -148,13 +161,35 @@ export default function Home() {
               ))}
             </ul>
 
-            <Reveal className="mt-14 grid gap-y-3 font-serif text-[22px] text-ink/80 md:flex md:flex-wrap md:gap-x-10">
-              {applications.map((a) => (
-                <span key={a} className="flex items-center gap-3 before:size-1.5 before:shrink-0 before:bg-champagne before:content-[''] md:block md:before:hidden md:after:ml-10 md:after:text-champagne md:after:content-['/'] md:last:after:hidden">
-                  {a}
-                </span>
-              ))}
+          </div>
+        </section>
+
+        {/* APPLICATIONS */}
+        <section className="section-pad bg-off-white">
+          <div className="mx-auto max-w-[1440px]">
+            <Reveal className="mb-12 flex flex-wrap items-end justify-between gap-6">
+              <div>
+                <p className="eyebrow mb-5 text-sage">04 / Applications</p>
+                <h2 className="display-h2 max-w-[18ch]">One slab. <em className="text-forest">Every surface.</em></h2>
+              </div>
+              <Link href="/applications" className={buttonVariants({ variant: "outline", size: "lg" })}>
+                All applications <ArrowRight />
+              </Link>
             </Reveal>
+            <ul className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3 lg:gap-6">
+              {applications.map((a, i) => (
+                <Reveal as="li" key={a.t} delay={(i % 3) * 80}>
+                  <Link href="/applications" className="group block">
+                    <div className="relative aspect-[4/3] overflow-hidden bg-sand">
+                      <Image src={a.img} alt={a.alt} fill sizes="(min-width:1024px) 33vw, (min-width:640px) 50vw, 100vw" className="object-cover transition-transform duration-[1400ms] ease-out group-hover:scale-[1.07]" />
+                      <div className="absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-t from-ink/55 to-transparent" />
+                    </div>
+                    <h3 className="mt-5 font-serif text-[26px] leading-tight">{a.t}</h3>
+                    <p className="mt-1 text-[14px] leading-[1.6] text-foreground/75">{a.c}</p>
+                  </Link>
+                </Reveal>
+              ))}
+            </ul>
           </div>
         </section>
 
@@ -214,7 +249,7 @@ export default function Home() {
         <section id="trade" className="section-pad bg-forest text-off-white">
           <div className="mx-auto grid max-w-[1440px] gap-14 lg:grid-cols-[1fr_1.2fr] lg:gap-24">
             <Reveal>
-              <p className="eyebrow mb-5 text-champagne">04 / Designers · Architects · Builders · Fabricators</p>
+              <p className="eyebrow mb-5 text-champagne">05 / Designers · Architects · Builders · Fabricators</p>
               <h2 className="display-h2 !text-off-white">Your local Florim surface partner.</h2>
               <p className="mt-6 max-w-[48ch] text-[17px] leading-[1.75] text-off-white/80">
                 Atelier Surfaces supports the trade with material curation, sampling, project
@@ -224,6 +259,9 @@ export default function Home() {
               <Link href="/trade" className={cn(buttonVariants({ variant: "light", size: "lg" }), "mt-10")}>
                 Explore the trade program <ArrowRight />
               </Link>
+              <div className="group relative mt-12 hidden aspect-[4/3] overflow-hidden lg:block">
+                <Image src="/img/home-lounge.jpg" alt="Hospitality lounge interior" fill sizes="40vw" className="object-cover transition-transform duration-[1400ms] ease-out group-hover:scale-[1.06]" />
+              </div>
             </Reveal>
             <ol className="divide-y divide-off-white/20 border-y border-off-white/20">
               {trade.map((t, i) => (
@@ -241,9 +279,12 @@ export default function Home() {
 
         {/* CONTACT */}
         <section id="contact" className="section-pad bg-off-white">
+          <div className="group relative mx-auto mb-14 aspect-[16/9] max-w-[1440px] overflow-hidden sm:aspect-[21/8] lg:mb-20">
+            <Image src="/img/home-bar-shelf.jpg" alt="Stone-effect porcelain bar and shelving with planted greenery" fill sizes="100vw" className="object-cover transition-transform duration-[1600ms] ease-out group-hover:scale-[1.05]" />
+          </div>
           <Reveal className="mx-auto grid max-w-[1440px] gap-12 lg:grid-cols-2 lg:gap-24">
             <div>
-              <p className="eyebrow mb-5 text-sage">05 / Visit the slab yard</p>
+              <p className="eyebrow mb-5 text-sage">06 / Visit the slab yard</p>
               <h2 className="display-h2">Put Florim Stone in your next project.</h2>
             </div>
             <div className="space-y-8">
