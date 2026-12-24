@@ -33,6 +33,7 @@ const columns = [
       ["Request samples", "/contact?topic=samples"],
       ["Project quote", "/contact?topic=quote"],
       ["Trade program", "/trade"],
+      ["Trade account", "/trade/apply"],
       ["Resources & downloads", "/resources"],
     ],
   },
@@ -40,8 +41,12 @@ const columns = [
     title: "Company",
     links: [
       ["About", "/about"],
+      ["Brands", "/brands"],
+      ["Inspiration", "/inspiration"],
+      ["Blog", "/blog"],
       ["FAQ", "/faq"],
       ["Contact", "/contact"],
+      ["Privacy policy", "/privacy"],
     ],
   },
 ] as const;

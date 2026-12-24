@@ -5,6 +5,11 @@ import CartDrawer from "@/components/cart/CartDrawer";
 import { CartProvider } from "@/components/cart/CartProvider";
 import SiteFooter from "@/components/site/SiteFooter";
 import SiteNav from "@/components/site/SiteNav";
+import { allowIndexing, siteUrl } from "@/content/site";
+import Analytics from "@/components/site/Analytics";
+import JsonLd from "@/components/site/JsonLd";
+import { gaId } from "@/content/integrations";
+import { contact } from "@/content/surfaces";
 import "./globals.css";
 
 const geistSans = Geist({ variable: "--font-geist-sans", subsets: ["latin"] });
@@ -19,8 +24,14 @@ const serifDisplay = localFont({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL(siteUrl),
+  // "./" resolves to each page's own path
+  alternates: { canonical: "./" },
+  robots: allowIndexing ? { index: true, follow: true } : { index: false, follow: false },
+  verification: { google: process.env.GOOGLE_SITE_VERIFICATION },
+  openGraph: { type: "website", siteName: "Atelier Surfaces", locale: "en_US" },
   title: {
-    default: "Atelier Surfaces | Florim Stone Porcelain Slabs in Atlanta",
+    default: "Porcelain Slabs Atlanta | Atelier Surfaces, FLORIM Stone",
     template: "%s | Atelier Surfaces",
   },
   description:
@@ -35,6 +46,27 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       className={`${geistSans.variable} ${serifDisplay.variable} h-full antialiased`}
     >
       <body className="flex min-h-full flex-col font-sans">
+        <JsonLd
+          data={{
+            "@type": "HomeAndConstructionBusiness",
+            name: "Atelier Surfaces",
+            url: siteUrl,
+            logo: `${siteUrl}/brand/atelier-surfaces-logo.png`,
+            image: `${siteUrl}/opengraph-image.jpg`,
+            telephone: contact.phone,
+            email: contact.email,
+            address: {
+              "@type": "PostalAddress",
+              streetAddress: "1395 Chattahoochee Avenue",
+              addressLocality: "Atlanta",
+              addressRegion: "GA",
+              postalCode: "30318",
+              addressCountry: "US",
+            },
+            areaServed: "Georgia",
+          }}
+        />
+        {gaId && <Analytics id={gaId} />}
         <CartProvider>
           <SiteNav />
           <main id="top" className="flex-1">{children}</main>

@@ -8,7 +8,8 @@ import { CartLineThumb } from "@/components/cart/CartDrawer";
 import { useCart } from "@/components/cart/CartProvider";
 import { Button, buttonVariants } from "@/components/ui/button";
 import { finishLabel, money, slabFacts } from "@/content/pricing";
-import { contact } from "@/content/surfaces";
+import { FormStatus, Honeypot } from "@/components/site/FormStatus";
+import { useLead } from "@/lib/use-lead";
 import { cn } from "@/lib/utils";
 
 const field =
@@ -16,7 +17,7 @@ const field =
 
 export default function CartView() {
   const { lines, count, subtotal, setQty, remove, clear } = useCart();
-  const [sent, setSent] = React.useState(false);
+  const { status, send } = useLead("cart_quote");
 
   function onSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
@@ -40,8 +41,7 @@ export default function CartView() {
       "",
       get("message"),
     ].filter((x, i, a) => x !== "" || a[i - 1] !== "");
-    window.location.href = `mailto:${contact.email}?subject=${encodeURIComponent(`Quote request: ${count} Florim Stone slabs`)}&body=${encodeURIComponent(out.join("\n"))}`;
-    setSent(true);
+    void send(f, `Quote request: ${count} Florim Stone slabs`, out.join("\n"));
   }
 
   if (lines.length === 0) {
@@ -122,6 +122,7 @@ export default function CartView() {
         </div>
 
         <form onSubmit={onSubmit} className="mt-8 space-y-4">
+          <Honeypot />
           <h3 className="font-serif text-[28px]">Request a quote</h3>
           <input name="name" required placeholder="Full name" autoComplete="name" className={field} />
           <div className="grid gap-4 sm:grid-cols-2">
@@ -140,13 +141,9 @@ export default function CartView() {
             Send quote request <Send />
           </Button>
           <p className="text-[12px] leading-[1.6] text-sage">
-            There is no online payment. Submitting opens your email app with this cart filled in, addressed to {contact.email}. We reply with confirmed pricing, availability and next steps.
+            There is no online payment. We reply with confirmed pricing, availability and next steps.
           </p>
-          {sent && (
-            <p role="status" className="border border-forest bg-forest/5 p-4 text-[14px] text-forest">
-              Your email app should have opened. If it did not, email {contact.email} or call {contact.phone}.
-            </p>
-          )}
+          <FormStatus status={status} />
         </form>
         <Link href="/collection" className="text-link mt-6 inline-flex items-center gap-2 text-ink">
           Continue browsing <ArrowRight className="size-4" />

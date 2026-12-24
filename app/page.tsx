@@ -23,10 +23,10 @@ const performance = [
 const applications = [
   { t: "Kitchen worktops & islands", c: "One slab covers most islands without a seam.", img: "/img/home-kitchen-worktop.jpg", alt: "Stone-effect kitchen worktop with hob and tap" },
   { t: "Splashbacks & feature walls", c: "Continuous surfaces with fewer joints.", img: "/img/home-kitchen-backsplash.jpg", alt: "Porcelain kitchen backsplash and worktop" },
-  { t: "Tables & furniture", c: "Book-matched veining, edge to edge.", img: "/img/home-marble-table.jpg", alt: "Marble-effect porcelain table top" },
+  { t: "Tables & furniture", c: "Large faces for tabletops and fronts.", img: "/img/home-marble-table.jpg", alt: "Marble-effect porcelain table top" },
   { t: "Living & interior spaces", c: "Floors, walls and fireplace surrounds.", img: "/img/home-living-room.jpg", alt: "Elegant living room interior" },
   { t: "Bars, hospitality & dining", c: "Built for heat, stains and daily use.", img: "/img/home-dining-table.jpg", alt: "Restaurant dining table in a hotel interior" },
-  { t: "Outdoors & pools", c: "UV-stable, frost-proof and slip-aware.", img: "/img/home-rooftop-pool.jpg", alt: "Rooftop terrace with marble-effect porcelain pool" },
+  { t: "Outdoors & pools", c: "UV-stable color for outdoor use.", img: "/img/home-rooftop-pool.jpg", alt: "Rooftop terrace with marble-effect porcelain pool" },
 ];
 
 const trade = [
@@ -68,6 +68,32 @@ export default function Home() {
               </div>
             ))}
           </Reveal>
+        </section>
+
+        {/* AUDIENCES */}
+        <section className="section-pad">
+          <div className="mx-auto max-w-[1440px]">
+            <p className="eyebrow mb-5 text-sage">Georgia supply · Product expertise · Professional support</p>
+            <h2 className="display-h2 mb-12 max-w-[22ch]">Who we work with.</h2>
+            <ul className="grid gap-px border border-line bg-line sm:grid-cols-2 lg:grid-cols-3">
+              {[
+                { t: "Architects & interior designers", c: "Samples, specifications and project consultation.", h: "/resources" },
+                { t: "Countertop fabricators", c: "Slab supply, quotes and fabrication guidance.", h: "/trade" },
+                { t: "Kitchen & bath showrooms", c: "Displays and samples to help clients choose.", h: "/trade/apply" },
+                { t: "Builders & developers", c: "Project quotes and availability checks.", h: "/contact?topic=quote" },
+                { t: "Remodeling contractors", c: "Material selection and coordination.", h: "/contact?topic=consultation" },
+                { t: "Homeowners", c: "See the slab before you decide.", h: "/contact?topic=visit" },
+              ].map((a) => (
+                <li key={a.t}>
+                  <Link href={a.h} className="group flex h-full flex-col bg-off-white p-8 transition-colors hover:bg-ivory">
+                    <h3 className="font-serif text-[28px] leading-tight">{a.t}</h3>
+                    <p className="mt-3 text-[15px] leading-[1.7] text-foreground/80">{a.c}</p>
+                    <ArrowRight className="mt-6 size-4 text-forest transition-transform group-hover:translate-x-1" />
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
         </section>
 
         <MaterialLibrary />

@@ -1,15 +1,25 @@
 "use client";
 
 import * as React from "react";
+import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { Search } from "lucide-react";
 
 import SlabCard from "@/components/site/SlabCard";
 import { designSets, type SetId } from "@/content/sets";
-import { designs, finishes, parts, type Finish, type Look } from "@/content/designs";
+import { products, unique } from "@/content/catalog";
+import { finishes, parts, type Finish, type Look } from "@/content/designs";
 import { cn } from "@/lib/utils";
 
 const partLabels: Record<number, string> = { 1: "Italy · Marbles", 2: "Italy · Stone", 3: "Brazil", 4: "Spain · France · Turkey", 5: "Graphic & solids" };
+// Shown only once the catalog holds more than one value (a new brand or material).
+const extraFilters = [
+  { key: "brand", label: "Brand", options: unique((p) => p.brand) },
+  { key: "material", label: "Material", options: unique((p) => p.material) },
+  { key: "thicknesses", label: "Thickness", options: unique((p) => p.thicknesses) },
+  { key: "size", label: "Size", options: unique((p) => p.size) },
+].filter((f) => f.options.length > 1) as { key: "brand" | "material" | "thicknesses" | "size"; label: string; options: string[] }[];
+
 const looks: ("All" | Look)[] = ["All", "Marble", "Stone", "Color"];
 
 function Chip({ active, onClick, children }: { active: boolean; onClick: () => void; children: React.ReactNode }) {
@@ -36,12 +46,14 @@ export default function CollectionBrowser({ initialPart }: { initialPart?: numbe
   const sp = useSearchParams();
   const fromUrl = designSets.find((s) => s.id === sp.get("set"))?.id;
   const [set, setSet] = React.useState<"all" | SetId>(fromUrl ?? "all");
+  const [extra, setExtra] = React.useState<Record<string, string>>({});
   const activeSet = designSets.find((s) => s.id === set);
 
-  const shown = designs.filter((d) => {
+  const shown = products.filter((d) => {
     const hay = `${d.name} ${d.stone} ${d.region} ${d.paletteText} ${d.codes.map((c) => c.sku).join(" ")}`.toLowerCase();
     return (
       (!q || hay.includes(q.toLowerCase())) &&
+      extraFilters.every((f) => !extra[f.key] || [d[f.key]].flat().includes(extra[f.key])) &&
       (finish === "All" || d.codes.some((c) => c.finish === finish)) &&
       (look === "All" || d.look === look) &&
       (part === 0 || d.part === part) &&
@@ -55,6 +67,7 @@ export default function CollectionBrowser({ initialPart }: { initialPart?: numbe
     setLook("All");
     setPart(0);
     setSet("all");
+    setExtra({});
   };
 
   return (
@@ -74,6 +87,12 @@ export default function CollectionBrowser({ initialPart }: { initialPart?: numbe
           </button>
         ))}
       </div>
+      <p className="mb-6 flex flex-wrap items-center gap-x-6 gap-y-2 text-[14px]">
+        <span className="eyebrow text-sage">Collection pages</span>
+        {designSets.map((s) => (
+          <Link key={s.id} href={`/collections/${s.id}`} className="text-link text-ink">{s.title}</Link>
+        ))}
+      </p>
       <div className="space-y-5 border-y border-line py-6">
         <label className="flex items-center gap-3 border border-line bg-off-white px-4 py-3 focus-within:border-forest">
           <Search className="size-4 text-sage" aria-hidden="true" />
@@ -86,6 +105,14 @@ export default function CollectionBrowser({ initialPart }: { initialPart?: numbe
           />
         </label>
         <div className="grid gap-5 xl:grid-cols-3">
+          {extraFilters.map((f) => (
+            <div key={f.key} role="group" aria-label={`Filter by ${f.label.toLowerCase()}`} className="flex flex-wrap items-center gap-2">
+              <span className="eyebrow mr-2 w-14 text-sage">{f.label}</span>
+              {["", ...f.options].map((o) => (
+                <Chip key={o || "all"} active={(extra[f.key] ?? "") === o} onClick={() => setExtra((x) => ({ ...x, [f.key]: o }))}>{o || "All"}</Chip>
+              ))}
+            </div>
+          ))}
           <div role="group" aria-label="Filter by finish" className="flex flex-wrap items-center gap-2">
             <span className="eyebrow mr-2 w-14 text-sage">Finish</span>
             {(["All", ...finishes] as const).map((f) => (

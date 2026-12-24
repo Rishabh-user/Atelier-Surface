@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
+import Link from "next/link";
+import { applicationPages } from "@/content/applications";
 
 import CtaBand from "@/components/site/CtaBand";
 import PageHero from "@/components/site/PageHero";
@@ -40,6 +42,14 @@ export default function ApplicationsPage() {
         lead="From a sculptural kitchen island to an uninterrupted feature wall, 12 mm porcelain slabs bring material depth to residential and commercial interiors."
         image={{ src: "/hero/kitchen-marble-wall.jpg", alt: "Kitchen with a veined marble-effect porcelain wall and island" }}
       />
+
+      <nav aria-label="Application guides" className="border-b border-line bg-ivory">
+        <ul className="mx-auto flex max-w-[1440px] flex-wrap gap-x-10 gap-y-3 px-[var(--gutter)] py-6 text-[14px]">
+          {applicationPages.map((a) => (
+            <li key={a.slug}><Link href={`/applications/${a.slug}`} className="text-link text-ink">{a.name}</Link></li>
+          ))}
+        </ul>
+      </nav>
 
       <section className="section-pad">
         <ul className="mx-auto grid max-w-[1440px] gap-x-6 gap-y-16 md:grid-cols-2 lg:grid-cols-3">

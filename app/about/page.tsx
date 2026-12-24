@@ -8,9 +8,9 @@ import { buttonVariants } from "@/components/ui/button";
 import { contact } from "@/content/surfaces";
 
 export const metadata: Metadata = {
-  title: "About",
+  title: "Porcelain Slab Distributor in Georgia",
   description:
-    "Atelier Surfaces brings Florim Stone 12 mm Italian porcelain slabs, made in Italy, to Atlanta's designers, builders, fabricators and homeowners.",
+    "Premium surface distributor in Atlanta, supplying FLORIM porcelain slabs to Georgia designers, fabricators, showrooms, builders and homeowners.",
 };
 
 const facts = [
@@ -55,6 +55,30 @@ export default function AboutPage() {
               island, a continuous feature wall, a fireplace in a single piece.
             </p>
           </div>
+        </div>
+      </section>
+
+      <section className="section-pad border-t border-line">
+        <div className="mx-auto max-w-[1440px]">
+          <p className="eyebrow mb-4 text-sage">Distribution in Georgia</p>
+          <h2 className="display-h2 mb-6 max-w-[22ch]">Supply, product knowledge and support, close to your project.</h2>
+          <p className="mb-12 max-w-[68ch] text-[17px] leading-[1.8] text-foreground/85">
+            Based in Atlanta, we supply architects and interior designers, countertop fabricators, kitchen and bath showrooms,
+            builders and developers, remodeling contractors and homeowners.
+          </p>
+          <ul className="grid gap-px border border-line bg-line md:grid-cols-3">
+            {[
+              { t: "Local supply", c: "Samples, slab quotes and availability checks from an Atlanta team, with material handoff coordinated with you.", h: "/contact?topic=inventory", l: "Check availability" },
+              { t: "Product expertise", c: "Guidance on designs, finishes, specifications and applications, backed by the manufacturer's documentation.", h: "/resources", l: "Technical resources" },
+              { t: "Professional support", c: "Project consultation and coordination for the trade, from first drawing to material handoff.", h: "/trade", l: "For the trade" },
+            ].map((x) => (
+              <li key={x.t} className="flex flex-col items-start bg-off-white p-8">
+                <h3 className="font-serif text-[30px] leading-tight">{x.t}</h3>
+                <p className="mb-6 mt-4 text-[15px] leading-[1.75] text-foreground/85">{x.c}</p>
+                <Link href={x.h} className="text-link mt-auto text-ink">{x.l}</Link>
+              </li>
+            ))}
+          </ul>
         </div>
       </section>
 

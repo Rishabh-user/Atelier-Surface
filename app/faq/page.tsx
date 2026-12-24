@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Plus } from "lucide-react";
 
 import CtaBand from "@/components/site/CtaBand";
+import JsonLd from "@/components/site/JsonLd";
 import PageHero from "@/components/site/PageHero";
 
 export const metadata: Metadata = {
@@ -25,6 +26,7 @@ const faqs = [
 export default function FaqPage() {
   return (
     <>
+      <JsonLd data={{ "@type": "FAQPage", mainEntity: faqs.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })) }} />
       <PageHero
         crumbs={[{ label: "FAQ" }]}
         eyebrow="Questions, answered"

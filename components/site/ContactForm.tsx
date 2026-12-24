@@ -5,13 +5,17 @@ import { useSearchParams } from "next/navigation";
 import { Send } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
-import { contact } from "@/content/surfaces";
+import { FormStatus, Honeypot } from "@/components/site/FormStatus";
+import { useLead } from "@/lib/use-lead";
 import { cn } from "@/lib/utils";
 
 const topics = [
   { id: "samples", label: "Request samples" },
+  { id: "product", label: "Product inquiry" },
   { id: "quote", label: "Project quote" },
   { id: "trade", label: "Trade account / pricing" },
+  { id: "consultation", label: "Project consultation" },
+  { id: "inventory", label: "Check availability" },
   { id: "visit", label: "Plan a slab-yard visit" },
   { id: "other", label: "Something else" },
 ];
@@ -19,17 +23,12 @@ const topics = [
 const field =
   "w-full border border-line bg-off-white px-4 py-3.5 text-[15px] text-ink outline-none transition-colors placeholder:text-sage/70 focus:border-forest";
 
-/**
- * No backend yet: submitting opens the visitor's email app with the request
- * pre-filled and addressed to Atelier Surfaces. Swap for an API route or
- * form service when one is chosen.
- */
 export default function ContactForm() {
   const sp = useSearchParams();
   const topic = sp.get("topic") ?? undefined;
   const design = sp.get("design") ?? undefined;
   const [t, setT] = React.useState(topics.some((x) => x.id === topic) ? topic! : "samples");
-  const [sent, setSent] = React.useState(false);
+  const { status, send } = useLead(t);
 
   function onSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
@@ -49,13 +48,12 @@ export default function ContactForm() {
     }
     if (get("designs")) lines.push(`Designs / finish / article number: ${get("designs")}`);
     lines.push("", get("message"));
-    const body = lines.join("\n");
-    window.location.href = `mailto:${contact.email}?subject=${encodeURIComponent(`Florim Stone: ${label}`)}&body=${encodeURIComponent(body)}`;
-    setSent(true);
+    void send(f, `Florim Stone: ${label}`, lines.join("\n"));
   }
 
   return (
     <form onSubmit={onSubmit} className="space-y-7">
+      <Honeypot />
       <fieldset>
         <legend className="eyebrow mb-3 text-sage">I would like to</legend>
         <div className="flex flex-wrap gap-2">
@@ -140,14 +138,10 @@ export default function ContactForm() {
       </div>
 
       <div className="flex flex-wrap items-center gap-5">
-        <Button type="submit" size="lg">
+        <Button type="submit" size="lg" disabled={status === "sending"}>
           Send request <Send />
         </Button>
-        {sent && (
-          <p role="status" className="text-[14px] text-forest">
-            Your email app should now be open with the request ready to send. If not, write to {contact.email}.
-          </p>
-        )}
+        <FormStatus status={status} />
       </div>
     </form>
   );

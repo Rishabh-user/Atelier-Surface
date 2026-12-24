@@ -12,12 +12,21 @@ import { contact } from "@/content/surfaces";
 import { cn } from "@/lib/utils";
 
 const links = [
-  { label: "Collection", href: "/collection" },
+  { label: "Products", href: "/collection" },
+  { label: "Brands", href: "/brands" },
+  { label: "Applications", href: "/applications" },
+  { label: "Inspiration", href: "/inspiration" },
+  { label: "Trade", href: "/trade" },
+  { label: "Resources", href: "/resources" },
+  { label: "Blog", href: "/blog" },
+  { label: "About", href: "/about" },
+  { label: "Contact", href: "/contact" },
+];
+
+const moreLinks = [
+  { label: "Pricing", href: "/pricing" },
   { label: "Design Origins", href: "/design-origins" },
   { label: "Performance", href: "/performance" },
-  { label: "Applications", href: "/applications" },
-  { label: "Pricing", href: "/pricing" },
-  { label: "Trade", href: "/trade" },
 ];
 
 export default function SiteNav() {
@@ -78,13 +87,13 @@ export default function SiteNav() {
             <Logo className={cn("transition-[height] duration-300", scrolled ? "h-11" : "h-14")} />
           </Link>
 
-          <ul className="hidden items-center gap-10 xl:flex">
+          <ul className="hidden items-center gap-5 xl:flex 2xl:gap-9">
             {links.map((l) => (
               <li key={l.href}>
                 <Link
                   href={l.href}
                   aria-current={pathname.startsWith(l.href) ? "page" : undefined}
-                  className="group relative whitespace-nowrap py-2 text-[12px] font-medium uppercase tracking-[0.18em] text-ink"
+                  className="group relative whitespace-nowrap py-2 text-[11px] font-medium uppercase tracking-[0.12em] text-ink 2xl:text-[12px] 2xl:tracking-[0.18em]"
                 >
                   {l.label}
                   <span
@@ -117,17 +126,21 @@ export default function SiteNav() {
       </div>
 
       {open && (
-        <div className="absolute inset-x-0 top-full border-b border-line bg-off-white px-[var(--edge)] pb-8 pt-2 text-ink shadow-xl xl:hidden">
+        <div className="absolute inset-x-0 top-full max-h-[calc(100dvh-64px)] overflow-y-auto border-b border-line bg-off-white px-[var(--edge)] pb-8 pt-2 text-ink shadow-xl xl:hidden">
           <ul className="divide-y divide-line">
             {links.map((l) => (
               <li key={l.href}>
-                <Link href={l.href} onClick={() => setOpen(false)} className="block py-4 font-serif text-2xl">
+                <Link href={l.href} onClick={() => setOpen(false)} className="block py-3 font-serif text-2xl">
                   {l.label}
                 </Link>
               </li>
             ))}
           </ul>
-          <div className="mt-4 grid grid-cols-2 gap-3 text-[13px] uppercase tracking-[0.14em]"><Link href="/resources" onClick={() => setOpen(false)} className="border border-line py-3 text-center">Resources</Link><Link href="/about" onClick={() => setOpen(false)} className="border border-line py-3 text-center">About</Link></div>
+          <div className="mt-4 grid grid-cols-3 gap-2 text-[11px] uppercase tracking-[0.14em]">
+            {moreLinks.map((l) => (
+              <Link key={l.href} href={l.href} onClick={() => setOpen(false)} className="border border-line py-3 text-center">{l.label}</Link>
+            ))}
+          </div>
           <Link href="/contact?topic=samples" onClick={() => setOpen(false)} className={cn(buttonVariants({ size: "lg" }), "mt-6 w-full")}>
             Request samples
           </Link>

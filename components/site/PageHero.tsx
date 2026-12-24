@@ -4,6 +4,8 @@ import type { ReactNode } from "react";
 
 import Image from "next/image";
 
+import JsonLd from "@/components/site/JsonLd";
+import { siteUrl } from "@/content/site";
 import SlabSwatch from "@/components/site/SlabSwatch";
 import type { Design } from "@/content/designs";
 
@@ -27,6 +29,17 @@ export default function PageHero({
 }) {
   return (
     <section className="relative overflow-hidden bg-ivory">
+      <JsonLd
+        data={{
+          "@type": "BreadcrumbList",
+          itemListElement: [{ label: "Home", href: "/" }, ...crumbs].map((c, i) => ({
+            "@type": "ListItem",
+            position: i + 1,
+            name: c.label,
+            item: c.href ? `${siteUrl}${c.href}` : undefined,
+          })),
+        }}
+      />
       <div className="grid gap-10 px-[var(--edge)] pb-14 pt-8 lg:grid-cols-[1.25fr_1fr] lg:items-end lg:pb-20 lg:pt-10">
         <div>
           <nav aria-label="Breadcrumb" className="mb-10">

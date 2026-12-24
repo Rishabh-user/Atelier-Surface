@@ -7,9 +7,9 @@ import PageHero from "@/components/site/PageHero";
 import { buttonVariants } from "@/components/ui/button";
 
 export const metadata: Metadata = {
-  title: "Trade Program",
+  title: "Wholesale Porcelain Countertops for the Trade",
   description:
-    "Atelier Surfaces supports designers, architects, builders and fabricators with Florim Stone curation, samples, project pricing and Atlanta-based coordination.",
+    "Trade supply of porcelain countertop slabs in Atlanta for fabricators, designers, showrooms, builders and remodelers: accounts, samples, quotes and support.",
 };
 
 const services = [
@@ -40,12 +40,27 @@ export default function TradePage() {
         image={{ src: "/img/kitchen-island.jpg", alt: "Stone-effect porcelain kitchen island in a contemporary kitchen" }}
       >
         <div className="mt-9 flex flex-wrap items-center gap-x-8 gap-y-4">
-          <Link href="/contact?topic=trade" className={buttonVariants({ size: "lg" })}>
-            Open a trade conversation <ArrowRight />
+          <Link href="/trade/apply" className={buttonVariants({ size: "lg" })}>
+            Apply for a trade account <ArrowRight />
           </Link>
           <Link href="/collection" className="text-link text-ink">Browse the collection</Link>
         </div>
       </PageHero>
+
+      <nav aria-label="Trade actions" className="border-b border-line bg-ivory">
+        <ul className="mx-auto flex max-w-[1440px] flex-wrap gap-x-10 gap-y-3 px-[var(--gutter)] py-6 text-[14px]">
+          {[
+            ["Request samples", "/contact?topic=samples"],
+            ["Product inquiry", "/contact?topic=product"],
+            ["Request a quote", "/contact?topic=quote"],
+            ["Check inventory", "/contact?topic=inventory"],
+            ["Book a consultation", "/contact?topic=consultation"],
+            ["Technical documents", "/resources"],
+          ].map(([l, h]) => (
+            <li key={h}><Link href={h} className="text-link text-ink">{l}</Link></li>
+          ))}
+        </ul>
+      </nav>
 
       <section className="section-pad">
         <div className="mx-auto max-w-[1440px]">

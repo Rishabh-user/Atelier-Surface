@@ -11,38 +11,60 @@ import SlabCard from "@/components/site/SlabCard";
 import AddToCart from "@/components/cart/AddToCart";
 import SlabVisual from "@/components/site/SlabVisual";
 import ProductZoom from "@/components/site/ProductZoom";
+import JsonLd from "@/components/site/JsonLd";
+import SpecList from "@/components/site/SpecList";
+import { applicationPages } from "@/content/applications";
+import { getBrand } from "@/content/brands";
+import { getProduct, products } from "@/content/catalog";
+import PrintButton from "@/components/site/PrintButton";
+import { siteUrl } from "@/content/site";
 import { buttonVariants } from "@/components/ui/button";
-import { basisCopy, designs, finishNotes, getDesign, parts } from "@/content/designs";
+import { basisCopy, finishNotes, parts } from "@/content/designs";
 
 export function generateStaticParams() {
-  return designs.map((d) => ({ slug: d.slug }));
+  return products.map((d) => ({ slug: d.slug }));
 }
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const { slug } = await params;
-  const d = getDesign(slug);
+  const d = getProduct(slug);
   if (!d) return {};
+  const full = `${d.name}: ${d.pattern}. ${d.brand} ${d.thicknesses[0]} porcelain slab, ${d.size.split(" (")[0]}. Samples and quotes in Atlanta.`;
   return {
-    title: `${d.name} | Florim Stone`,
-    description: `${d.name}: ${d.pattern}. Florim Stone 12 mm porcelain, 160 × 320 cm. ${d.story.split(". ")[0]}.`,
+    title: `${d.name} Porcelain Slab`,
+    description: full.length <= 160 ? full : `${d.name}: ${d.thicknesses[0]} ${d.brand} porcelain slab. Samples and quotes from Atelier Surfaces in Atlanta.`,
   };
 }
 
 async function DesignContent({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
-  const d = getDesign(slug);
+  const d = getProduct(slug);
   if (!d) notFound();
 
   const part = parts.find((p) => p.part === d.part)!;
   const items = priceItems.filter((p) => p.slug === d.slug);
   const basis = basisCopy[d.basisTag];
-  const related = designs.filter((x) => x.part === d.part && x.slug !== d.slug).slice(0, 4);
-  const idx = designs.findIndex((x) => x.slug === d.slug);
-  const prev = designs[(idx - 1 + designs.length) % designs.length];
-  const next = designs[(idx + 1) % designs.length];
+  const related = products.filter((x) => x.part === d.part && x.slug !== d.slug).slice(0, 4);
+  const idx = products.findIndex((x) => x.slug === d.slug);
+  const prev = products[(idx - 1 + products.length) % products.length];
+  const next = products[(idx + 1) % products.length];
+
+  const brand = getBrand(d.brandSlug)!;
 
   return (
     <>
+      <JsonLd
+        data={{
+          "@type": "Product",
+          name: `${d.name} porcelain slab`,
+          description: d.pattern,
+          image: d.image ? `${siteUrl}${d.image}` : undefined,
+          brand: { "@type": "Brand", name: brand.name },
+          material: brand.material,
+          sku: d.codes.map((c) => c.sku).join(", "),
+          url: `${siteUrl}${d.href}`,
+        }}
+      />
       <PageHero
         crumbs={[{ label: "Collection", href: "/collection" }, { label: d.name }]}
         eyebrow={`${part.title} · ${d.look}`}
@@ -91,7 +113,7 @@ async function DesignContent({ params }: { params: Promise<{ slug: string }> }) 
               </div>
               <div className="grid grid-cols-[140px_1fr] gap-4 py-4">
                 <dt className="eyebrow text-sage">Format</dt>
-                <dd>160 × 320 cm (63″ × 126″) · 12 mm · mesh-backed</dd>
+                <dd>{d.size} · {d.thicknesses.join(", ")} · mesh-backed</dd>
               </div>
             </dl>
 
@@ -139,8 +161,42 @@ async function DesignContent({ params }: { params: Promise<{ slug: string }> }) 
               >
                 Request a sample <ArrowRight />
               </Link>
+              <Link href={`/contact?topic=quote&design=${encodeURIComponent(d.name)}`} className="text-link text-ink">Request a quote</Link>
               <Link href="/trade" className="text-link text-ink">Trade pricing</Link>
             </div>
+          </div>
+        </div>
+      </section>
+
+      <section className="section-pad border-t border-line">
+        <div className="mx-auto grid max-w-[1440px] gap-14 lg:grid-cols-3">
+          <div>
+            <h2 className="mb-6 font-serif text-[32px]">Technical specifications</h2>
+            <SpecList items={brand.specs} />
+            <div className="mt-6"><PrintButton label="Print this spec sheet" /></div>
+          </div>
+          <div>
+            <h2 className="mb-6 font-serif text-[32px]">Where to use it</h2>
+            <ul className="divide-y divide-line border-y border-line">
+              {applicationPages.map((a) => (
+                <li key={a.slug}>
+                  <Link href={`/applications/${a.slug}`} className="flex items-center justify-between gap-4 py-4 text-[15px] text-ink hover:text-forest">
+                    {a.name} <ArrowRight className="size-4" />
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+          <div>
+            <h2 className="mb-6 font-serif text-[32px]">Documents &amp; availability</h2>
+            <ul className="space-y-3 text-[15px]">
+              <li><a className="text-link text-ink" href="/downloads/Atelier_Surfaces_Florim_Stone_Brochure.pdf" download>FLORIM stone brochure (PDF)</a></li>
+              <li><a className="text-link text-ink" href="/downloads/Atelier_Surfaces_Homeowner_Slab_Price_Guide_Dec2026.pdf" download>Slab price guide (PDF)</a></li>
+              <li><a className="text-link text-ink" href="https://www.florim.com/en/download" target="_blank" rel="noreferrer">FLORIM data sheets and certifications</a></li>
+              <li><Link className="text-link text-ink" href="/resources">All technical resources</Link></li>
+            </ul>
+            <p className="mt-8 text-[14px] leading-[1.7] text-sage">Availability is confirmed for each order. Ask before you specify a slab for a dated project.</p>
+            <Link href={`/contact?topic=inventory&design=${encodeURIComponent(d.name)}`} className={`${buttonVariants({ variant: "outline" })} mt-4`}>Check availability</Link>
           </div>
         </div>
       </section>

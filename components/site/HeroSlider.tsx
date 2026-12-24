@@ -73,6 +73,21 @@ export default function HeroSlider() {
 
   const running = playing && !hover;
 
+  // Load the other slides only after the page has, so they don't slow the first.
+  const [rest, setRest] = React.useState(false);
+  React.useEffect(() => {
+    let t = 0;
+    const later = () => {
+      t = window.setTimeout(() => setRest(true), 1500);
+    };
+    if (document.readyState === "complete") later();
+    else window.addEventListener("load", later, { once: true });
+    return () => {
+      window.removeEventListener("load", later);
+      window.clearTimeout(t);
+    };
+  }, []);
+
   React.useEffect(() => {
     if (!running) return;
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
@@ -100,19 +115,22 @@ export default function HeroSlider() {
               aria-hidden={n !== i}
               className={cn(
                 "absolute inset-0",
-                n === i ? "z-20 hero-wipe" : n === prev ? "z-10" : "z-0 [clip-path:inset(0_0_0_100%)]",
+                n === i ? cn("z-20", prev !== null && "hero-wipe") : n === prev ? "z-10" : "z-0 [clip-path:inset(0_0_0_100%)]",
               )}
             >
-              <Image
-                src={sl.image}
-                alt={sl.alt}
-                fill
-                priority={n === 0}
-                loading="eager"
-                sizes="(min-width: 1024px) 58vw, 100vw"
-                className={cn("object-cover", n === i && "hero-zoom")}
-                style={{ objectPosition: sl.position }}
-              />
+              {(n === 0 || rest || n === i) && (
+                <Image
+                  src={sl.image}
+                  alt={sl.alt}
+                  fill
+                  preload={n === 0}
+                  fetchPriority={n === 0 ? "high" : "auto"}
+                  loading={n === 0 ? undefined : "eager"}
+                  sizes="(min-width: 1024px) 85vw, 100vw"
+                  className={cn("object-cover", n === i && "hero-zoom")}
+                  style={{ objectPosition: sl.position }}
+                />
+              )}
             </div>
           ))}
 
@@ -131,7 +149,7 @@ export default function HeroSlider() {
             className="group absolute bottom-5 right-5 z-30 hidden w-[200px] overflow-hidden border border-off-white/70 bg-ink/40 text-left text-off-white backdrop-blur-sm md:block"
           >
             <span className="relative block aspect-[16/9] overflow-hidden">
-              <Image src={next.image} alt="" fill sizes="200px" className="object-cover transition-transform duration-500 group-hover:scale-105" />
+              {rest && <Image src={next.image} alt="" fill loading="eager" sizes="200px" className="object-cover transition-transform duration-500 group-hover:scale-105" />}
             </span>
             <span className="flex items-center justify-between px-3 py-2 text-[10px] uppercase tracking-[0.18em]">
               Next <ArrowRight className="size-3.5" />
@@ -141,7 +159,7 @@ export default function HeroSlider() {
 
         {/* TEXT: solid panel, so copy is always legible */}
         <div className="order-2 flex flex-col justify-between px-[var(--gutter)] py-10 lg:order-1 lg:py-14 lg:pl-[max(var(--gutter),calc((100vw-1440px)/2))] lg:pr-14">
-          <div key={s.id} className="hero-rise">
+          <div key={s.id} className={prev === null ? undefined : "hero-rise"}>
             <p className="eyebrow mb-6 flex items-center gap-4 text-forest">
               <span className="h-px w-10 bg-forest" aria-hidden="true" />
               {s.kicker}

@@ -7,7 +7,7 @@ import PageHero from "@/components/site/PageHero";
 import { designs, productCodeCount } from "@/content/designs";
 
 export const metadata: Metadata = {
-  title: "The Florim Stone Collection",
+  title: "Large-Format Porcelain Panels Atlanta",
   description:
     "28 designs in 34 product codes: Florim Stone 12 mm porcelain slabs, 63″ × 126″, in marble, stone and solid-color looks. Glossy, Matte, Silk and Leather finishes.",
 };

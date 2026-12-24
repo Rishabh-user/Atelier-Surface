@@ -9,7 +9,7 @@ import PrintButton from "@/components/site/PrintButton";
 import { productCodeCount } from "@/content/designs";
 
 export const metadata: Metadata = {
-  title: "Resources, Brochures & Flyers",
+  title: "Technical Resources & Downloads",
   description:
     "Spec sheet, price guide, design origins and fabrication tips for Florim Stone 12 mm porcelain slabs, ready to read or print.",
 };
@@ -52,8 +52,8 @@ export default function ResourcesPage() {
   return (
     <>
       <PageHero
-        crumbs={[{ label: "Resources" }]}
-        eyebrow="Brochures · Flyers · Spec sheets"
+        crumbs={[{ label: "Technical Resources" }]}
+        eyebrow="Technical resources · Brochures · Spec sheets"
         title={
           <>
             Everything to <em className="text-forest">specify and sell.</em>
