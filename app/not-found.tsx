@@ -11,7 +11,7 @@ export default function NotFound() {
         <p className="mt-6 max-w-[48ch] text-[17px] leading-[1.75] text-foreground/85">
           The page you are looking for does not exist. Try the collection instead.
         </p>
-        <div className="mt-9 flex gap-4">
+        <div className="mt-9 flex flex-wrap gap-4">
           <Link href="/collection" className={buttonVariants({ size: "lg" })}>Browse the collection</Link>
           <Link href="/" className={buttonVariants({ variant: "outline", size: "lg" })}>Home</Link>
         </div>

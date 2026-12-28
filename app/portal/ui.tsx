@@ -20,14 +20,28 @@ export function Label({ text, children }: { text: string; children: React.ReactN
 
 export const Badge = ({ status }: { status: OrderStatus }) => <span className="border border-forest px-2 py-1 text-[11px] uppercase tracking-[0.14em] text-forest">{orderStatus[status]}</span>;
 
+type Cell = React.ReactElement<{ children?: React.ReactNode; "data-label"?: string }>;
+
+/** Each cell carries its column name, which phones show beside the value (see .stack-table). */
 export function Table({ head, children }: { head: string[]; children: React.ReactNode }) {
+  const rows = React.Children.map(children, (row) =>
+    React.isValidElement<{ children?: React.ReactNode }>(row)
+      ? React.cloneElement(
+          row,
+          undefined,
+          (React.Children.toArray(row.props.children) as Cell[]).map((cell, i) =>
+            React.cloneElement(cell, { "data-label": head[i] }, <span>{cell.props.children}</span>),
+          ),
+        )
+      : row,
+  );
   return (
     <div className="overflow-x-auto">
-      <table className="w-full min-w-[640px] border-collapse text-left text-[14px] [&_td]:border-b [&_td]:border-line [&_td]:py-3 [&_td]:pr-4">
+      <table className="stack-table w-full min-w-[640px] border-collapse text-left text-[14px] [&_td]:border-b [&_td]:border-line [&_td]:py-3 [&_td]:pr-4">
         <thead>
           <tr>{head.map((h) => <th key={h} className="eyebrow border-b border-ink/30 py-3 pr-4 font-normal text-sage">{h}</th>)}</tr>
         </thead>
-        <tbody>{children}</tbody>
+        <tbody>{rows}</tbody>
       </table>
     </div>
   );

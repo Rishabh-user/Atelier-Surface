@@ -191,7 +191,7 @@ export default function HeroSlider() {
                     onClick={() => go(n)}
                     aria-label={`Show slide ${n + 1}: ${sl.label}`}
                     aria-current={n === i}
-                    className="block w-full py-2"
+                    className="block w-full py-3 lg:py-2"
                   >
                     <span className="relative block h-[3px] w-full bg-ink/15">
                       <span

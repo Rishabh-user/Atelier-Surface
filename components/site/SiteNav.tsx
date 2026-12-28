@@ -54,16 +54,16 @@ export default function SiteNav() {
       {/* Utility bar: collapses away once the page scrolls */}
       <div
         className={cn(
-          "hidden overflow-clip bg-forest-deep text-off-white/85 transition-[max-height] duration-300 md:block",
+          "hidden overflow-clip whitespace-nowrap bg-forest-deep text-off-white/85 transition-[max-height] duration-300 md:block",
           scrolled ? "max-h-0" : "max-h-10",
         )}
       >
         <div className="flex h-10 items-center justify-between px-[var(--edge)] text-[11px] tracking-[0.08em]">
-          <p className="flex items-center gap-2 uppercase tracking-[0.2em]">
+          <p className="hidden items-center gap-2 uppercase tracking-[0.2em] lg:flex">
             <MapPin className="size-3.5 text-champagne" aria-hidden="true" />
             Florim Stone · Atlanta, Georgia
           </p>
-          <div className="flex items-center gap-8">
+          <div className="ml-auto flex items-center gap-8">
             <Link href="/portal" prefetch={false} className="uppercase tracking-[0.2em] hover:text-off-white">My account</Link>
             <a href={contact.phoneHref} className="flex items-center gap-2 hover:text-off-white">
               <Phone className="size-3.5 text-champagne" aria-hidden="true" />

@@ -78,7 +78,7 @@ export default function SiteFooter() {
                   <span className="pointer-events-none absolute inset-0 bg-gradient-to-t from-ink/90 via-ink/20 to-transparent opacity-0 transition-opacity duration-500 group-hover:opacity-100 group-focus-visible:opacity-100" />
                   <span className="absolute inset-x-0 bottom-0 translate-y-3 p-3 opacity-0 transition duration-500 ease-out group-hover:translate-y-0 group-hover:opacity-100 group-focus-visible:translate-y-0 group-focus-visible:opacity-100">
                     <span className="block font-serif text-[20px] leading-[1.05] text-off-white">{d.name}</span>
-                    <span className="mt-1 block text-[9px] uppercase tracking-[0.16em] text-champagne">{d.look} · View</span>
+                    <span className="mt-1 block text-[10px] uppercase tracking-[0.16em] text-champagne">{d.look} · View</span>
                   </span>
                   <span className="absolute inset-x-0 top-0 h-px origin-left scale-x-0 bg-champagne transition-transform duration-500 group-hover:scale-x-100" />
                 </Link>

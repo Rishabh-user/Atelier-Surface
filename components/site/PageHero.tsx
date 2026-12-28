@@ -150,9 +150,9 @@ export default function PageHero({
           {photo && (
             <dl className="grid grid-cols-2 gap-px border-t border-ink/20 bg-ink/20 md:grid-cols-4">
               {specs.map(([label, value]) => (
-                <div key={label} className="bg-off-white px-6 py-4 md:px-10 lg:px-12">
+                <div key={label} className="bg-off-white px-6 py-4 md:px-5 lg:px-12">
                   <dt className="text-[10px] uppercase tracking-[0.2em] text-sage">{label}</dt>
-                  <dd className="mt-1 font-serif text-[20px] text-ink">{value}</dd>
+                  <dd className="mt-1 font-serif text-[18px] text-ink lg:text-[20px]">{value}</dd>
                 </div>
               ))}
             </dl>
