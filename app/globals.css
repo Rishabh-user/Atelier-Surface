@@ -220,3 +220,7 @@
 @keyframes img-settle { from { transform: scale(1.12); } to { transform: scale(1); } }
 .img-settle { animation: img-settle 2.2s cubic-bezier(.2,.7,.2,1) both; }
 @media (prefers-reduced-motion: reduce) { .img-settle { animation: none; } }
+
+@keyframes slab-lift { from { transform: translateY(0); } to { transform: translateY(-101%); } }
+.slab-lift { animation: slab-lift .9s cubic-bezier(.77,0,.18,1) both; }
+@media (prefers-reduced-motion: reduce) { .slab-lift { display: none; } }

@@ -1,21 +1,30 @@
+import Image from "next/image";
 import Link from "next/link";
-import { ChevronRight } from "lucide-react";
 import type { ReactNode } from "react";
 
-import Image from "next/image";
-
 import JsonLd from "@/components/site/JsonLd";
+import { banners } from "@/content/banners";
 import { siteUrl } from "@/content/site";
-import SlabSwatch from "@/components/site/SlabSwatch";
-import type { Design } from "@/content/designs";
+import { cn } from "@/lib/utils";
 
-/** Inner-page header: breadcrumb, eyebrow, h1, lead and an optional slab visual. */
+const specs = [
+  ["Format", "63″ × 126″"],
+  ["Thickness", "12 mm"],
+  ["Origin", "Made in Italy"],
+  ["Showroom", "Atlanta, GA"],
+];
+
+/**
+ * Inner-page header, laid out like an architect's drawing: a band of slab panels
+ * with a ruled title block over its lower edge. Section pages show one photo per
+ * panel (content/banners.ts), other pages one photo across all four, and pages
+ * without a photo a drawing of the slab layout.
+ */
 export default function PageHero({
   crumbs,
   eyebrow,
   title,
   lead,
-  swatch,
   image,
   children,
 }: {
@@ -23,12 +32,14 @@ export default function PageHero({
   eyebrow: string;
   title: ReactNode;
   lead?: ReactNode;
-  swatch?: Pick<Design, "slug" | "palette" | "look">;
   image?: { src: string; alt: string; position?: string };
   children?: ReactNode;
 }) {
+  const set = crumbs.length === 1 ? banners[crumbs[0].label] : undefined;
+  const photo = Boolean(set || image);
+
   return (
-    <section className="relative overflow-hidden bg-ivory">
+    <section className="relative border-b border-line bg-ivory pb-10 lg:pb-16">
       <JsonLd
         data={{
           "@type": "BreadcrumbList",
@@ -40,54 +51,113 @@ export default function PageHero({
           })),
         }}
       />
-      <div className="grid gap-10 px-[var(--edge)] pb-14 pt-8 lg:grid-cols-[1.25fr_1fr] lg:items-end lg:pb-20 lg:pt-10">
-        <div>
-          <nav aria-label="Breadcrumb" className="mb-10">
-            <ol className="flex flex-wrap items-center gap-1 text-[11px] uppercase tracking-[0.16em] text-sage">
-              <li>
-                <Link href="/" className="hover:text-ink">Home</Link>
-              </li>
-              {crumbs.map((c) => (
-                <li key={c.label} className="flex items-center gap-1">
-                  <ChevronRight className="size-3" aria-hidden="true" />
-                  {c.href ? (
-                    <Link href={c.href} className="hover:text-ink">{c.label}</Link>
-                  ) : (
-                    <span aria-current="page" className="text-ink">{c.label}</span>
-                  )}
-                </li>
-              ))}
-            </ol>
-          </nav>
-          <p className="eyebrow mb-5 flex items-center gap-4 text-forest">
-            <span className="h-px w-10 bg-forest" aria-hidden="true" />
-            {eyebrow}
-          </p>
-          <h1 className="max-w-[16ch] font-serif text-[clamp(44px,6vw,92px)] font-medium leading-[0.98] text-ink">
-            {title}
-          </h1>
-          {lead && <p className="mt-7 max-w-[56ch] text-[18px] leading-[1.75] text-foreground">{lead}</p>}
-          {children}
-        </div>
-        {image ? (
-          <div className="relative aspect-[16/10] overflow-hidden bg-sand lg:aspect-[5/4]">
+
+      <div
+        className={cn(
+          "relative overflow-hidden bg-forest-deep",
+          photo ? "h-[clamp(260px,50vh,560px)]" : "h-[180px] lg:h-[250px]",
+        )}
+      >
+        {set ? (
+          <div className="absolute inset-0 flex gap-[3px] bg-off-white">
+            {set.map(([src, alt, position], i) => (
+              <div
+                key={src}
+                className={cn(
+                  "group relative min-w-0 flex-1 overflow-hidden transition-[flex-grow] duration-700 ease-out lg:hover:grow-[1.8]",
+                  i > 1 && "hidden md:block",
+                )}
+              >
+                <Image
+                  src={src}
+                  alt={alt}
+                  fill
+                  loading="eager"
+                  fetchPriority={i === 0 ? "high" : undefined}
+                  sizes="(min-width: 1024px) 40vw, 50vw"
+                  className="hero-zoom object-cover"
+                  style={{ objectPosition: position ?? "50% 50%" }}
+                />
+                <span className="slab-lift pointer-events-none absolute inset-0 bg-ivory" style={{ animationDelay: `${i * 0.12}s` }} aria-hidden="true" />
+              </div>
+            ))}
+          </div>
+        ) : image ? (
+          <>
             <Image
               src={image.src}
               alt={image.alt}
               fill
-              priority
-              sizes="(min-width: 1024px) 42vw, 100vw"
-              className="object-cover"
+              preload
+              sizes="100vw"
+              className="hero-zoom object-cover"
               style={{ objectPosition: image.position ?? "50% 50%" }}
             />
-          </div>
-        ) : (
-          swatch && (
-            <div className="relative hidden aspect-[5/4] overflow-hidden lg:block">
-              <SlabSwatch id={`hero-${swatch.slug}`} palette={swatch.palette} solid={swatch.look === "Color"} wide />
+            {/* Four slabs: panels lift away in turn, the joint lines stay. */}
+            <div className="pointer-events-none absolute inset-0 grid grid-cols-4" aria-hidden="true">
+              {[0, 1, 2, 3].map((i) => (
+                <div key={i} className={cn("relative", i > 0 && "border-l border-off-white/45")}>
+                  <span className="slab-lift absolute inset-0 bg-ivory" style={{ animationDelay: `${i * 0.12}s` }} />
+                </div>
+              ))}
             </div>
-          )
+          </>
+        ) : (
+          <div className="absolute inset-0 flex justify-end gap-3 px-[var(--edge)] pt-8" aria-hidden="true">
+            {["", "hidden sm:block", "", "hidden md:block", "hidden lg:block"].map((show, i) => (
+              <span
+                key={i}
+                className={cn("aspect-[1/2] h-[260px] border border-champagne/40 lg:h-[340px]", show, i === 2 && "-translate-y-3 bg-champagne/15")}
+              />
+            ))}
+          </div>
         )}
+      </div>
+
+      <div className="relative -mt-14 px-[var(--edge)] lg:-mt-28">
+        <div className="hero-rise border border-ink/20 bg-off-white shadow-[0_24px_60px_-40px_rgba(20,39,29,0.6)]">
+          <div className="grid lg:grid-cols-[1.15fr_1fr]">
+            <div className="p-6 md:p-10 lg:p-12">
+              <nav aria-label="Breadcrumb" className="mb-8">
+                <ol className="flex flex-wrap items-center gap-2 text-[11px] uppercase tracking-[0.16em] text-sage">
+                  <li>
+                    <Link href="/" className="hover:text-ink">Home</Link>
+                  </li>
+                  {crumbs.map((c) => (
+                    <li key={c.label} className="flex items-center gap-2">
+                      <span aria-hidden="true">/</span>
+                      {c.href ? (
+                        <Link href={c.href} className="hover:text-ink">{c.label}</Link>
+                      ) : (
+                        <span aria-current="page" className="text-ink">{c.label}</span>
+                      )}
+                    </li>
+                  ))}
+                </ol>
+              </nav>
+              <p className="eyebrow mb-4 text-forest">{eyebrow}</p>
+              <h1 className="max-w-[16ch] font-serif text-[clamp(40px,4.6vw,76px)] font-medium leading-[1] text-ink">
+                {title}
+              </h1>
+            </div>
+            {(lead || children) && (
+              <div className="flex min-w-0 flex-col justify-end border-t border-ink/20 p-6 md:p-10 lg:border-l lg:border-t-0 lg:p-12">
+                {lead && <p className="max-w-[52ch] text-[17px] leading-[1.75] text-foreground">{lead}</p>}
+                {children}
+              </div>
+            )}
+          </div>
+          {photo && (
+            <dl className="grid grid-cols-2 gap-px border-t border-ink/20 bg-ink/20 md:grid-cols-4">
+              {specs.map(([label, value]) => (
+                <div key={label} className="bg-off-white px-6 py-4 md:px-10 lg:px-12">
+                  <dt className="text-[10px] uppercase tracking-[0.2em] text-sage">{label}</dt>
+                  <dd className="mt-1 font-serif text-[20px] text-ink">{value}</dd>
+                </div>
+              ))}
+            </dl>
+          )}
+        </div>
       </div>
     </section>
   );
