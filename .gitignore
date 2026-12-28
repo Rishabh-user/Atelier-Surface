@@ -40,3 +40,6 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# trade portal data: database, price list, demo accounts (confidential)
+/data/

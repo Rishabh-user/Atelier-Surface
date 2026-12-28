@@ -125,7 +125,7 @@ export const designs = [
   },
   {
     "slug": "eternal-gold-a",
-    "image": "/slabs/eternal-gold-a.jpg",
+    "image": "/slabs/eternal-gold-a-hd.jpg",
     "name": "Eternal Gold A",
     "part": 1,
     "paletteText": "White, warm gold, taupe, gray",
@@ -152,7 +152,7 @@ export const designs = [
   },
   {
     "slug": "eternal-gold-b",
-    "image": "/slabs/eternal-gold-b.jpg",
+    "image": "/slabs/eternal-gold-b-hd.jpg",
     "name": "Eternal Gold B",
     "part": 1,
     "paletteText": "White, warm gold, taupe, gray",
@@ -573,7 +573,7 @@ export const designs = [
   },
   {
     "slug": "tundra-a",
-    "image": "/slabs/tundra-a.jpg",
+    "image": "/slabs/tundra-a-hd.jpg",
     "name": "Tundra A",
     "part": 3,
     "paletteText": "Warm ivory, mineral gray, rust, ink",

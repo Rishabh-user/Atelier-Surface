@@ -2,8 +2,12 @@
  * Receives the website forms. Spam protection: same-origin check, honeypot
  * field, minimum fill time, size limits and a per-address rate limit.
  * The rate limit is in memory, so it is per server instance only.
+ * Trade account applications are also saved as pending portal accounts.
  */
-type Lead = { subject: string; body: string; email: string; name: string; website?: string; elapsed?: number };
+import { portalEnabled, sendMail } from "@/lib/portal/auth";
+import { run } from "@/lib/portal/db";
+
+type Lead = { subject: string; body: string; email: string; name: string; company?: string; kind?: string; website?: string; elapsed?: number };
 
 const WINDOW_MS = 10 * 60_000;
 const MAX_PER_WINDOW = 5;
@@ -33,18 +37,26 @@ export async function POST(request: Request) {
   } catch {
     return reply(400, "invalid");
   }
-  const { subject, body, email, name, website, elapsed } = lead ?? {};
+  const { subject, body, email, name, company, kind, website, elapsed } = lead ?? {};
   if (![subject, body, email, name].every((v) => typeof v === "string" && v.trim())) return reply(400, "invalid");
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || subject.length > 200) return reply(400, "invalid");
 
   // Bots fill the hidden field or submit instantly: accept and drop.
   if (website || (typeof elapsed === "number" && elapsed < 2500)) return reply(200);
 
+  if (rateLimited(request.headers.get("x-forwarded-for")?.split(",")[0] ?? "unknown")) return reply(429, "rate_limited");
+
+  // Never overwrites an existing account.
+  let saved = false;
+  if (kind === "trade_account" && portalEnabled) {
+    const added = run("insert or ignore into users (email, name, company) values (?, ?, ?)", email.toLowerCase(), name.slice(0, 120), String(company ?? "").slice(0, 160));
+    if (added.changes) await sendMail("hi@ateliersurfaces.com", subject, body);
+    saved = true;
+  }
+
   const { RESEND_API_KEY, LEAD_TO, LEAD_FROM, LEAD_WEBHOOK_URL } = process.env;
   const useResend = RESEND_API_KEY && LEAD_TO && LEAD_FROM;
-  if (!useResend && !LEAD_WEBHOOK_URL) return reply(503, "not_configured");
-
-  if (rateLimited(request.headers.get("x-forwarded-for")?.split(",")[0] ?? "unknown")) return reply(429, "rate_limited");
+  if (!useResend && !LEAD_WEBHOOK_URL) return saved ? reply(200) : reply(503, "not_configured");
 
   try {
     const res = useResend

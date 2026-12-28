@@ -30,6 +30,8 @@ export function useLead(leadType: string) {
           body,
           name: get("name"),
           email: get("email"),
+          company: get("company"),
+          kind: leadType,
           website: get("website"),
           elapsed: Date.now() - opened.current,
         }),

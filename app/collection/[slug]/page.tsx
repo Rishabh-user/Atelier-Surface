@@ -11,6 +11,7 @@ import SlabCard from "@/components/site/SlabCard";
 import AddToCart from "@/components/cart/AddToCart";
 import SlabVisual from "@/components/site/SlabVisual";
 import ProductZoom from "@/components/site/ProductZoom";
+import SlabViewer from "@/components/site/SlabViewer";
 import JsonLd from "@/components/site/JsonLd";
 import SpecList from "@/components/site/SpecList";
 import { applicationPages } from "@/content/applications";
@@ -80,6 +81,7 @@ async function DesignContent({ params }: { params: Promise<{ slug: string }> }) 
                 <SlabVisual id={`detail-${d.slug}`} image={d.image} palette={d.palette} look={d.look} alt={`${d.name} porcelain slab`} sizes="(min-width:1024px) 45vw, 100vw" priority wide className="!h-full" />
               </div></div>
             </ProductZoom>
+            {d.image && <SlabViewer src={d.image} name={d.name} />}
             <p className="mt-3 text-[11px] uppercase tracking-[0.16em] text-sage">
               Florim photography · request a sample to see true color and finish
             </p>

@@ -27,6 +27,7 @@ const moreLinks = [
   { label: "Pricing", href: "/pricing" },
   { label: "Design Origins", href: "/design-origins" },
   { label: "Performance", href: "/performance" },
+  { label: "My account", href: "/portal" },
 ];
 
 export default function SiteNav() {
@@ -63,6 +64,7 @@ export default function SiteNav() {
             Florim Stone · Atlanta, Georgia
           </p>
           <div className="flex items-center gap-8">
+            <Link href="/portal" prefetch={false} className="uppercase tracking-[0.2em] hover:text-off-white">My account</Link>
             <a href={contact.phoneHref} className="flex items-center gap-2 hover:text-off-white">
               <Phone className="size-3.5 text-champagne" aria-hidden="true" />
               {contact.phone}

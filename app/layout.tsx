@@ -10,6 +10,7 @@ import Analytics from "@/components/site/Analytics";
 import JsonLd from "@/components/site/JsonLd";
 import { gaId } from "@/content/integrations";
 import { contact } from "@/content/surfaces";
+import { Suspense } from "react";
 import "./globals.css";
 
 const geistSans = Geist({ variable: "--font-geist-sans", subsets: ["latin"] });
@@ -68,7 +69,10 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         />
         {gaId && <Analytics id={gaId} />}
         <CartProvider>
-          <SiteNav />
+          {/* Suspense: the menu reads the URL, which is unknown ahead of time on portal record pages. */}
+          <Suspense fallback={<div className="h-20 lg:h-32" />}>
+            <SiteNav />
+          </Suspense>
           <main id="top" className="flex-1">{children}</main>
           <SiteFooter />
           <CartDrawer />

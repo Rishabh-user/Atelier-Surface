@@ -59,5 +59,5 @@ export const contact = {
   address: "1395 Chattahoochee Avenue, Atlanta, GA 30318",
   phone: "678-395-7060",
   phoneHref: "tel:+16783957060",
-  email: "mani.majano@mitt2.com",
+  email: "hi@ateliersurfaces.com",
 };

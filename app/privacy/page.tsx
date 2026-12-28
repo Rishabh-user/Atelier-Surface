@@ -30,7 +30,8 @@ const sections = [
     h: "Hosting logs",
     p: "Our hosting provider may record technical data, such as IP address, browser type and pages requested, to run and protect the site.",
   },
-  {
+  { h: "Trade accounts and orders", p: "If you apply for or use an account, we store your name, business, email, password (in hashed form), price tier and the orders you place, including delivery addresses, to run your account. Signing in sets a cookie that keeps you signed in for up to eight hours." },
+    {
     h: "Analytics and advertising",
     p: gaId
       ? "We use Google Analytics to see which pages are visited and which forms are used. Google sets cookies and receives technical data about your visit. We do not use advertising cookies."
@@ -50,7 +51,7 @@ export default function PrivacyPage() {
       <section className="section-pad">
         <div className="mx-auto max-w-[760px]">
           <p className="text-[13px] uppercase tracking-[0.16em] text-sage">
-            Draft, pending legal review · Last updated December 23, 2026
+            Draft, pending legal review · Last updated December 28, 2026
           </p>
           {sections.map((s) => (
             <div key={s.h} className="mt-10">
