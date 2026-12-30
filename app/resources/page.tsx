@@ -130,7 +130,7 @@ export default function ResourcesPage() {
       <section className="section-pad bg-ivory">
         <div className="mx-auto max-w-[1440px]">
           <p className="eyebrow mb-4 text-sage">Library</p>
-          <h2 className="display-h2 mb-12 max-w-[18ch]">Brochures, flyers &amp; guides.</h2>
+          <h2 className="display-h2 mb-12 max-w-[18ch]">Guides on this site.</h2>
           <ul className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
             {sheets.map((s) => (
               <li key={s.t}>

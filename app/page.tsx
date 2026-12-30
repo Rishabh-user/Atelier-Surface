@@ -118,9 +118,9 @@ export default function Home() {
               {designOrigins.map((o, i) => {
                 const s = bySlug(o.swatch);
                 return (
-                  <Reveal as="li" key={o.part} delay={i * 80} className="bg-forest-deep">
+                  <Reveal as="li" key={o.part} delay={i * 80} className="bg-forest-deep md:max-lg:last:col-span-2">
                     <div className="group h-full">
-                      <div className="aspect-[16/10] overflow-hidden md:aspect-[4/3] lg:aspect-[4/5]">
+                      <div className="aspect-[16/10] overflow-hidden md:aspect-[4/3] md:max-lg:[li:last-child_&]:aspect-[8/3] lg:aspect-[4/5]">
                         <div className="size-full transition-transform duration-[900ms] group-hover:scale-105">
                           <SlabVisual id={`origin-${s.slug}`} image={s.image} palette={s.palette} look={s.look} alt={`${s.name} porcelain slab`} sizes="(min-width:1024px) 20vw, 50vw" />
                         </div>

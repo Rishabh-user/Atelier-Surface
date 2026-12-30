@@ -57,7 +57,7 @@ export const designOrigins = [
 
 export const contact = {
   address: "1395 Chattahoochee Avenue, Atlanta, GA 30318",
-  phone: "678-395-7060",
-  phoneHref: "tel:+16783957060",
+  phone: "678-395-7705",
+  phoneHref: "tel:+16783957705",
   email: "hi@ateliersurfaces.com",
 };

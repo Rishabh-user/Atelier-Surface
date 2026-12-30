@@ -226,19 +226,26 @@
 @media (prefers-reduced-motion: reduce) { .slab-lift { display: none; } }
 
 /* Phones and tablets */
-@media (max-width: 1023px) {
-  /* 16px stops iOS from zooming the page when a field is focused. */
+@media (max-width: 1023px), (pointer: coarse) {
+  /* 16px stops iOS from zooming the page when a field is focused (tablets in landscape too). */
   input:not([type="checkbox"]):not([type="radio"]), select, textarea { font-size: 16px; }
+}
+
+@media (max-width: 1023px) {
   /* Finger-sized links. */
   .text-link { padding-top: 8px; }
-  footer li > a, footer li + li > a, footer p > a, footer a[href^="tel:"], footer a[href^="mailto:"], [aria-label="Breadcrumb"] a { display: inline-flex; padding-block: 5px; }
+  header a[href="/portal"], header a[href^="tel:"], header a[href^="mailto:"] { padding-block: 5px; }
+  footer li > a, footer p > a, footer a[href="#top"], footer a[href^="tel:"], footer a[href^="mailto:"], [aria-label="Breadcrumb"] a { display: inline-flex; padding-block: 5px; }
 }
 /* Portal tables: each row becomes a labelled card on phones. */
 @media (max-width: 639px) {
-  .stack-table, .stack-table tbody, .stack-table tr, .stack-table td { display: block; min-width: 0; }
+  .stack-table, .stack-table tbody { display: block; min-width: 0; }
   .stack-table thead { display: none; }
-  .stack-table tr { border-bottom: 1px solid var(--ink); padding: 12px 0; }
-  .stack-table td { display: flex; align-items: center; justify-content: space-between; gap: 16px; border: 0; padding: 4px 0; text-align: right; overflow-wrap: anywhere; }
-  .stack-table td::before { content: attr(data-label); flex-shrink: 0; text-align: left; font-size: 10px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--sage); }
+  .stack-table tr { display: grid; grid-template-columns: repeat(auto-fill, minmax(76px, 1fr)); align-items: end; gap: 8px 10px; border-bottom: 1px solid var(--line); padding: 14px 0; }
+  .stack-table td { display: flex; min-width: 0; flex-direction: column; align-items: flex-start; gap: 3px; border: 0; padding: 0; overflow-wrap: anywhere; }
+  .stack-table td:first-child { grid-column: 1 / -1; font-size: 16px; }
+  .stack-table td:first-child::before { display: none; }
+  .stack-table td::before { content: attr(data-label); font-size: 10px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--sage); }
   .stack-table td:empty { display: none; }
+  .stack-table td > span, .stack-table td input { max-width: 100%; }
 }

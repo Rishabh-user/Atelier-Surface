@@ -22,6 +22,10 @@ export const Badge = ({ status }: { status: OrderStatus }) => <span className="b
 
 type Cell = React.ReactElement<{ children?: React.ReactNode; "data-label"?: string }>;
 
+/** Cells grouped in a fragment (e.g. `money && <>…</>`) are unpacked so each gets its own label. */
+const cells = (node: React.ReactNode): Cell[] =>
+  (React.Children.toArray(node) as Cell[]).flatMap((c) => (c.type === React.Fragment ? cells(c.props.children) : [c]));
+
 /** Each cell carries its column name, which phones show beside the value (see .stack-table). */
 export function Table({ head, children }: { head: string[]; children: React.ReactNode }) {
   const rows = React.Children.map(children, (row) =>
@@ -29,7 +33,7 @@ export function Table({ head, children }: { head: string[]; children: React.Reac
       ? React.cloneElement(
           row,
           undefined,
-          (React.Children.toArray(row.props.children) as Cell[]).map((cell, i) =>
+          cells(row.props.children).map((cell, i) =>
             React.cloneElement(cell, { "data-label": head[i] }, <span>{cell.props.children}</span>),
           ),
         )

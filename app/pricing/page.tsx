@@ -44,7 +44,7 @@ export default function PricingPage() {
       <section className="section-pad">
         <div className="mx-auto max-w-[1440px]">
           <p className="eyebrow mb-4 text-sage">Price groups</p>
-          <h2 className="display-h2 max-w-[20ch]">One slab size, six tiers.</h2>
+          <h2 className="display-h2 max-w-[20ch]">One slab size, six price groups.</h2>
           <p className="mt-6 max-w-[62ch] text-[17px] leading-[1.8] text-foreground/85">
             Each slab is {slabFacts.size}. Prices are per slab at suggested retail and cover the material only; availability, tax, delivery, fabrication and installation are quoted by project.
           </p>

@@ -143,7 +143,7 @@ export default function SiteFooter() {
         </div>
 
         <div className="mx-auto mt-16 flex max-w-[1440px] flex-col gap-4 border-t border-off-white/15 py-7 text-[11px] uppercase tracking-[0.18em] text-off-white/50 md:flex-row md:items-center md:justify-between">
-          <span>© 2026 Atelier Surfaces · Florim Stone · Made in Italy</span>
+          <span>© Atelier Surfaces · Florim Stone · Made in Italy</span>
           <span className="normal-case tracking-normal text-off-white/40">Prices are suggested retail, for material only. Photography courtesy of Florim.</span>
           <a href="#top" className="inline-flex items-center gap-2 text-off-white/70 hover:text-off-white">
             Back to top <ArrowUp className="size-3.5" />
