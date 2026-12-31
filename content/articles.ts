@@ -18,7 +18,7 @@ export const articles: Article[] = [
     slug: "porcelain-vs-quartz-countertops",
     title: "Porcelain vs. quartz countertops",
     description: "How large-format porcelain and engineered quartz differ on heat, sunlight, weight, maintenance and edges.",
-    image: { src: "/img/kitchen-worktop.jpg", alt: "Porcelain worktop with sink and hob" },
+    image: { src: "/img/kitchen-worktop.jpg", alt: "Porcelain countertop with sink and hob" },
     sections: [
       { h: "What each material is", p: ["Porcelain slabs are mineral material fired at very high temperature; FLORIM stone is fired above 2,100°F. Engineered quartz is crushed quartz held together with a resin binder."] },
       { h: "Heat and sunlight", p: ["The resin in quartz can scorch or discolor under a hot pan, and can fade or yellow in sunlight. Porcelain has no resin and is UV stable, so it can be used indoors and out."] },

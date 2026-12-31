@@ -13,7 +13,7 @@ const topics = [
   { id: "samples", label: "Request samples" },
   { id: "product", label: "Product inquiry" },
   { id: "quote", label: "Project quote" },
-  { id: "trade", label: "Trade account / pricing" },
+  { id: "trade", label: "Trade pricing" },
   { id: "consultation", label: "Project consultation" },
   { id: "inventory", label: "Check availability" },
   { id: "visit", label: "Plan a slab-yard visit" },
@@ -48,7 +48,7 @@ export default function ContactForm() {
     }
     if (get("designs")) lines.push(`Designs / finish / article number: ${get("designs")}`);
     lines.push("", get("message"));
-    void send(f, `Florim Stone: ${label}`, lines.join("\n"));
+    void send(f, `Atelier Surfaces: ${label}`, lines.join("\n"));
   }
 
   return (

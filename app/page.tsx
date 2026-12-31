@@ -7,7 +7,6 @@ import MaterialLibrary from "@/components/site/MaterialLibrary";
 import Reveal from "@/components/site/Reveal";
 import SlabVisual from "@/components/site/SlabVisual";
 import { buttonVariants } from "@/components/ui/button";
-import { money, priceGroups } from "@/content/pricing";
 import { contact, designOrigins, surfaces } from "@/content/surfaces";
 import { cn } from "@/lib/utils";
 
@@ -21,8 +20,8 @@ const performance = [
 ];
 
 const applications = [
-  { t: "Kitchen worktops & islands", c: "One slab covers most islands without a seam.", img: "/img/home-kitchen-worktop.jpg", alt: "Stone-effect kitchen worktop with hob and tap" },
-  { t: "Splashbacks & feature walls", c: "Continuous surfaces with fewer joints.", img: "/img/home-kitchen-backsplash.jpg", alt: "Porcelain kitchen backsplash and worktop" },
+  { t: "Kitchen countertops & islands", c: "One slab covers most islands without a seam.", img: "/img/home-kitchen-worktop.jpg", alt: "Stone-effect kitchen countertop with cooktop and tap" },
+  { t: "Backsplashes & feature walls", c: "Continuous surfaces with fewer joints.", img: "/img/home-kitchen-backsplash.jpg", alt: "Porcelain kitchen backsplash and countertop" },
   { t: "Tables & furniture", c: "Large faces for tabletops and fronts.", img: "/img/home-marble-table.jpg", alt: "Marble-effect porcelain table top" },
   { t: "Living & interior spaces", c: "Floors, walls and fireplace surrounds.", img: "/img/home-living-room.jpg", alt: "Elegant living room interior" },
   { t: "Bars, hospitality & dining", c: "Built for heat, stains and daily use.", img: "/img/home-dining-table.jpg", alt: "Restaurant dining table in a hotel interior" },
@@ -30,7 +29,7 @@ const applications = [
 ];
 
 const trade = [
-  { n: "01", t: "Request samples", c: "Samples and the current price list, sent to your studio or shop." },
+  { n: "01", t: "Request samples", c: "Samples and trade pricing, sent to your studio or shop." },
   { n: "02", t: "Select your slabs", c: "Visit our Atlanta slab yard and choose the exact slab for the job." },
   { n: "03", t: "Name the specifier", c: "Add the designer or builder to your PO to register the $200-per-slab referral." },
 ];
@@ -59,7 +58,7 @@ export default function Home() {
 
           <Reveal className="mx-auto mt-14 grid max-w-[1440px] gap-4 sm:grid-cols-3 lg:mt-20 lg:gap-6">
             {[
-              { src: "/img/home-kitchen-backsplash.jpg", alt: "Kitchen with porcelain backsplash and worktop", cls: "" },
+              { src: "/img/home-kitchen-backsplash.jpg", alt: "Kitchen with porcelain backsplash and countertop", cls: "" },
               { src: "/img/home-marble-table.jpg", alt: "Marble-effect porcelain table top", cls: "sm:translate-y-8" },
               { src: "/img/home-living-room.jpg", alt: "Living room interior", cls: "" },
             ].map((p) => (
@@ -231,7 +230,7 @@ export default function Home() {
               {[
                 { t: "Choose a design", c: "Compare four palettes and pick a few favorites.", href: "/collection", cta: "Browse the collection" },
                 { t: "See the finish in person", c: "Request samples or visit our Atlanta slab yard.", href: "/contact?topic=samples", cta: "Request samples" },
-                { t: "Get a project quote", c: "Share your dimensions and ask for fabrication, delivery and installation pricing.", href: "/cart", cta: "Build a quote" },
+                { t: "Get a project quote", c: "Share your dimensions and ask for fabrication, delivery and installation pricing.", href: "/quote-basket", cta: "Build a quote" },
               ].map((s, i) => (
                 <li key={s.t} className="grid grid-cols-[56px_1fr] gap-4 py-7 sm:grid-cols-[56px_1fr_auto] sm:items-center">
                   <span className="font-serif text-[32px] leading-none text-champagne">{i + 1}</span>
@@ -246,25 +245,22 @@ export default function Home() {
           </div>
         </section>
 
-        {/* PRICING */}
+        {/* QUOTES AND TRADE PRICING */}
         <section className="section-pad bg-ivory">
           <div className="mx-auto max-w-[1440px]">
-            <div className="flex flex-wrap items-end justify-between gap-6">
-              <div>
-                <p className="eyebrow mb-4 text-sage">Pricing</p>
-                <h2 className="display-h2 max-w-[18ch]">Six price groups. One clear list.</h2>
-              </div>
-              <Link href="/pricing" className={buttonVariants({ size: "lg" })}>
-                Full price list <ArrowRight />
-              </Link>
-            </div>
-            <ul className="mt-12 grid gap-px bg-line sm:grid-cols-2 lg:grid-cols-6">
-              {priceGroups.map((g) => (
-                <li key={g.group} className="bg-off-white p-6">
-                  <p className="eyebrow text-sage">Group {g.group}</p>
-                  <p className="mt-3 min-h-[2.4em] font-serif text-[22px] leading-tight">{g.name}</p>
-                  <p className="mt-5 font-serif text-[34px] leading-none tabular-nums">{money(g.msrp)}</p>
-                  <p className="mt-1.5 text-[11px] uppercase tracking-[0.12em] text-sage">per slab, MSRP</p>
+            <p className="eyebrow mb-4 text-sage">Pricing</p>
+            <h2 className="display-h2 max-w-[20ch]">Quoted for your project.</h2>
+            <ul className="mt-12 grid gap-px bg-line md:grid-cols-2">
+              {[
+                { t: "Request a quote", c: "Tell us the designs, finishes and slab count. We confirm availability and price your project.", h: "/contact?topic=quote" },
+                { t: "Request trade pricing", c: "Fabricators, dealers and showrooms: apply for a trade account or ask for trade pricing.", h: "/trade/apply" },
+              ].map((x) => (
+                <li key={x.t} className="flex flex-col items-start gap-6 bg-off-white p-8 lg:p-10">
+                  <h3 className="font-serif text-[34px] leading-none">{x.t}</h3>
+                  <p className="max-w-[46ch] text-[16px] leading-[1.75] text-foreground/85">{x.c}</p>
+                  <Link href={x.h} className={cn(buttonVariants({ size: "lg" }), "mt-auto")}>
+                    {x.t} <ArrowRight />
+                  </Link>
                 </li>
               ))}
             </ul>
@@ -276,7 +272,7 @@ export default function Home() {
           <div className="mx-auto grid max-w-[1440px] gap-14 lg:grid-cols-[1fr_1.2fr] lg:gap-24">
             <Reveal>
               <p className="eyebrow mb-5 text-champagne">05 / Designers · Architects · Builders · Fabricators</p>
-              <h2 className="display-h2 !text-off-white">Your local Florim surface partner.</h2>
+              <h2 className="display-h2 !text-off-white">Your local surface partner.</h2>
               <p className="mt-6 max-w-[48ch] text-[17px] leading-[1.75] text-off-white/80">
                 Atelier Surfaces supports the trade with material curation, sampling, project
                 pricing and coordination. Bring us your drawings, elevations or inspiration and we
@@ -311,11 +307,11 @@ export default function Home() {
           <Reveal className="mx-auto grid max-w-[1440px] gap-12 lg:grid-cols-2 lg:gap-24">
             <div>
               <p className="eyebrow mb-5 text-sage">06 / Visit the slab yard</p>
-              <h2 className="display-h2">Put Florim Stone in your next project.</h2>
+              <h2 className="display-h2">Bring exceptional surfaces to your next project.</h2>
             </div>
             <div className="space-y-8">
               <p className="max-w-[50ch] text-[17px] leading-[1.75] text-foreground/85">
-                Request samples and the current price list, or visit us to select slabs in person.
+                Request samples, a project quote or trade pricing, or visit us to select slabs in person.
               </p>
               <address className="border-l border-champagne pl-6 text-[16px] not-italic leading-[1.8] text-ink">
                 Atelier Surfaces
@@ -327,7 +323,7 @@ export default function Home() {
                 <a href={`mailto:${contact.email}`} className="underline-offset-4 hover:underline">{contact.email}</a>
               </address>
               <div className="flex flex-wrap gap-4">
-                <a href={`mailto:${contact.email}?subject=Florim%20sample%20request`} className={buttonVariants({ size: "lg" })}>
+                <a href={`mailto:${contact.email}?subject=Sample%20request`} className={buttonVariants({ size: "lg" })}>
                   Request samples
                 </a>
                 <a href={contact.phoneHref} className={buttonVariants({ variant: "outline", size: "lg" })}>

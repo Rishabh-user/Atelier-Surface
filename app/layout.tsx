@@ -8,7 +8,7 @@ import SiteNav from "@/components/site/SiteNav";
 import { allowIndexing, siteUrl } from "@/content/site";
 import Analytics from "@/components/site/Analytics";
 import JsonLd from "@/components/site/JsonLd";
-import { gaId } from "@/content/integrations";
+import { gtmId } from "@/content/integrations";
 import { contact } from "@/content/surfaces";
 import { Suspense } from "react";
 import "./globals.css";
@@ -32,11 +32,11 @@ export const metadata: Metadata = {
   verification: { google: process.env.GOOGLE_SITE_VERIFICATION },
   openGraph: { type: "website", siteName: "Atelier Surfaces", locale: "en_US" },
   title: {
-    default: "Porcelain Slabs Atlanta | Atelier Surfaces, FLORIM Stone",
+    default: "Architectural Surface Distributor in Georgia | Atelier Surfaces",
     template: "%s | Atelier Surfaces",
   },
   description:
-    "Italian 12 mm porcelain slabs by Florim Stone, 63″ × 126″, made in Italy. Samples, slab selection and trade pricing from Atelier Surfaces in Atlanta, Georgia.",
+    "Georgia distributor of premium architectural surfaces. Porcelain slabs, samples, project quotes and trade pricing for fabricators, designers and builders.",
   applicationName: "Atelier Surfaces",
 };
 
@@ -67,7 +67,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             areaServed: "Georgia",
           }}
         />
-        {gaId && <Analytics id={gaId} />}
+        {gtmId && <Analytics id={gtmId} />}
         <CartProvider>
           {/* Suspense: the menu reads the URL, which is unknown ahead of time on portal record pages. */}
           <Suspense fallback={<div className="h-20 lg:h-32" />}>

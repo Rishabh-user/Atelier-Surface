@@ -1,7 +1,11 @@
 /**
  * Optional services, switched on with environment variables. See .env.example.
  */
-export const gaId = process.env.NEXT_PUBLIC_GA_ID;
+/**
+ * Google Tag Manager container. Google Analytics is connected inside it, so do
+ * not add a separate GA4 ID: visits would be counted twice.
+ */
+export const gtmId = process.env.NEXT_PUBLIC_GTM_ID ?? "GTM-5FJFXLWN";
 
 export const formsDeliveredByServer = Boolean(
   process.env.LEAD_WEBHOOK_URL ||

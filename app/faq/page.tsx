@@ -20,7 +20,7 @@ const faqs = [
   { q: "How heavy is it?", a: "About 6.1 lb per square foot, roughly one-third the weight of 3 cm granite or quartz." },
   { q: "What finishes are available?", a: "Glossy Mirror, Matte, Matte Silk and Matte Leather. Not every design is offered in every finish: each design page lists its finishes and product codes." },
   { q: "Is it food safe?", a: "Yes. There are no resins or binders, and the surface is non-porous, so bacteria and mold have nowhere to grow." },
-  { q: "How do I get samples or pricing?", a: "Send us a request and we will arrange samples and the current price list. Trade customers can also select slabs at our Atlanta slab yard." },
+  { q: "How do I get samples or pricing?", a: "Send us a request and we will arrange samples, a project quote or trade pricing. Trade customers can also select slabs at our Atlanta slab yard." },
 ];
 
 export default function FaqPage() {
@@ -36,7 +36,6 @@ export default function FaqPage() {
           </>
         }
         lead="Straight answers about how Florim Stone performs, how it is fabricated and how to get started."
-        image={{ src: "/img/interior-stairs.jpg", alt: "Interior with stone-effect porcelain wall and floor" }}
       />
       <section className="section-pad">
         <div className="mx-auto max-w-[960px]">

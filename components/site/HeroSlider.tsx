@@ -15,9 +15,9 @@ const slides = [
     image: "/hero/kitchen-marble-wall.jpg",
     alt: "Kitchen with a veined marble-effect porcelain wall and island in FLORIM stone",
     position: "50% 40%",
-    kicker: "The Florim Stone collection",
-    title: ["Material.", "At its most", "expressive."],
-    copy: "Italian porcelain panels, selected for spaces of distinction. Remarkable color, natural movement and a new sense of scale.",
+    kicker: "Atelier Surfaces · Georgia",
+    title: ["Exceptional", "Surfaces.", "Extraordinary", "Spaces."],
+    copy: "Your Georgia distributor of premium architectural surfaces, serving fabricators, architects, designers, builders and kitchen & bath professionals.",
     caption: "Feature wall and island · 12 mm",
   },
   {
@@ -35,18 +35,18 @@ const slides = [
     id: "cook",
     label: "Natural movement",
     image: "/hero/golden-marble-kitchen.jpg",
-    alt: "Golden marble-effect porcelain worktop beside a hob, set with fresh tomatoes",
+    alt: "Golden marble-effect porcelain countertop beside a cooktop, set with fresh tomatoes",
     position: "50% 50%",
     kicker: "Made for real kitchens",
     title: ["Beauty,", "engineered for", "real life."],
     copy: "Heat tolerant, stain resistant and never sealed. Hot pans welcome.",
-    caption: "Worktop beside the hob",
+    caption: "Countertop beside the cooktop",
   },
   {
     id: "bw",
     label: "Black & white marble",
     image: "/hero/black-white-marble-basin.jpg",
-    alt: "Black-veined white porcelain worktop with a sculpted basin and black tap",
+    alt: "Black-veined white porcelain countertop with a sculpted basin and black tap",
     position: "50% 55%",
     kicker: "Graphic contrast · Breach A",
     title: ["Monochrome", "confidence,", "full scale."],
@@ -101,7 +101,7 @@ export default function HeroSlider() {
   return (
     <section
       aria-roledescription="carousel"
-      aria-label="Featured Florim Stone surfaces"
+      aria-label="Featured surfaces"
       className="bg-ivory"
       onMouseEnter={() => setHover(true)}
       onMouseLeave={() => setHover(false)}
@@ -166,7 +166,7 @@ export default function HeroSlider() {
             </p>
             <h1 className="font-serif text-[clamp(46px,5.6vw,92px)] font-medium leading-[0.96] text-ink">
               {s.title.map((line, li) => (
-                <span key={li} className={cn("block", li === 2 && "italic text-forest")}>
+                <span key={li} className={cn("block", li >= 2 && "italic text-forest")}>
                   {line}
                 </span>
               ))}

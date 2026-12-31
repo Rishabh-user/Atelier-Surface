@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 
 import PageHero from "@/components/site/PageHero";
-import { formsDeliveredByServer, gaId } from "@/content/integrations";
+import { formsDeliveredByServer } from "@/content/integrations";
 import { contact } from "@/content/surfaces";
 
 // DRAFT: describes what the site does today. Needs legal review, and must be
@@ -19,8 +19,8 @@ const sections = [
       : "The sample, quote, trade and contact forms open a message in your own email app. The website does not store what you type. We receive it only if you send that email, and we use it to answer your request.",
   },
   {
-    h: "Your cart",
-    p: "The slabs you add to the cart are saved in your browser's local storage, on your device. Clearing the cart or your browser data removes them.",
+    h: "Your quote basket",
+    p: "The slabs you add to the quote basket are saved in your browser's local storage, on your device. Clearing the basket or your browser data removes them.",
   },
   {
     h: "Videos and other services",
@@ -33,9 +33,7 @@ const sections = [
   { h: "Trade accounts and orders", p: "If you apply for or use an account, we store your name, business, email, password (in hashed form), price tier and the orders you place, including delivery addresses, to run your account. Signing in sets a cookie that keeps you signed in for up to eight hours." },
     {
     h: "Analytics and advertising",
-    p: gaId
-      ? "We use Google Analytics to see which pages are visited and which forms are used. Google sets cookies and receives technical data about your visit. We do not use advertising cookies."
-      : "The site does not currently use analytics or advertising cookies. We will update this policy before that changes.",
+    p: "We use Google Tag Manager and Google Analytics to see which pages are visited and which forms, phone links and downloads are used. Google sets cookies and receives technical data about your visit.",
   },
 ];
 
@@ -51,7 +49,7 @@ export default function PrivacyPage() {
       <section className="section-pad">
         <div className="mx-auto max-w-[760px]">
           <p className="text-[13px] uppercase tracking-[0.16em] text-sage">
-            Draft, pending legal review · Last updated December 28, 2026
+            Draft, pending legal review · Last updated December 30, 2026
           </p>
           {sections.map((s) => (
             <div key={s.h} className="mt-10">

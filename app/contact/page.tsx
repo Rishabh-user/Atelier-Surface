@@ -8,7 +8,7 @@ import { contact } from "@/content/surfaces";
 
 export const metadata: Metadata = {
   title: "Contact & Request Samples",
-  description: "Request Florim Stone samples, open a trade account or plan a visit to the Atelier Surfaces slab yard in Atlanta.",
+  description: "Request samples or a project quote, ask about trade pricing, or plan a visit to the Atelier Surfaces slab yard in Atlanta.",
 };
 
 export default function ContactPage() {
@@ -22,8 +22,7 @@ export default function ContactPage() {
             Let&apos;s talk <em className="text-forest">surfaces.</em>
           </>
         }
-        lead="Tell us about your project and we will arrange samples, the current price list or a visit to our slab yard."
-        image={{ src: "/img/kitchen-worktop.jpg", alt: "Stone-effect porcelain kitchen worktop with hob and tap" }}
+        lead="Tell us about your project and we will arrange samples, a project quote, trade pricing or a visit to our slab yard."
       />
       <section className="section-pad">
         <div className="mx-auto grid max-w-[1440px] gap-16 lg:grid-cols-[1.4fr_1fr] lg:gap-24">

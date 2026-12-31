@@ -5,8 +5,8 @@ import { buttonVariants } from "@/components/ui/button";
 import { contact } from "@/content/surfaces";
 
 export default function CtaBand({
-  title = "Put Florim Stone in your next project.",
-  copy = "Request samples and the current price list, or visit our Atlanta slab yard to select slabs in person.",
+  title = "Bring exceptional surfaces to your next project.",
+  copy = "Request samples, a project quote or trade pricing, or visit our Atlanta slab yard to select slabs in person.",
 }: {
   title?: string;
   copy?: string;

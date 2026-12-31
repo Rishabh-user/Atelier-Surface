@@ -13,13 +13,13 @@ export const metadata: Metadata = {
 // FLORIM marketing photography. Add Atelier's own projects (with client
 // permission) here as they are completed.
 const shots = [
-  { src: "/img/home-kitchen-worktop.jpg", t: "Kitchen worktop", href: "/applications/kitchen-countertops" },
+  { src: "/img/home-kitchen-worktop.jpg", t: "Kitchen countertop", href: "/applications/kitchen-countertops" },
   { src: "/img/home-living-room.jpg", t: "Living space", href: "/applications/fireplace-cladding" },
   { src: "/img/home-marble-table.jpg", t: "Marble-look table", href: "/applications/furniture-bars" },
   { src: "/img/home-rooftop-pool.jpg", t: "Rooftop terrace", href: "/applications/facades" },
   { src: "/img/bath-vanity.jpg", t: "Bathroom vanity", href: "/applications/bathrooms-showers" },
   { src: "/img/home-lounge.jpg", t: "Hospitality lounge", href: "/applications/furniture-bars" },
-  { src: "/img/home-kitchen-backsplash.jpg", t: "Backsplash and worktop", href: "/applications/kitchen-countertops" },
+  { src: "/img/home-kitchen-backsplash.jpg", t: "Backsplash and countertop", href: "/applications/kitchen-countertops" },
   { src: "/img/home-dining-table.jpg", t: "Dining room", href: "/applications/furniture-bars" },
   { src: "/img/home-basin.jpg", t: "Integrated basin", href: "/applications/bathrooms-showers" },
 ];

@@ -20,7 +20,7 @@ export const applicationPages: ApplicationPage[] = [
     name: "Kitchen countertops & islands",
     seo: { title: "Porcelain Countertops Georgia", description: "12 mm porcelain kitchen countertops and waterfall islands for Atlanta and Georgia projects. Heat resistant, never sealed, 63″ × 126″ slabs." },
     h1: "Porcelain kitchen countertops",
-    lead: "Large slabs for islands, worktops, waterfall ends and full-height backsplashes.",
+    lead: "Large slabs for islands, countertops, waterfall ends and full-height backsplashes.",
     image: { src: "/img/kitchen-island.jpg", alt: "Stone-effect porcelain island in a modern kitchen" },
     benefits: [
       { t: "Fewer seams", c: "One 63″ × 126″ slab covers most islands without a joint." },

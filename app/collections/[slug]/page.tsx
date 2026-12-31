@@ -6,6 +6,7 @@ import { ArrowRight } from "lucide-react";
 
 import CtaBand from "@/components/site/CtaBand";
 import PageHero from "@/components/site/PageHero";
+import { slabPanels } from "@/content/banners";
 import SlabCard from "@/components/site/SlabCard";
 import { buttonVariants } from "@/components/ui/button";
 import { products } from "@/content/catalog";
@@ -33,7 +34,7 @@ async function SetContent({ params }: Params) {
 
   return (
     <>
-      <PageHero crumbs={[{ label: "Products", href: "/collection" }, { label: s.title }]} eyebrow="Collection" title={s.title} lead={`${s.line}. ${items.length} designs.`} />
+      <PageHero crumbs={[{ label: "Products", href: "/collection" }, { label: s.title }]} eyebrow="Collection" title={s.title} lead={`${s.line}. ${items.length} designs.`} panels={slabPanels(items.map((d) => d.slug))} />
       <section className="section-pad">
         <div className="mx-auto max-w-[1440px]">
           <ul className="grid grid-cols-2 gap-x-4 gap-y-12 md:grid-cols-3 lg:grid-cols-4 lg:gap-x-6">

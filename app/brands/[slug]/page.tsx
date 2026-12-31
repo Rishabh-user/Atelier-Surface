@@ -35,7 +35,6 @@ async function BrandContent({ params }: Params) {
         eyebrow={`${b.material} · Made in ${b.madeIn}`}
         title={b.name}
         lead={b.summary}
-        image={b.image}
       />
       <section className="section-pad">
         <div className="mx-auto grid max-w-[1440px] gap-12 lg:grid-cols-2 lg:gap-24">

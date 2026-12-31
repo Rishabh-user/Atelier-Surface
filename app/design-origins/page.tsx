@@ -27,7 +27,6 @@ export default function DesignOriginsPage() {
           </>
         }
         lead="Each design is Florim's interpretation of a natural stone, a place or a design idea. Verona, the Apuan Alps, Matera, Agra: a place makes the slab memorable."
-        image={{ src: "/img/marble-table.jpg", alt: "Breccia marble-effect porcelain table set for a meal" }}
       />
 
       {/* basis explainer */}

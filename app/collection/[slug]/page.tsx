@@ -6,7 +6,7 @@ import { ArrowRight } from "lucide-react";
 
 import CtaBand from "@/components/site/CtaBand";
 import PageHero from "@/components/site/PageHero";
-import { finishLabel, groupOf, money, priceItems } from "@/content/pricing";
+import { finishLabel, priceItems } from "@/content/pricing";
 import SlabCard from "@/components/site/SlabCard";
 import AddToCart from "@/components/cart/AddToCart";
 import SlabVisual from "@/components/site/SlabVisual";
@@ -18,6 +18,7 @@ import { applicationPages } from "@/content/applications";
 import { getBrand } from "@/content/brands";
 import { getProduct, products } from "@/content/catalog";
 import PrintButton from "@/components/site/PrintButton";
+import { slabPanels } from "@/content/banners";
 import { siteUrl } from "@/content/site";
 import { buttonVariants } from "@/components/ui/button";
 import { basisCopy, finishNotes, parts } from "@/content/designs";
@@ -71,6 +72,7 @@ async function DesignContent({ params }: { params: Promise<{ slug: string }> }) 
         eyebrow={`${part.title} · ${d.look}`}
         title={d.name}
         lead={d.pattern}
+        panels={slabPanels([d.slug, ...related.map((r) => r.slug)], d.slug)}
       />
 
       <section className="section-pad">
@@ -119,23 +121,18 @@ async function DesignContent({ params }: { params: Promise<{ slug: string }> }) 
               </div>
             </dl>
 
-            <h2 className="mt-12 font-serif text-[32px]">Finishes, price &amp; order</h2>
+            <h2 className="mt-12 font-serif text-[32px]">Finishes &amp; quote</h2>
             <ul className="mt-5 divide-y divide-line border-y border-line">
               {items.length > 0
                 ? items.map((it) => {
-                    const g = groupOf(it.group);
                     return (
                       <li key={it.article} className="flex flex-col gap-4 py-5 sm:flex-row sm:items-center sm:justify-between">
                         <div>
                           <p className="font-serif text-[24px] leading-none">{finishLabel[it.finish]}</p>
                           <p className="mt-1.5 max-w-[46ch] text-[13px] text-sage">{finishNotes[it.finish]}</p>
-                          <p className="mt-2 text-[11px] uppercase tracking-[0.16em] text-ink">Article {it.article} · Price group {it.group}</p>
+                          <p className="mt-2 text-[11px] uppercase tracking-[0.16em] text-ink">Article {it.article}</p>
                         </div>
-                        <div className="flex items-center gap-5 sm:text-right">
-                          <div>
-                            <p className="font-serif text-[28px] leading-none tabular-nums">{money(g.msrp)}</p>
-                            <p className="mt-1 text-[11px] uppercase tracking-[0.12em] text-sage">per slab, suggested retail</p>
-                          </div>
+                        <div className="shrink-0">
                           <AddToCart article={it.article} />
                         </div>
                       </li>
@@ -152,8 +149,7 @@ async function DesignContent({ params }: { params: Promise<{ slug: string }> }) 
                   ))}
             </ul>
             <p className="mt-3 text-[12px] leading-[1.6] text-sage">
-              Suggested retail (MSRP) in USD per 63″ × 126″ × 12 mm slab, for material only. Confirm availability, tax, delivery, fabrication and installation in your project quote.{" "}
-              <Link href="/pricing" className="text-link text-forest">See all price groups</Link>
+              Add the finishes you want to your quote basket. Slabs are 63″ × 126″ × 12 mm; we confirm pricing, availability and delivery for your project.
             </p>
 
             <div className="mt-10 flex flex-wrap items-center gap-x-8 gap-y-4">
@@ -164,7 +160,7 @@ async function DesignContent({ params }: { params: Promise<{ slug: string }> }) 
                 Request a sample <ArrowRight />
               </Link>
               <Link href={`/contact?topic=quote&design=${encodeURIComponent(d.name)}`} className="text-link text-ink">Request a quote</Link>
-              <Link href="/trade" className="text-link text-ink">Trade pricing</Link>
+              <Link href="/contact?topic=trade" className="text-link text-ink">Request trade pricing</Link>
             </div>
           </div>
         </div>
@@ -193,7 +189,7 @@ async function DesignContent({ params }: { params: Promise<{ slug: string }> }) 
             <h2 className="mb-6 font-serif text-[32px]">Documents &amp; availability</h2>
             <ul className="space-y-3 text-[15px]">
               <li><a className="text-link text-ink" href="/downloads/Atelier_Surfaces_Florim_Stone_Brochure.pdf" download>FLORIM stone brochure (PDF)</a></li>
-              <li><a className="text-link text-ink" href="/downloads/Atelier_Surfaces_Homeowner_Slab_Price_Guide_Dec2026.pdf" download>Slab price guide (PDF)</a></li>
+              <li><Link className="text-link text-ink" href="/contact?topic=trade">Request trade pricing</Link></li>
               <li><a className="text-link text-ink" href="https://www.florim.com/en/download" target="_blank" rel="noreferrer">FLORIM data sheets and certifications</a></li>
               <li><Link className="text-link text-ink" href="/resources">All technical resources</Link></li>
             </ul>

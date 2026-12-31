@@ -8,7 +8,7 @@ import { useCart, useCartDrawer } from "@/components/cart/CartProvider";
 import SlabVisual from "@/components/site/SlabVisual";
 import { buttonVariants } from "@/components/ui/button";
 import { getDesign } from "@/content/designs";
-import { finishLabel, money } from "@/content/pricing";
+import { finishLabel } from "@/content/pricing";
 import { cn } from "@/lib/utils";
 
 export function CartButton({ className }: { className?: string }) {
@@ -39,7 +39,7 @@ export function CartLineThumb({ slug, name }: { slug: string; name: string }) {
 
 export default function CartDrawer() {
   const { open, setOpen } = useCartDrawer();
-  const { lines, count, subtotal, setQty, remove } = useCart();
+  const { lines, count, setQty, remove } = useCart();
 
   React.useEffect(() => {
     if (!open) return;
@@ -58,14 +58,14 @@ export default function CartDrawer() {
       <button
         type="button"
         tabIndex={open ? 0 : -1}
-        aria-label="Close cart"
+        aria-label="Close quote basket"
         onClick={() => setOpen(false)}
         className={cn("absolute inset-0 bg-ink/50 transition-opacity duration-300", open ? "opacity-100" : "opacity-0")}
       />
       <aside
         role="dialog"
         aria-modal="true"
-        aria-label="Your slab cart"
+        aria-label="Your quote basket"
         className={cn(
           "absolute right-0 top-0 flex h-full w-full max-w-[440px] flex-col bg-off-white text-ink shadow-2xl transition-transform duration-300",
           open ? "translate-x-0" : "translate-x-full",
@@ -73,12 +73,12 @@ export default function CartDrawer() {
       >
         <div className="flex items-center justify-between border-b border-line px-6 py-5">
           <div>
-            <p className="eyebrow text-sage">Your cart</p>
+            <p className="eyebrow text-sage">Quote basket</p>
             <h2 className="mt-1 font-serif text-[28px] leading-none">
               {count} {count === 1 ? "slab" : "slabs"}
             </h2>
           </div>
-          <button type="button" onClick={() => setOpen(false)} aria-label="Close cart" className="inline-flex size-10 items-center justify-center border border-line">
+          <button type="button" onClick={() => setOpen(false)} aria-label="Close quote basket" className="inline-flex size-10 items-center justify-center border border-line">
             <X className="size-5" />
           </button>
         </div>
@@ -86,8 +86,8 @@ export default function CartDrawer() {
         {lines.length === 0 ? (
           <div className="flex flex-1 flex-col items-center justify-center gap-5 px-8 text-center">
             <ShoppingBag className="size-10 text-sage" />
-            <p className="font-serif text-2xl">Your cart is empty</p>
-            <p className="max-w-[30ch] text-[14px] leading-[1.7] text-sage">Add slabs from the collection or the price list to build a quote.</p>
+            <p className="font-serif text-2xl">Your quote basket is empty</p>
+            <p className="max-w-[30ch] text-[14px] leading-[1.7] text-sage">Add slabs from the collection to request a quote or samples.</p>
             <Link href="/collection" onClick={() => setOpen(false)} className={buttonVariants({ size: "lg" })}>
               Browse the collection
             </Link>
@@ -122,20 +122,15 @@ export default function CartDrawer() {
                           <Plus className="size-3.5" />
                         </button>
                       </div>
-                      <p className="text-[14px] tabular-nums">{money(l.total)}</p>
                     </div>
                   </div>
                 </li>
               ))}
             </ul>
             <div className="border-t border-line px-6 py-5">
-              <div className="flex items-baseline justify-between">
-                <span className="text-[12px] uppercase tracking-[0.16em] text-sage">Estimated at MSRP</span>
-                <span className="font-serif text-[30px] leading-none tabular-nums">{money(subtotal)}</span>
-              </div>
-              <p className="mt-2 text-[12px] leading-[1.6] text-sage">Suggested retail, slab material only. Tax, delivery, fabrication and installation are quoted by project.</p>
-              <Link href="/cart" onClick={() => setOpen(false)} className={cn(buttonVariants({ size: "lg" }), "mt-5 w-full")}>
-                Review cart &amp; request quote
+              <p className="text-[12px] leading-[1.6] text-sage">Send us your list and we will reply with pricing and availability. Delivery, fabrication and installation are quoted by project.</p>
+              <Link href="/quote-basket" onClick={() => setOpen(false)} className={cn(buttonVariants({ size: "lg" }), "mt-5 w-full")}>
+                Request a quote
               </Link>
             </div>
           </>

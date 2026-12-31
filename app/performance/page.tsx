@@ -51,7 +51,6 @@ export default function PerformancePage() {
           </>
         }
         lead="Large-format porcelain creates visual continuity with fewer joints, while delivering exceptional resistance to heat, stains, scratches, UV exposure and daily wear."
-        image={{ src: "/hero/black-white-marble-basin.jpg", alt: "Black-veined white porcelain worktop with a sculpted basin" }}
       />
 
       <section className="section-pad">

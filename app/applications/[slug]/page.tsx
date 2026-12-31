@@ -29,7 +29,7 @@ async function ApplicationContent({ params }: Params) {
 
   return (
     <>
-      <PageHero crumbs={[{ label: "Applications", href: "/applications" }, { label: a.name }]} eyebrow="Application" title={a.h1} lead={a.lead} image={a.image} />
+      <PageHero crumbs={[{ label: "Applications", href: "/applications" }, { label: a.name }]} eyebrow="Application" title={a.h1} lead={a.lead} />
       <section className="section-pad">
         <ul className="mx-auto grid max-w-[1440px] gap-px border border-line bg-line md:grid-cols-3">
           {a.benefits.map((b) => (

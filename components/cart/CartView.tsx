@@ -7,7 +7,7 @@ import { ArrowRight, Minus, Plus, Send, ShoppingBag, Trash2 } from "lucide-react
 import { CartLineThumb } from "@/components/cart/CartDrawer";
 import { useCart } from "@/components/cart/CartProvider";
 import { Button, buttonVariants } from "@/components/ui/button";
-import { finishLabel, money, slabFacts } from "@/content/pricing";
+import { finishLabel, slabFacts } from "@/content/pricing";
 import { FormStatus, Honeypot } from "@/components/site/FormStatus";
 import { useLead } from "@/lib/use-lead";
 import { cn } from "@/lib/utils";
@@ -16,7 +16,7 @@ const field =
   "w-full border border-line bg-off-white px-4 py-3.5 text-[15px] text-ink outline-none transition-colors placeholder:text-sage/70 focus:border-forest";
 
 export default function CartView() {
-  const { lines, count, subtotal, setQty, remove, clear } = useCart();
+  const { lines, count, setQty, remove, clear } = useCart();
   const { status, send } = useLead("cart_quote");
 
   function onSubmit(e: React.FormEvent<HTMLFormElement>) {
@@ -24,7 +24,7 @@ export default function CartView() {
     const f = new FormData(e.currentTarget);
     const get = (k: string) => String(f.get(k) ?? "").trim();
     const out: string[] = [
-      "QUOTE REQUEST: Florim Stone slabs",
+      `${get("request").toUpperCase()}: Atelier Surfaces`,
       "",
       `Name: ${get("name")}`,
       get("company") ? `Company: ${get("company")}` : "",
@@ -34,27 +34,26 @@ export default function CartView() {
       get("project") ? `Project / location: ${get("project")}` : "",
       "",
       `SLABS (${slabFacts.size} each)`,
-      ...lines.map((l) => `- ${l.qty} x ${l.item.name}, ${finishLabel[l.item.finish]} (article ${l.item.article}), MSRP ${money(l.unit)}/slab = ${money(l.total)}`),
+      ...lines.map((l) => `- ${l.qty} x ${l.item.name}, ${finishLabel[l.item.finish]} (article ${l.item.article}))`),
       "",
       `Total: ${count} slabs`,
-      `Estimated at suggested retail (MSRP): ${money(subtotal)}`,
       "",
       get("message"),
     ].filter((x, i, a) => x !== "" || a[i - 1] !== "");
-    void send(f, `Quote request: ${count} Florim Stone slabs`, out.join("\n"));
+    void send(f, `${get("request")}: ${count} slabs`, out.join("\n"));
   }
 
   if (lines.length === 0) {
     return (
       <div className="mx-auto flex max-w-[560px] flex-col items-center gap-6 py-16 text-center">
         <ShoppingBag className="size-12 text-sage" />
-        <h2 className="font-serif text-[40px] leading-none">Your cart is empty</h2>
+        <h2 className="font-serif text-[40px] leading-none">Your quote basket is empty</h2>
         <p className="text-[16px] leading-[1.75] text-sage">
-          Choose slabs from the collection or the price list, then send us the cart as a quote request.
+          Choose slabs from the collection, then send us the list for a quote or samples.
         </p>
         <div className="flex flex-wrap justify-center gap-4">
           <Link href="/collection" className={buttonVariants({ size: "lg" })}>Browse the collection</Link>
-          <Link href="/pricing" className={buttonVariants({ size: "lg", variant: "outline" })}>View price list</Link>
+          <Link href="/contact?topic=trade" className={buttonVariants({ size: "lg", variant: "outline" })}>Request trade pricing</Link>
         </div>
       </div>
     );
@@ -68,7 +67,7 @@ export default function CartView() {
             {count} {count === 1 ? "slab" : "slabs"}
           </h2>
           <button type="button" onClick={clear} className="inline-flex items-center gap-2 text-[11px] uppercase tracking-[0.16em] text-sage hover:text-ink">
-            <Trash2 className="size-3.5" /> Clear cart
+            <Trash2 className="size-3.5" /> Clear basket
           </button>
         </div>
         <ul className="divide-y divide-line">
@@ -84,9 +83,8 @@ export default function CartView() {
                     <p className="mt-1.5 text-[11px] uppercase tracking-[0.16em] text-sage">
                       {finishLabel[l.item.finish]} · {l.item.look} · Article {l.item.article}
                     </p>
-                    <p className="mt-1 text-[12px] text-sage">{money(l.unit)} per slab · {slabFacts.size}</p>
+                    <p className="mt-1 text-[12px] text-sage">{slabFacts.size}</p>
                   </div>
-                  <p className="font-serif text-[26px] tabular-nums">{money(l.total)}</p>
                 </div>
                 <div className="mt-auto flex items-center justify-between pt-4">
                   <div className="inline-flex items-center border border-line">
@@ -105,25 +103,26 @@ export default function CartView() {
           ))}
         </ul>
         <div className="border-t border-line pt-6 text-[13px] leading-[1.7] text-sage">
-          Prices are suggested retail (MSRP) per slab and cover the slab material only. Availability, tax, delivery, fabrication and installation are quoted by project.
+          We reply with pricing and availability. Delivery, fabrication and installation are quoted by project.
         </div>
       </div>
 
       <aside className="lg:sticky lg:top-32 lg:self-start">
         <div className="border border-line bg-ivory p-7">
-          <p className="eyebrow text-sage">Order summary</p>
+          <p className="eyebrow text-sage">Your list</p>
           <dl className="mt-5 space-y-3 text-[15px]">
             <div className="flex justify-between"><dt>Slabs</dt><dd className="tabular-nums">{count}</dd></div>
-            <div className="flex items-baseline justify-between border-t border-line pt-4">
-              <dt className="text-[12px] uppercase tracking-[0.16em] text-sage">Estimated at MSRP</dt>
-              <dd className="font-serif text-[36px] leading-none tabular-nums">{money(subtotal)}</dd>
-            </div>
           </dl>
         </div>
 
         <form onSubmit={onSubmit} className="mt-8 space-y-4">
           <Honeypot />
-          <h3 className="font-serif text-[28px]">Request a quote</h3>
+          <h3 className="font-serif text-[28px]">Send your list</h3>
+          <select name="request" aria-label="What do you need?" defaultValue="Quote request" className={field}>
+            {["Quote request", "Sample request", "Trade pricing request"].map((r) => (
+              <option key={r}>{r}</option>
+            ))}
+          </select>
           <input name="name" required placeholder="Full name" autoComplete="name" className={field} />
           <div className="grid gap-4 sm:grid-cols-2">
             <input name="email" type="email" required placeholder="Email" autoComplete="email" className={field} />
@@ -138,7 +137,7 @@ export default function CartView() {
           <input name="project" placeholder="Project name and location" className={field} />
           <textarea name="message" rows={3} placeholder="Anything else: timing, delivery, slab selection visit" className={cn(field, "resize-y")} />
           <Button type="submit" size="lg" className="w-full">
-            Send quote request <Send />
+            Send request <Send />
           </Button>
           <p className="text-[12px] leading-[1.6] text-sage">
             There is no online payment. We reply with confirmed pricing, availability and next steps.

@@ -32,7 +32,7 @@ async function ArticleContent({ params }: Params) {
   return (
     <>
       <JsonLd data={{ "@type": "Article", headline: a.title, description: a.description, image: `${siteUrl}${a.image.src}`, datePublished: published, author: { "@type": "Organization", name: "Atelier Surfaces" }, mainEntityOfPage: `${siteUrl}/blog/${a.slug}` }} />
-      <PageHero crumbs={[{ label: "Blog", href: "/blog" }, { label: a.title }]} eyebrow="Guide" title={a.title} lead={a.description} image={a.image} />
+      <PageHero crumbs={[{ label: "Blog", href: "/blog" }, { label: a.title }]} eyebrow="Guide" title={a.title} lead={a.description} />
       <article className="section-pad">
         <div className="mx-auto max-w-[760px] space-y-10">
           {a.sections.map((s) => (

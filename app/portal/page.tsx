@@ -13,7 +13,7 @@ export default async function PortalHome() {
   const user = await requireUser();
   if (user.role !== "customer") redirect("/portal/orders");
   const rows = catalogFor(user);
-  const version = get<{ value: string }>("select value from settings where key = 'price_version'")?.value ?? "Price list of December 10, 2026";
+  const version = get<{ value: string }>("select value from settings where key = 'price_version'")?.value ?? "Retail prices of December 14, 2026; fabricator net of December 10, 2026";
   const today = new Date().toISOString().slice(0, 10);
 
   return (

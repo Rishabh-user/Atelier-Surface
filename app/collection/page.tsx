@@ -24,7 +24,6 @@ export default function CollectionPage() {
           </>
         }
         lead={`${designs.length} designs in ${productCodeCount} product codes. Marble-inspired movement, tactile stone effects and quiet solid colors, all in 160 × 320 cm, 12 mm porcelain.`}
-        image={{ src: "/hero/white-gold-marble.jpg", alt: "White porcelain countertop with warm gold veining and an integrated basin" }}
       />
       <section className="section-pad">
         <div className="mx-auto max-w-[1440px]">

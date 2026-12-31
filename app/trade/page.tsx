@@ -33,11 +33,10 @@ export default function TradePage() {
         eyebrow="Designers · Architects · Builders · Fabricators"
         title={
           <>
-            Your local Florim <em className="text-forest">surface partner.</em>
+            Your local <em className="text-forest">surface partner.</em>
           </>
         }
         lead="Bring us your drawings, elevations or inspiration and we will help shape a precise surface specification, then see it through to handoff."
-        image={{ src: "/img/kitchen-island.jpg", alt: "Stone-effect porcelain kitchen island in a contemporary kitchen" }}
       >
         <div className="mt-9 flex flex-wrap items-center gap-x-8 gap-y-4">
           <Link href="/trade/apply" className={buttonVariants({ size: "lg" })}>
@@ -53,6 +52,10 @@ export default function TradePage() {
             ["Request samples", "/contact?topic=samples"],
             ["Product inquiry", "/contact?topic=product"],
             ["Request a quote", "/contact?topic=quote"],
+            ["Request trade pricing", "/contact?topic=trade"],
+            ["For fabricators", "/trade/fabricators"],
+            ["For designers & architects", "/trade/designers-architects"],
+            ["For showrooms", "/trade/showrooms"],
             ["Check inventory", "/contact?topic=inventory"],
             ["Book a consultation", "/contact?topic=consultation"],
             ["Technical documents", "/resources"],
@@ -128,7 +131,7 @@ export default function TradePage() {
       </section>
       <CtaBand
         title="Open a trade account."
-        copy="Request samples and the current price list, visit our slab yard to select slabs, and name the designer or builder on your PO."
+        copy="Request samples and trade pricing, visit our slab yard to select slabs, and name the designer or builder on your PO."
       />
     </>
   );

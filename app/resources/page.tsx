@@ -11,7 +11,7 @@ import { productCodeCount } from "@/content/designs";
 export const metadata: Metadata = {
   title: "Technical Resources & Downloads",
   description:
-    "Spec sheet, price guide, design origins and fabrication tips for Florim Stone 12 mm porcelain slabs, ready to read or print.",
+    "Spec sheet, design origins and fabrication tips for Florim Stone 12 mm porcelain slabs, ready to read or print.",
 };
 
 const glance = [
@@ -24,7 +24,6 @@ const glance = [
 ];
 
 const sheets = [
-  { tag: "Price guide", t: "Price groups & article list", c: "Six price groups with suggested retail per slab and every article number.", href: "/pricing", cta: "Open price guide" },
   { tag: "Brochure", t: "Design origins", c: "Twenty-eight designs grouped by the natural stone that inspired them, from Italian marbles to Brazilian quartzites.", href: "/design-origins", cta: "Read the brochure" },
   { tag: "Flyer", t: "Performance at a glance", c: "Heat, stain and scratch resistance, strength figures and how Florim compares with quartz and granite.", href: "/performance", cta: "See the numbers" },
   { tag: "Guide", t: "Fabrication & applications", c: "Where to use 12 mm slabs, with fabricator tips for cutting, edges and installation.", href: "/applications", cta: "Open the guide" },
@@ -40,11 +39,10 @@ const videos = [
 ];
 
 const downloads = [
-  { file: "Atelier_Surfaces_Florim_Stone_Brochure.pdf", tag: "Introduction", t: "Florim Stone brochure", c: "A general introduction for fabricators, architects and designers: the four palettes, all 28 designs and how pricing works.", meta: "8 pages" },
+  { file: "Atelier_Surfaces_Florim_Stone_Brochure.pdf", tag: "Introduction", t: "Florim Stone brochure", c: "A general introduction for fabricators, architects and designers: the four palettes, all 28 designs.", meta: "7 pages" },
   { file: "Atelier_Surfaces_Fabricator_Invitation.pdf", tag: "Fabricators", t: "Fabricator invitation", c: "Send us your project dimensions, preferred finish and slab count, and we will help confirm availability and material pricing.", meta: "1 page" },
   { file: "Atelier_Surfaces_Homeowner_Showroom_Flyer.pdf", tag: "Homeowners", t: "See the slab before you decide", c: "A one-page flyer for clients who want to request samples or see the slabs in person.", meta: "1 page" },
   { file: "Atelier_Surfaces_Project_Quote_Request.pdf", tag: "Fillable form", t: "Project quote request", c: "A fillable PDF to send us your project details. You can also request a quote online.", meta: "1 page, fillable" },
-  { file: "Atelier_Surfaces_Homeowner_Slab_Price_Guide_Dec2026.pdf", tag: "Homeowners", t: "Slab price guide", c: "Suggested retail prices for all 28 designs, by finish and article number. Prices are per slab for material only; fabrication, delivery and installation are quoted by project.", meta: "2 pages, Dec 10 2026" },
   { file: "Atelier_Surfaces_Trade_Referral_Program_Dec2026.pdf", tag: "Designers · Architects · Builders · Remodelers", t: "Trade referral program", c: "$200 per qualifying slab, $400 on a qualifying two-slab project. How to register a referral and when it is paid.", meta: "1 page, Dec 10 2026" },
 ];
 
@@ -60,7 +58,6 @@ export default function ResourcesPage() {
           </>
         }
         lead="Short, printable references for Florim Stone 12 mm slabs. Share them with clients, fabricators and project teams."
-        image={{ src: "/img/kitchen-worktop.jpg", alt: "Stone-effect porcelain kitchen worktop", position: "center 55%" }}
       />
 
       <section className="section-pad">

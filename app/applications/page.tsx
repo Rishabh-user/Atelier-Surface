@@ -14,7 +14,7 @@ export const metadata: Metadata = {
 
 const apps = [
   { t: "Kitchens & islands", c: "Countertops, waterfall islands and backsplashes. One 63″ × 126″ slab covers most islands without a seam.", img: "/img/kitchen-island.jpg", alt: "Stone-effect porcelain island in a modern kitchen", pos: "50% 60%" },
-  { t: "Worktops & basins", c: "Integrated sinks and thin 12 mm worktops in a non-porous surface that never needs sealing.", img: "/img/kitchen-worktop.jpg", alt: "Porcelain worktop with integrated sink and hob", pos: "50% 50%" },
+  { t: "Countertops & basins", c: "Integrated sinks and thin 12 mm countertops in a non-porous surface that never needs sealing.", img: "/img/kitchen-worktop.jpg", alt: "Porcelain countertop with integrated sink and hob", pos: "50% 50%" },
   { t: "Baths & showers", c: "Vanity tops, basins, shower walls and surrounds with a heat- and stain-resistant face.", img: "/img/bath-basin.jpg", alt: "Green marble-effect porcelain bathroom basin", pos: "50% 50%" },
   { t: "Walls & fireplaces", c: "Feature walls, cladding and fireplace surrounds in large format, with far fewer joints than tile.", img: "/hero/kitchen-marble-wall.jpg", alt: "Marble-effect porcelain feature wall", pos: "70% 40%" },
   { t: "Bars, tables & furniture", c: "Tabletops, bar fronts and furnishing accessories in a light, durable surface.", img: "/img/marble-table.jpg", alt: "Marble-effect porcelain dining table", pos: "50% 50%" },
@@ -40,7 +40,6 @@ export default function ApplicationsPage() {
           </>
         }
         lead="From a sculptural kitchen island to an uninterrupted feature wall, 12 mm porcelain slabs bring material depth to residential and commercial interiors."
-        image={{ src: "/hero/kitchen-marble-wall.jpg", alt: "Kitchen with a veined marble-effect porcelain wall and island" }}
       />
 
       <nav aria-label="Application guides" className="border-b border-line bg-ivory">

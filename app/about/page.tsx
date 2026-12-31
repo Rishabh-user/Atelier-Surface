@@ -28,11 +28,10 @@ export default function AboutPage() {
         eyebrow="Atelier Surfaces · Atlanta"
         title={
           <>
-            Italian porcelain. <em className="text-forest">Local support.</em>
+            Exceptional surfaces. <em className="text-forest">Local support.</em>
           </>
         }
-        lead="Atelier Surfaces is the Atlanta home of Florim Stone large-format porcelain slabs, made in Italy, for kitchens, baths, fireplaces, interior walls, bars and more."
-        image={{ src: "/img/florim-italy.jpg", alt: "Florim production site in Italy" }}
+        lead="Atelier Surfaces is a Georgia distributor of premium architectural surfaces. Today we supply Florim Stone large-format porcelain slabs, made in Italy, for kitchens, baths, fireplaces, walls, bars and more."
       />
 
       <section className="section-pad">

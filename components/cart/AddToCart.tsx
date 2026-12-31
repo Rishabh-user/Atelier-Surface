@@ -7,7 +7,7 @@ import { useCart } from "@/components/cart/CartProvider";
 import { buttonVariants } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 
-export default function AddToCart({ article, size = "default", className, label = "Add to cart" }: { article: string; size?: "default" | "sm" | "lg"; className?: string; label?: string }) {
+export default function AddToCart({ article, size = "default", className, label = "Add to quote" }: { article: string; size?: "default" | "sm" | "lg"; className?: string; label?: string }) {
   const { add, lines } = useCart();
   const inCart = lines.find((l) => l.article === article)?.qty ?? 0;
   const [flash, setFlash] = React.useState(false);

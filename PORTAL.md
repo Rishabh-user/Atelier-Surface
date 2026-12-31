@@ -6,7 +6,7 @@ Customer sign-in, tier pricing, ordering, stock and order tracking at `/portal`.
 
 - **Hosting.** The data is a SQLite file in `data/`. It needs a server with a persistent disk and backups.
   On Vercel the portal switches itself off. Moving to a hosted database is the other option.
-- **Prices.** Loaded from the December 10, 2026 list. The December 14 revision has not been received.
+- **Prices.** Retail (MSRP) is from the December 14, 2026 retail collection. Fabricator net is from the December 10 list, confirmed on December 30, 2026 as still applying.
 - **Email.** Without `RESEND_API_KEY` and `LEAD_FROM`, messages and password links wait under Messages in the back office.
 - **QuickBooks.** Dry run only; nothing connects to QuickBooks.
 - **Confidential.** `data/` holds net prices and account data. It is ignored by git. Never commit it.
