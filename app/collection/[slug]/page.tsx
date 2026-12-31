@@ -6,7 +6,7 @@ import { ArrowRight } from "lucide-react";
 
 import CtaBand from "@/components/site/CtaBand";
 import PageHero from "@/components/site/PageHero";
-import { finishLabel, priceItems } from "@/content/pricing";
+import { finishLabel } from "@/content/pricing";
 import SlabCard from "@/components/site/SlabCard";
 import AddToCart from "@/components/cart/AddToCart";
 import SlabVisual from "@/components/site/SlabVisual";
@@ -14,22 +14,20 @@ import ProductZoom from "@/components/site/ProductZoom";
 import SlabViewer from "@/components/site/SlabViewer";
 import JsonLd from "@/components/site/JsonLd";
 import SpecList from "@/components/site/SpecList";
-import { applicationPages } from "@/content/applications";
-import { getBrand } from "@/content/brands";
-import { getProduct, products } from "@/content/catalog";
 import PrintButton from "@/components/site/PrintButton";
-import { slabPanels } from "@/content/banners";
 import { siteUrl } from "@/content/site";
 import { buttonVariants } from "@/components/ui/button";
-import { basisCopy, finishNotes, parts } from "@/content/designs";
+import { finishNotes } from "@/content/designs";
+import { getApplications, getBrands, getParts, getPage, getPriceItems, getProduct, getProducts, slabPanels } from "@/lib/cms/data";
+import { slugParams } from "@/lib/cms/params";
 
-export function generateStaticParams() {
-  return products.map((d) => ({ slug: d.slug }));
+export async function generateStaticParams() {
+  return slugParams((await getProducts()).map((d) => d.slug));
 }
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const { slug } = await params;
-  const d = getProduct(slug);
+  const d = await getProduct(slug);
   if (!d) return {};
   const full = `${d.name}: ${d.pattern}. ${d.brand} ${d.thicknesses[0]} porcelain slab, ${d.size.split(" (")[0]}. Samples and quotes in Atlanta.`;
   return {
@@ -40,18 +38,20 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
 
 async function DesignContent({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
-  const d = getProduct(slug);
+  const [d, products, parts, priceItems, applicationPages, origins] = await Promise.all([getProduct(slug), getProducts(), getParts(), getPriceItems(), getApplications(), getPage("designOrigins")]);
   if (!d) notFound();
 
-  const part = parts.find((p) => p.part === d.part)!;
+  const part = parts.find((p) => p.part === d.part) ?? parts[0];
   const items = priceItems.filter((p) => p.slug === d.slug);
-  const basis = basisCopy[d.basisTag];
+  // The wording for each comparison type is edited on the Design Origins page.
+  const basis = origins.basis.items.find((b) => b.label === d.basisTag.toLowerCase().replace("-", " ")) ?? { say: "Recalls", note: "" };
   const related = products.filter((x) => x.part === d.part && x.slug !== d.slug).slice(0, 4);
   const idx = products.findIndex((x) => x.slug === d.slug);
   const prev = products[(idx - 1 + products.length) % products.length];
   const next = products[(idx + 1) % products.length];
 
-  const brand = getBrand(d.brandSlug)!;
+  const brands = await getBrands();
+  const brand = brands.find((b) => b.slug === d.brandSlug) ?? brands[0];
 
   return (
     <>
@@ -72,7 +72,7 @@ async function DesignContent({ params }: { params: Promise<{ slug: string }> }) 
         eyebrow={`${part.title} · ${d.look}`}
         title={d.name}
         lead={d.pattern}
-        panels={slabPanels([d.slug, ...related.map((r) => r.slug)], d.slug)}
+        panels={await slabPanels([d.slug, ...related.map((r) => r.slug)], d.slug)}
       />
 
       <section className="section-pad">

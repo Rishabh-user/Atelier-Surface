@@ -3,7 +3,7 @@
 import { headers } from "next/headers";
 import { redirect } from "next/navigation";
 
-import { priceItems } from "@/content/pricing";
+import { getPriceItems } from "@/lib/cms/data";
 import { portalEnabled, requireUser, sendMail, sendPasswordLink, signIn, signOut } from "@/lib/portal/auth";
 import { get, run, transaction } from "@/lib/portal/db";
 import { done } from "@/lib/portal/flash";
@@ -13,7 +13,7 @@ import { isTier, nextStatus, roles, type OrderStatus, type Role } from "@/lib/po
 
 const str = (f: FormData, k: string, max = 500) => String(f.get(k) ?? "").trim().slice(0, max);
 const int = (f: FormData, k: string) => (/^-?\d{1,6}$/.test(str(f, k)) ? Number(str(f, k)) : NaN);
-const isArticle = (a: string) => priceItems.some((p) => p.article === a);
+const isArticle = async (a: string) => (await getPriceItems()).some((p) => p.article === a);
 const isEmail = (e: string) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(e);
 
 /* ---------- sign in and passwords ---------- */
@@ -36,10 +36,10 @@ export async function forgot(f: FormData) {
   if (!portalEnabled) redirect("/portal/login");
   const email = str(f, "email", 200).toLowerCase();
   const key = `reset|${email}`;
-  const recent = get<{ n: number }>("select count(*) n from login_failures where key = ? and at > ?", key, Date.now() - 15 * 60_000)!.n;
+  const recent = (await get<{ n: number }>("select count(*) n from login_failures where key = ? and at > ?", key, Date.now() - 15 * 60_000))!.n;
   if (recent < 3) {
-    run("insert into login_failures (key, at) values (?, ?)", key, Date.now());
-    const u = get<{ id: number }>("select id from users where email = ? and status = 'active'", email);
+    await run("insert into login_failures (key, at) values (?, ?)", key, Date.now());
+    const u = await get<{ id: number }>("select id from users where email = ? and status = 'active'", email);
     if (u) await sendPasswordLink(u.id);
   }
   // Same answer either way, so this form cannot be used to find accounts.
@@ -53,12 +53,12 @@ export async function setPassword(f: FormData) {
   const back = `/portal/set-password?token=${encodeURIComponent(token)}`;
   if (password.length < MIN_PASSWORD || password.length > 200) await done(back, `Use at least ${MIN_PASSWORD} characters.`, true);
   if (password !== String(f.get("repeat") ?? "")) await done(back, "The two passwords are different.", true);
-  const row = get<{ user_id: number }>("select user_id from password_tokens where token_hash = ? and expires_at > ?", tokenHash(token), Date.now());
+  const row = await get<{ user_id: number }>("select user_id from password_tokens where token_hash = ? and expires_at > ?", tokenHash(token), Date.now());
   if (!row) await done("/portal/forgot", "That link has expired. Ask for a new one.", true);
-  transaction(() => {
-    run("update users set password_hash = ? where id = ?", hashPassword(password), row!.user_id);
-    run("delete from password_tokens where user_id = ?", row!.user_id);
-    run("delete from sessions where user_id = ?", row!.user_id);
+  await transaction(async ({ run }) => {
+    await run("update users set password_hash = ? where id = ?", hashPassword(password), row!.user_id);
+    await run("delete from password_tokens where user_id = ?", row!.user_id);
+    await run("delete from sessions where user_id = ?", row!.user_id);
   });
   await done("/portal/login", "Password saved. Sign in with it now.");
 }
@@ -75,12 +75,12 @@ export async function submitOrder(f: FormData) {
   if (!/^\d{4}-\d{2}-\d{2}$/.test(requested_date) || requested_date < new Date().toISOString().slice(0, 10))
     await done("/portal", "Choose a delivery or pickup date from today onwards.", true);
   if (method === "delivery" && !address) await done("/portal", "Enter the delivery address.", true);
-  const lines = priceItems.map((p) => ({ article: p.article, qty: int(f, `qty_${p.article}`) })).filter((l) => l.qty > 0 && l.qty <= 500);
+  const lines = (await getPriceItems()).map((p) => ({ article: p.article, qty: int(f, `qty_${p.article}`) })).filter((l) => l.qty > 0 && l.qty <= 500);
 
   let id = 0;
   let problem = "";
   try {
-    id = placeOrder(user, { po, method, requested_date, address, notes: str(f, "notes", 1000), referral: str(f, "referral", 200), lines });
+    id = await placeOrder(user, { po, method, requested_date, address, notes: str(f, "notes", 1000), referral: str(f, "referral", 200), lines });
   } catch (e) {
     problem = e instanceof Error ? e.message : "The order could not be saved.";
   }
@@ -90,19 +90,19 @@ export async function submitOrder(f: FormData) {
 }
 
 export async function changeOrder(f: FormData) {
-  const user = await requireUser();
+  const user = await requireUser("customer", "warehouse", "manager");
   const id = int(f, "id");
   const to = str(f, "to") as OrderStatus;
   const date = /^\d{4}-\d{2}-\d{2}$/.test(str(f, "date")) ? str(f, "date") : "";
   let problem = "";
   try {
     if (!(to in nextStatus)) throw new Error("Unknown status.");
-    moveOrder(id, to, user, str(f, "note", 300), user.role === "customer" ? "" : date);
+    await moveOrder(id, to, user, str(f, "note", 300), user.role === "customer" ? "" : date);
   } catch (e) {
     problem = e instanceof Error ? e.message : "The order could not be changed.";
   }
   if (problem) await done(`/portal/orders/${id}`, problem, true);
-  const owner = get<{ email: string }>("select u.email from orders o join users u on u.id = o.user_id where o.id = ?", id)!;
+  const owner = (await get<{ email: string }>("select u.email from orders o join users u on u.id = o.user_id where o.id = ?", id))!;
   await sendMail(owner.email, `Order WEB-${id}: ${to}`, `Your order WEB-${id} is now: ${to}.`);
   await done(`/portal/orders/${id}`, "Order updated.");
 }
@@ -120,8 +120,8 @@ export async function createAccount(f: FormData) {
   const email = str(f, "email", 200).toLowerCase();
   const a = accountFields(f);
   if (!isEmail(email) || !a.name) await done("/portal/admin", "Enter a name and a valid email.", true);
-  if (get("select id from users where email = ?", email)) await done("/portal/admin", "An account with that email already exists.", true);
-  const id = Number(run("insert into users (email, name, company, role, tier, status) values (?, ?, ?, ?, ?, 'active')", email, a.name, a.company, a.role, a.tier).lastInsertRowid);
+  if (await get("select id from users where email = ?", email)) await done("/portal/admin", "An account with that email already exists.", true);
+  const id = (await run("insert into users (email, name, company, role, tier, status) values (?, ?, ?, ?, ?, 'active')", email, a.name, a.company, a.role, a.tier)).lastInsertRowid;
   await sendPasswordLink(id);
   await done(`/portal/admin/accounts/${id}`, "Account created and a password link issued.");
 }
@@ -132,11 +132,11 @@ export async function updateAccount(f: FormData) {
   const a = accountFields(f);
   const status = ["pending", "active", "disabled"].includes(str(f, "status")) ? str(f, "status") : "pending";
   const back = `/portal/admin/accounts/${id}`;
-  const before = get<{ status: string; password_hash: string | null }>("select status, password_hash from users where id = ?", id);
+  const before = await get<{ status: string; password_hash: string | null }>("select status, password_hash from users where id = ?", id);
   if (!before || !a.name) await done("/portal/admin", "Account not found, or the name is empty.", true);
   if (id === me.id && (a.role !== "manager" || status !== "active")) await done(back, "You cannot remove your own manager access.", true);
-  run("update users set name = ?, company = ?, role = ?, tier = ?, status = ? where id = ?", a.name, a.company, a.role, a.tier, status, id);
-  if (status !== "active") run("delete from sessions where user_id = ?", id);
+  await run("update users set name = ?, company = ?, role = ?, tier = ?, status = ? where id = ?", a.name, a.company, a.role, a.tier, status, id);
+  if (status !== "active") await run("delete from sessions where user_id = ?", id);
   if (status === "active" && before!.status !== "active" && !before!.password_hash) await sendPasswordLink(id);
   await done(back, "Saved.");
 }
@@ -153,12 +153,12 @@ export async function setException(f: FormData) {
   const id = int(f, "id");
   const article = str(f, "article");
   const back = `/portal/admin/accounts/${id}`;
-  if (!isArticle(article)) await done(back, "Choose a design.", true);
-  if (str(f, "remove")) run("delete from price_exceptions where user_id = ? and article = ?", id, article);
+  if (!(await isArticle(article))) await done(back, "Choose a design.", true);
+  if (str(f, "remove")) await run("delete from price_exceptions where user_id = ? and article = ?", id, article);
   else {
     const price = Number(str(f, "price"));
     if (!(price > 0 && price < 100_000)) await done(back, "Enter a price in dollars.", true);
-    run("insert or replace into price_exceptions (user_id, article, price, note) values (?, ?, ?, ?)", id, article, Math.round(price * 100), str(f, "note", 200));
+    await run("insert or replace into price_exceptions (user_id, article, price, note) values (?, ?, ?, ?)", id, article, Math.round(price * 100), str(f, "note", 200));
   }
   await done(back, "Pricing exception updated.");
 }
@@ -169,12 +169,12 @@ export async function adjustStock(f: FormData) {
   const change = int(f, "change");
   const reason = str(f, "reason", 200);
   const back = "/portal/admin/inventory";
-  if (!isArticle(article) || !change || !reason) await done(back, "Choose a design, a quantity change and a reason.", true);
+  if (!(await isArticle(article)) || !change || !reason) await done(back, "Choose a design, a quantity change and a reason.", true);
   let ok = true;
-  transaction(() => {
-    run("insert or ignore into stock (article) values (?)", article);
-    ok = Boolean(run("update stock set on_hand = on_hand + ? where article = ? and on_hand + ? >= reserved", change, article, change).changes);
-    if (ok) run("insert into stock_log (article, change, reason, user_id) values (?, ?, ?, ?)", article, change, reason, user.id);
+  await transaction(async ({ run }) => {
+    await run("insert or ignore into stock (article) values (?)", article);
+    ok = Boolean((await run("update stock set on_hand = on_hand + ? where article = ? and on_hand + ? >= reserved", change, article, change)).changes);
+    if (ok) await run("insert into stock_log (article, change, reason, user_id) values (?, ?, ?, ?)", article, change, reason, user.id);
   });
   await done(back, ok ? "Stock updated." : "Stock cannot go below what is already reserved.", !ok);
 }
@@ -189,22 +189,24 @@ const csvRows = (text: string) => text.trim().split(/\r?\n/).map((l) => l.split(
 export async function importPrices(f: FormData) {
   await requireUser("manager");
   const rows = csvRows(await csvText(f));
-  const bad = rows.find(([a, msrp, net]) => !isArticle(a) || !(Number(msrp) > 0) || !(Number(net) > 0) || Number(net) > Number(msrp));
+  const known = new Set((await getPriceItems()).map((p) => p.article));
+  const bad = rows.find(([a, msrp, net]) => !known.has(a) || !(Number(msrp) > 0) || !(Number(net) > 0) || Number(net) > Number(msrp));
   if (!rows.length || bad) await done("/portal/admin/pricing", bad ? `Row not accepted: ${bad.join(",")}. Nothing was changed.` : "No price rows found.", true);
   const version = str(f, "version", 60) || `Imported ${new Date().toISOString().slice(0, 10)}`;
-  transaction(() => {
-    for (const [a, msrp, net] of rows) run("insert or replace into prices (article, msrp, net) values (?, ?, ?)", a, Math.round(Number(msrp) * 100), Math.round(Number(net) * 100));
-    run("insert or replace into settings (key, value) values ('price_version', ?)", version);
+  await transaction(async ({ run }) => {
+    for (const [a, msrp, net] of rows) await run("insert or replace into prices (article, msrp, net) values (?, ?, ?)", a, Math.round(Number(msrp) * 100), Math.round(Number(net) * 100));
+    await run("insert or replace into settings (key, value) values ('price_version', ?)", version);
   });
   await done("/portal/admin/pricing", `${rows.length} prices updated.`);
 }
 
 export async function importQbItems(f: FormData) {
   await requireUser("manager");
-  const rows = csvRows(await csvText(f)).filter(([a, item]) => isArticle(a) && item);
+  const known = new Set((await getPriceItems()).map((p) => p.article));
+  const rows = csvRows(await csvText(f)).filter(([a, item]) => known.has(a) && item);
   if (!rows.length) await done("/portal/admin/quickbooks", "No rows of article,item found.", true);
-  transaction(() => {
-    for (const [a, item] of rows) run("insert or replace into qb_items (article, item) values (?, ?)", a, item.slice(0, 100));
+  await transaction(async ({ run }) => {
+    for (const [a, item] of rows) await run("insert or replace into qb_items (article, item) values (?, ?)", a, item.slice(0, 100));
   });
   await done("/portal/admin/quickbooks", `${rows.length} items matched.`);
 }

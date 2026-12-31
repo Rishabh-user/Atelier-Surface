@@ -8,33 +8,15 @@ import { ArrowUpRight, Mail, MapPin, Menu, Phone, X } from "lucide-react";
 import { CartButton } from "@/components/cart/CartDrawer";
 import Logo from "@/components/site/Logo";
 import { buttonVariants } from "@/components/ui/button";
-import { contact } from "@/content/surfaces";
+import { useSite } from "@/components/site/SiteData";
 import { cn } from "@/lib/utils";
-
-const links = [
-  { label: "Products", href: "/collection" },
-  { label: "Brands", href: "/brands" },
-  { label: "Applications", href: "/applications" },
-  { label: "Inspiration", href: "/inspiration" },
-  { label: "Trade", href: "/trade" },
-  { label: "Resources", href: "/resources" },
-  { label: "Blog", href: "/blog" },
-  { label: "About", href: "/about" },
-  { label: "Contact", href: "/contact" },
-];
-
-const moreLinks = [
-  { label: "Request trade pricing", href: "/contact?topic=trade" },
-  { label: "Design Origins", href: "/design-origins" },
-  { label: "Performance", href: "/performance" },
-  { label: "Apply for a trade account", href: "/trade/apply" },
-];
 
 export default function SiteNav() {
   const [scrolled, setScrolled] = React.useState(false);
   const [open, setOpen] = React.useState(false);
   const pathname = usePathname();
-
+  const { contact, header } = useSite();
+  const { links, moreLinks, button } = header;
 
   React.useEffect(() => {
     // Hysteresis: the utility bar changes the header height, which shifts the page.
@@ -61,10 +43,10 @@ export default function SiteNav() {
         <div className="flex h-10 items-center justify-between px-[var(--edge)] text-[11px] tracking-[0.08em]">
           <p className="hidden items-center gap-2 uppercase tracking-[0.2em] lg:flex">
             <MapPin className="size-3.5 text-champagne" aria-hidden="true" />
-            Premium architectural surfaces · Georgia
+            {header.tagline}
           </p>
           <div className="ml-auto flex items-center gap-8">
-            <Link href="/trade/apply" className="uppercase tracking-[0.2em] hover:text-off-white">Apply for a trade account</Link>
+            <Link href="/trade/apply" className="uppercase tracking-[0.2em] hover:text-off-white">{header.accountLabel}</Link>
             <a href={contact.phoneHref} className="flex items-center gap-2 hover:text-off-white">
               <Phone className="size-3.5 text-champagne" aria-hidden="true" />
               {contact.phone}
@@ -111,8 +93,8 @@ export default function SiteNav() {
 
           <div className="flex items-center gap-3">
             <CartButton />
-            <Link href="/contact?topic=samples" className={cn(buttonVariants({ size: "default" }), "hidden sm:inline-flex")}>
-              Request samples <ArrowUpRight />
+            <Link href={button.href} className={cn(buttonVariants({ size: "default" }), "hidden sm:inline-flex")}>
+              {button.label} <ArrowUpRight />
             </Link>
             <button
               type="button"
@@ -143,8 +125,8 @@ export default function SiteNav() {
               <Link key={l.href} href={l.href} onClick={() => setOpen(false)} className="border border-line py-3 text-center">{l.label}</Link>
             ))}
           </div>
-          <Link href="/contact?topic=samples" onClick={() => setOpen(false)} className={cn(buttonVariants({ size: "lg" }), "mt-6 w-full")}>
-            Request samples
+          <Link href={button.href} onClick={() => setOpen(false)} className={cn(buttonVariants({ size: "lg" }), "mt-6 w-full")}>
+            {button.label}
           </Link>
           <p className="mt-5 text-[13px] text-sage">
             {contact.phone} · {contact.email}

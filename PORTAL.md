@@ -4,8 +4,8 @@ Customer sign-in, tier pricing, ordering, stock and order tracking at `/portal`.
 
 ## Before it can go live
 
-- **Hosting.** The data is a SQLite file in `data/`. It needs a server with a persistent disk and backups.
-  On Vercel the portal switches itself off. Moving to a hosted database is the other option.
+- **Hosting.** The data is in Turso when `TURSO_DATABASE_URL` and `TURSO_AUTH_TOKEN` are set, which also
+  lets the portal run on Vercel. Without them it is a local file in `data/`. See [ADMIN.md](ADMIN.md).
 - **Prices.** Retail (MSRP) is from the December 14, 2026 retail collection. Fabricator net is from the December 10 list, confirmed on December 30, 2026 as still applying.
 - **Email.** Without `RESEND_API_KEY` and `LEAD_FROM`, messages and password links wait under Messages in the back office.
 - **QuickBooks.** Dry run only; nothing connects to QuickBooks.

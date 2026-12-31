@@ -8,42 +8,63 @@ import CtaBand from "@/components/site/CtaBand";
 import JsonLd from "@/components/site/JsonLd";
 import PageHero from "@/components/site/PageHero";
 import { buttonVariants } from "@/components/ui/button";
-import { articles, getArticle, published } from "@/content/articles";
+import { getArticle, getArticles, getBanner } from "@/lib/cms/data";
+import { slugParams } from "@/lib/cms/params";
 import { siteUrl } from "@/content/site";
+import Body from "./body";
 
 type Params = { params: Promise<{ slug: string }> };
 
-export function generateStaticParams() {
-  return articles.map((a) => ({ slug: a.slug }));
+export async function generateStaticParams() {
+  return slugParams((await getArticles()).map((a) => a.slug));
 }
 
 export async function generateMetadata({ params }: Params): Promise<Metadata> {
-  const a = getArticle((await params).slug);
-  return a ? { title: a.title, description: a.description } : {};
+  const a = await getArticle((await params).slug);
+  return a ? { title: a.seoTitle || a.title, description: a.description } : {};
 }
 
 async function ArticleContent({ params }: Params) {
-  const a = getArticle((await params).slug);
+  const [articles, { slug }] = await Promise.all([getArticles(), params]);
+  const i = articles.findIndex((x) => x.slug === slug);
+  const a = articles[i];
   if (!a) notFound();
-
-  const i = articles.indexOf(a);
-  const more = [1, 2, 3].map((n) => articles[(i + n) % articles.length]);
+  const more = [1, 2, 3].map((n) => articles[(i + n) % articles.length]).filter((m, k, list) => m.slug !== a.slug && list.indexOf(m) === k);
 
   return (
     <>
-      <JsonLd data={{ "@type": "Article", headline: a.title, description: a.description, image: `${siteUrl}${a.image.src}`, datePublished: published, author: { "@type": "Organization", name: "Atelier Surfaces" }, mainEntityOfPage: `${siteUrl}/blog/${a.slug}` }} />
-      <PageHero crumbs={[{ label: "Blog", href: "/blog" }, { label: a.title }]} eyebrow="Guide" title={a.title} lead={a.description} />
+      <JsonLd data={{ "@type": "Article", headline: a.title, description: a.description, image: `${siteUrl}${a.image.src}`, datePublished: a.date, author: { "@type": "Organization", name: "Atelier Surfaces" }, mainEntityOfPage: `${siteUrl}/blog/${a.slug}` }} />
+      <PageHero crumbs={[{ label: "Blog", href: "/blog" }, { label: a.title }]} eyebrow="Journal & Insights" title={a.title} lead={a.standfirst || a.description} panels={await getBanner(`/blog/${a.slug}`)} />
       <article className="section-pad">
         <div className="mx-auto max-w-[760px] space-y-10">
-          {a.sections.map((s) => (
-            <section key={s.h}>
-              <h2 className="font-serif text-[32px] leading-tight">{s.h}</h2>
-              {s.p.map((p) => <p key={p} className="mt-4 text-[17px] leading-[1.8] text-foreground/85">{p}</p>)}
+          <p className="eyebrow text-sage">
+            By Atelier Surfaces · Published <time dateTime={a.date}>{new Date(`${a.date}T12:00:00Z`).toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric", timeZone: "UTC" })}</time>
+          </p>
+          {a.sections.map((s, i) => (
+            <section key={s.h || i}>
+              {s.h && <h2 className="font-serif text-[32px] leading-tight">{s.h}</h2>}
+              <Body lines={s.p} />
             </section>
           ))}
-          <div className="flex flex-wrap items-center gap-6 border-t border-line pt-10">
-            <Link href="/contact?topic=samples" className={buttonVariants({ size: "lg" })}>Request samples <ArrowRight /></Link>
-            <Link href={a.related.href} className="text-link text-ink">{a.related.label}</Link>
+          {a.references?.length > 0 && (
+            <section className="border-t border-line pt-8">
+              <h2 className="eyebrow mb-4 text-sage">References</h2>
+              <ul className="space-y-2 text-[14px] text-sage">
+                {a.references.map((r) => (
+                  <li key={r.href}>
+                    <a href={r.href} target="_blank" rel="noreferrer" className="underline underline-offset-4 hover:text-ink">{r.label}</a>
+                  </li>
+                ))}
+              </ul>
+            </section>
+          )}
+          <div className="space-y-6 border-t border-line pt-10">
+            {a.cta?.href && <Link href={a.cta.href} className={buttonVariants({ size: "lg" })}>{a.cta.label} <ArrowRight /></Link>}
+            <ul className="flex flex-wrap gap-x-6 gap-y-3">
+              {a.links?.map((l) => (
+                <li key={l.href}><Link href={l.href} className="text-link text-ink">{l.label}</Link></li>
+              ))}
+            </ul>
           </div>
         </div>
       </article>

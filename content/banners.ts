@@ -1,11 +1,8 @@
-import { getProduct, products } from "@/content/catalog";
-
 /**
- * The four panels in each inner page's banner, left to right. Keyed by the
- * page's last breadcrumb label. On phones only the first two are shown.
- * A panel with a caption is a named slab, linked when it is another design.
+ * The photos in each inner page's banner, left to right, keyed by the page's
+ * address. These are the starting set: change them in /admin under Banners.
  */
-export type Panel = [src: string, alt: string, position?: string, caption?: string, href?: string];
+export type Panel = [src: string, alt: string, position?: string];
 type Banner = Panel[];
 
 const p = {
@@ -44,50 +41,40 @@ const interiors: Banner = [["/img/home-living-room.jpg", p.living], ["/img/kitch
 const care: Banner = [["/img/home-kitchen-worktop.jpg", p.topHome], ["/hero/golden-marble-kitchen.jpg", p.cooking], ["/img/home-basin.jpg", p.bowl], ["/img/kitchen-tall.jpg", p.tall]];
 
 export const banners: Record<string, Banner> = {
-  "Kitchen countertops & islands": kitchen,
-  "Bathrooms & shower walls": bathroom,
-  "Fireplace cladding": fireplace,
-  "Outdoor kitchens": outdoor,
-  "Façades & exterior walls": exterior,
-  "Bars, tables & furniture": furniture,
-  "Porcelain vs. quartz countertops": kitchen,
-  "Benefits of large-format porcelain slabs": material,
-  "Porcelain kitchen countertops: what to know": kitchen,
-  "Porcelain shower walls and bathrooms": bathroom,
-  "Porcelain fireplace cladding": fireplace,
-  "Porcelain for outdoor kitchens": outdoor,
-  "Porcelain maintenance and durability": care,
-  "Surface design ideas for 2027 projects": interiors,
-  "FLORIM stone": material,
-  Fabricators: kitchen,
-  "Designers & architects": interiors,
-  Showrooms: material,
-  "Visit us": fireplace,
-  Apply: furniture,
-  "Quote Basket": material,
-  "Privacy Policy": interiors,
-  "Terms of Use": exterior,
-  About: [["/img/florim-italy.jpg", p.italy], ["/img/home-living-room.jpg", p.living], ["/img/kitchen-island.jpg", p.island], ["/img/facade.jpg", p.facade]],
-  Applications: [["/hero/kitchen-marble-wall.jpg", p.wall], ["/img/bath-basin.jpg", p.basin], ["/img/home-rooftop-pool.jpg", p.pool], ["/img/home-dining-table.jpg", p.dining]],
-  Blog: [["/img/home-kitchen-backsplash.jpg", p.backsplash], ["/img/bath-vanity.jpg", p.vanity], ["/img/home-marble-table.jpg", p.marbleTable], ["/img/interior-stairs.jpg", p.stairs]],
-  Brands: [["/img/florim-italy.jpg", p.italy], ["/hero/kitchen-marble-wall.jpg", p.wall], ["/img/home-rooftop-pool.jpg", p.pool], ["/img/home-living-room.jpg", p.living]],
-  Collection: [["/hero/white-gold-marble.jpg", p.gold], ["/img/home-marble-table.jpg", p.marbleTable], ["/img/bath-basin.jpg", p.basin], ["/hero/black-white-marble-basin.jpg", p.sink]],
-  Contact: [["/img/home-living-room.jpg", p.living], ["/hero/kitchen-marble-wall.jpg", p.wall], ["/img/home-dining-table.jpg", p.dining], ["/img/kitchen-island.jpg", p.island]],
-  "Design Origins": [["/img/marble-table.jpg", p.table], ["/img/home-rooftop-pool.jpg", p.pool], ["/hero/golden-marble-kitchen.jpg", p.cooking], ["/img/interior-stairs.jpg", p.stairs]],
-  FAQ: [["/img/interior-stairs.jpg", p.stairs], ["/img/home-kitchen-backsplash.jpg", p.backsplash], ["/img/home-basin.jpg", "White porcelain integrated basin"], ["/img/home-lounge.jpg", p.lounge]],
-  Inspiration: [["/img/home-lounge.jpg", p.lounge], ["/img/home-rooftop-pool.jpg", p.pool], ["/img/home-dining-table.jpg", p.dining], ["/img/home-bar-shelf.jpg", p.shelf]],
-  Performance: [["/hero/black-white-marble-basin.jpg", p.sink], ["/hero/golden-marble-kitchen.jpg", p.cooking], ["/img/facade.jpg", p.facade], ["/img/home-rooftop-pool.jpg", p.pool]],
-  "Technical Resources": [["/img/facade.jpg", p.facade], ["/img/kitchen-tall.jpg", "Stone-effect porcelain kitchen"], ["/img/interior-stairs.jpg", p.stairs], ["/img/florim-italy.jpg", p.italy]],
-  "Trade Program": [["/img/kitchen-island.jpg", p.island], ["/hero/kitchen-marble-wall.jpg", p.wall], ["/img/home-marble-table.jpg", p.marbleTable], ["/img/facade.jpg", p.facade]],
+  "/applications/kitchen-countertops": kitchen,
+  "/applications/bathrooms-showers": bathroom,
+  "/applications/fireplace-cladding": fireplace,
+  "/applications/outdoor-kitchens": outdoor,
+  "/applications/facades": exterior,
+  "/applications/furniture-bars": furniture,
+  "/blog/crystalline-silica-countertops": kitchen,
+  "/blog/why-florim-stone": material,
+  "/blog/specifying-porcelain-slabs": care,
+  "/blog/choosing-a-porcelain-slab-supplier": furniture,
+  "/blog/italian-design-florim-stone": exterior,
+  "/blog/porcelain-commercial-hospitality": interiors,
+  "/brands/florim": material,
+  "/florim-slabs": material,
+  "/porcelain-slabs": interiors,
+  "/trade/fabricators": kitchen,
+  "/trade/designers-architects": interiors,
+  "/trade/showrooms": material,
+  "/visit": fireplace,
+  "/trade/apply": furniture,
+  "/quote-basket": material,
+  "/privacy": interiors,
+  "/terms": exterior,
+  "/about": [["/img/florim-italy.jpg", p.italy], ["/img/home-living-room.jpg", p.living], ["/img/kitchen-island.jpg", p.island], ["/img/facade.jpg", p.facade]],
+  "/applications": [["/hero/kitchen-marble-wall.jpg", p.wall], ["/img/bath-basin.jpg", p.basin], ["/img/home-rooftop-pool.jpg", p.pool], ["/img/home-dining-table.jpg", p.dining]],
+  "/blog": [["/img/home-kitchen-backsplash.jpg", p.backsplash], ["/img/bath-vanity.jpg", p.vanity], ["/img/home-marble-table.jpg", p.marbleTable], ["/img/interior-stairs.jpg", p.stairs]],
+  "/brands": [["/img/florim-italy.jpg", p.italy], ["/hero/kitchen-marble-wall.jpg", p.wall], ["/img/home-rooftop-pool.jpg", p.pool], ["/img/home-living-room.jpg", p.living]],
+  "/collection": [["/hero/white-gold-marble.jpg", p.gold], ["/img/home-marble-table.jpg", p.marbleTable], ["/img/bath-basin.jpg", p.basin], ["/hero/black-white-marble-basin.jpg", p.sink]],
+  "/contact": [["/img/home-living-room.jpg", p.living], ["/hero/kitchen-marble-wall.jpg", p.wall], ["/img/home-dining-table.jpg", p.dining], ["/img/kitchen-island.jpg", p.island]],
+  "/design-origins": [["/img/marble-table.jpg", p.table], ["/img/home-rooftop-pool.jpg", p.pool], ["/hero/golden-marble-kitchen.jpg", p.cooking], ["/img/interior-stairs.jpg", p.stairs]],
+  "/faq": [["/img/interior-stairs.jpg", p.stairs], ["/img/home-kitchen-backsplash.jpg", p.backsplash], ["/img/home-basin.jpg", "White porcelain integrated basin"], ["/img/home-lounge.jpg", p.lounge]],
+  "/inspiration": [["/img/home-lounge.jpg", p.lounge], ["/img/home-rooftop-pool.jpg", p.pool], ["/img/home-dining-table.jpg", p.dining], ["/img/home-bar-shelf.jpg", p.shelf]],
+  "/performance": [["/hero/black-white-marble-basin.jpg", p.sink], ["/hero/golden-marble-kitchen.jpg", p.cooking], ["/img/facade.jpg", p.facade], ["/img/home-rooftop-pool.jpg", p.pool]],
+  "/resources": [["/img/facade.jpg", p.facade], ["/img/kitchen-tall.jpg", "Stone-effect porcelain kitchen"], ["/img/interior-stairs.jpg", p.stairs], ["/img/florim-italy.jpg", p.italy]],
+  "/trade": [["/img/kitchen-island.jpg", p.island], ["/hero/kitchen-marble-wall.jpg", p.wall], ["/img/home-marble-table.jpg", p.marbleTable], ["/img/facade.jpg", p.facade]],
+  Brands: material,
 };
-
-/** Four named slabs: the given designs first, filled up from the rest of the catalog. */
-export function slabPanels(slugs: string[], currentSlug?: string): Banner {
-  const start = Math.max(0, products.findIndex((d) => d.slug === slugs[0]));
-  const rest = [...products.slice(start), ...products.slice(0, start)].map((d) => d.slug);
-  return [...new Set([...slugs, ...rest])]
-    .map((slug) => getProduct(slug))
-    .filter((d) => d?.image)
-    .slice(0, 4)
-    .map((d) => [d!.image!, `${d!.name} porcelain slab`, undefined, d!.name, d!.slug === currentSlug ? undefined : d!.href]);
-}

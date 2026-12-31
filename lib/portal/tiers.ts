@@ -17,7 +17,7 @@ export const tierPrice = (tier: Tier, msrp: number, net: number) =>
 
 export const usd = (cents: number) => (cents / 100).toLocaleString("en-US", { style: "currency", currency: "USD" });
 
-export const roles = { customer: "Customer", warehouse: "Warehouse", manager: "Manager" } as const;
+export const roles = { customer: "Customer", editor: "Content editor", warehouse: "Warehouse", manager: "Manager" } as const;
 export type Role = keyof typeof roles;
 
 export const orderStatus = {

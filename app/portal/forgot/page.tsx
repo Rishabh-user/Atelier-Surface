@@ -4,6 +4,9 @@ import { forgot } from "@/app/portal/actions";
 import { field, Label, Shell } from "@/app/portal/ui";
 import { Button } from "@/components/ui/button";
 
+// Always rendered on request.
+export const instant = false;
+
 export default async function ForgotPage() {
   await connection();
   return (

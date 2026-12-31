@@ -49,7 +49,7 @@ export async function POST(request: Request) {
   // Never overwrites an existing account.
   let saved = false;
   if (kind === "trade_account" && portalEnabled) {
-    const added = run("insert or ignore into users (email, name, company) values (?, ?, ?)", email.toLowerCase(), name.slice(0, 120), String(company ?? "").slice(0, 160));
+    const added = await run("insert or ignore into users (email, name, company) values (?, ?, ?)", email.toLowerCase(), name.slice(0, 120), String(company ?? "").slice(0, 160));
     if (added.changes) await sendMail("hi@ateliersurfaces.com", subject, body);
     saved = true;
   }

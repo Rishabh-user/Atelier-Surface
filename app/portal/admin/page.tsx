@@ -7,10 +7,13 @@ import { portalEnabled, requireUser, type User } from "@/lib/portal/auth";
 import { all } from "@/lib/portal/db";
 import { roles, tiers } from "@/lib/portal/tiers";
 
+// Signed-in screen: always rendered on request.
+export const instant = false;
+
 export default async function AccountsPage() {
   if (!portalEnabled) return <Unavailable />;
   const me = await requireUser("manager");
-  const users = all<User>("select * from users order by status = 'pending' desc, name");
+  const users = await all<User>("select id, email, name, company, role, tier, status from users order by status = 'pending' desc, name");
   return (
     <Shell title="Accounts" user={me}>
       <Table head={["Name", "Company", "Email", "Role", "Price tier", "Status"]}>

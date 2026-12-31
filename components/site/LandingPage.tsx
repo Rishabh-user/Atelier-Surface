@@ -4,17 +4,20 @@ import { ArrowRight } from "lucide-react";
 import CtaBand from "@/components/site/CtaBand";
 import PageHero from "@/components/site/PageHero";
 import { buttonVariants } from "@/components/ui/button";
+import Rich from "@/components/site/Rich";
 import type { Landing } from "@/content/landing";
+import { getBanner } from "@/lib/cms/data";
 
 /** Shared layout for the customer landing pages. */
-export default function LandingPage({ page }: { page: Landing }) {
+export default async function LandingPage({ page }: { page: Landing }) {
   const [primary, secondary] = page.actions;
   return (
     <>
       <PageHero
         crumbs={[...(page.parent ? [page.parent] : []), { label: page.crumb }]}
         eyebrow={page.eyebrow}
-        title={page.title}
+        title={<Rich text={page.title} />}
+        panels={await getBanner(page.path)}
         lead={page.lead}
       >
         <div className="mt-9 flex flex-wrap items-center gap-x-8 gap-y-4">

@@ -6,19 +6,18 @@ import { useSearchParams } from "next/navigation";
 import { Search } from "lucide-react";
 
 import SlabCard from "@/components/site/SlabCard";
-import { designSets, type SetId } from "@/content/sets";
-import { products, unique } from "@/content/catalog";
+import { useSite, type SiteData } from "@/components/site/SiteData";
 import { finishes, parts, type Finish, type Look } from "@/content/designs";
 import { cn } from "@/lib/utils";
 
 const partLabels: Record<number, string> = { 1: "Italy · Marbles", 2: "Italy · Stone", 3: "Brazil", 4: "Spain · France · Turkey", 5: "Graphic & solids" };
 // Shown only once the catalog holds more than one value (a new brand or material).
-const extraFilters = [
-  { key: "brand", label: "Brand", options: unique((p) => p.brand) },
-  { key: "material", label: "Material", options: unique((p) => p.material) },
-  { key: "thicknesses", label: "Thickness", options: unique((p) => p.thicknesses) },
-  { key: "size", label: "Size", options: unique((p) => p.size) },
-].filter((f) => f.options.length > 1) as { key: "brand" | "material" | "thicknesses" | "size"; label: string; options: string[] }[];
+const extraFilters = (products: SiteData["products"]) => {
+  const unique = (key: "brand" | "material" | "thicknesses" | "size") => [...new Set(products.flatMap((p) => p[key]))];
+  return ([["brand", "Brand"], ["material", "Material"], ["thicknesses", "Thickness"], ["size", "Size"]] as const)
+    .map(([key, label]) => ({ key, label, options: unique(key) }))
+    .filter((f) => f.options.length > 1);
+};
 
 const looks: ("All" | Look)[] = ["All", "Marble", "Stone", "Color"];
 
@@ -39,13 +38,15 @@ function Chip({ active, onClick, children }: { active: boolean; onClick: () => v
 }
 
 export default function CollectionBrowser({ initialPart }: { initialPart?: number }) {
+  const { products, sets: designSets } = useSite();
+  const filters = extraFilters(products);
   const [q, setQ] = React.useState("");
   const [finish, setFinish] = React.useState<"All" | Finish>("All");
   const [look, setLook] = React.useState<"All" | Look>("All");
   const [part, setPart] = React.useState<number>(initialPart ?? 0);
   const sp = useSearchParams();
   const fromUrl = designSets.find((s) => s.id === sp.get("set"))?.id;
-  const [set, setSet] = React.useState<"all" | SetId>(fromUrl ?? "all");
+  const [set, setSet] = React.useState<string>(fromUrl ?? "all");
   const [extra, setExtra] = React.useState<Record<string, string>>({});
   const activeSet = designSets.find((s) => s.id === set);
 
@@ -53,11 +54,11 @@ export default function CollectionBrowser({ initialPart }: { initialPart?: numbe
     const hay = `${d.name} ${d.stone} ${d.region} ${d.paletteText} ${d.codes.map((c) => c.sku).join(" ")}`.toLowerCase();
     return (
       (!q || hay.includes(q.toLowerCase())) &&
-      extraFilters.every((f) => !extra[f.key] || [d[f.key]].flat().includes(extra[f.key])) &&
+      filters.every((f) => !extra[f.key] || [d[f.key]].flat().includes(extra[f.key])) &&
       (finish === "All" || d.codes.some((c) => c.finish === finish)) &&
       (look === "All" || d.look === look) &&
       (part === 0 || d.part === part) &&
-      (!activeSet || (activeSet.slugs as readonly string[]).includes(d.slug))
+      (!activeSet || activeSet.slugs.includes(d.slug))
     );
   });
 
@@ -73,7 +74,7 @@ export default function CollectionBrowser({ initialPart }: { initialPart?: numbe
   return (
     <div>
       <div role="tablist" aria-label="Browse by palette" className="mb-8 grid grid-cols-2 gap-px bg-line lg:grid-cols-5">
-        {[{ id: "all" as const, title: "All designs", line: "28 designs, 34 product codes" }, ...designSets].map((s) => (
+        {[{ id: "all" as const, title: "All designs", line: `${products.length} designs, ${products.reduce((n, d) => n + d.codes.length, 0)} product codes` }, ...designSets].map((s) => (
           <button
             key={s.id}
             type="button"
@@ -105,7 +106,7 @@ export default function CollectionBrowser({ initialPart }: { initialPart?: numbe
           />
         </label>
         <div className="grid gap-5 xl:grid-cols-3">
-          {extraFilters.map((f) => (
+          {filters.map((f) => (
             <div key={f.key} role="group" aria-label={`Filter by ${f.label.toLowerCase()}`} className="flex flex-wrap items-center gap-2">
               <span className="eyebrow mr-2 w-14 text-sage">{f.label}</span>
               {["", ...f.options].map((o) => (

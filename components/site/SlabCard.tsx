@@ -5,7 +5,7 @@ import SlabVisual from "@/components/site/SlabVisual";
 import { Badge } from "@/components/ui/badge";
 import type { Design } from "@/content/designs";
 
-export default function SlabCard({ d }: { d: Design }) {
+export default function SlabCard({ d }: { d: Omit<Design, "story"> }) {
   return (
     <Link href={d.href} className="group block">
       <div className="relative aspect-[5/7] overflow-hidden bg-sand">

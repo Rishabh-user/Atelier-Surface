@@ -3,13 +3,16 @@ import { Geist } from "next/font/google";
 import localFont from "next/font/local";
 import CartDrawer from "@/components/cart/CartDrawer";
 import { CartProvider } from "@/components/cart/CartProvider";
+import PublicOnly from "@/components/site/PublicOnly";
 import SiteFooter from "@/components/site/SiteFooter";
 import SiteNav from "@/components/site/SiteNav";
 import { allowIndexing, siteUrl } from "@/content/site";
 import Analytics from "@/components/site/Analytics";
 import JsonLd from "@/components/site/JsonLd";
 import { gtmId } from "@/content/integrations";
-import { contact } from "@/content/surfaces";
+import { SiteDataProvider } from "@/components/site/SiteData";
+import { getProducts, getSets, getSettings } from "@/lib/cms/data";
+import { telHref } from "@/lib/cms/phone";
 import { Suspense } from "react";
 import "./globals.css";
 
@@ -40,7 +43,16 @@ export const metadata: Metadata = {
   applicationName: "Atelier Surfaces",
 };
 
-export default function RootLayout({ children }: { children: React.ReactNode }) {
+export default async function RootLayout({ children }: { children: React.ReactNode }) {
+  const [settings, products, sets] = await Promise.all([getSettings(), getProducts(), getSets()]);
+  const { contact } = settings;
+  const [, street, city, region, zip] = contact.address.match(/^(.*),\s*([^,]+),\s*([A-Z]{2})\s+(\d{5})$/) ?? [];
+  const site = {
+    contact: { ...contact, phoneHref: telHref(contact.phone) },
+    header: settings.header,
+    products: products.map((p) => ({ ...p, story: undefined })),
+    sets,
+  };
   return (
     <html
       lang="en"
@@ -58,25 +70,31 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             email: contact.email,
             address: {
               "@type": "PostalAddress",
-              streetAddress: "1395 Chattahoochee Avenue",
-              addressLocality: "Atlanta",
-              addressRegion: "GA",
-              postalCode: "30318",
+              streetAddress: street ?? contact.address,
+              addressLocality: city,
+              addressRegion: region,
+              postalCode: zip,
               addressCountry: "US",
             },
             areaServed: "Georgia",
           }}
         />
         {gtmId && <Analytics id={gtmId} />}
+        <SiteDataProvider value={site}>
         <CartProvider>
           {/* Suspense: the menu reads the URL, which is unknown ahead of time on portal record pages. */}
           <Suspense fallback={<div className="h-20 lg:h-32" />}>
-            <SiteNav />
+            <PublicOnly><SiteNav /></PublicOnly>
           </Suspense>
           <main id="top" className="flex-1">{children}</main>
-          <SiteFooter />
-          <CartDrawer />
+          <Suspense fallback={<SiteFooter />}>
+            <PublicOnly><SiteFooter /></PublicOnly>
+          </Suspense>
+          <Suspense>
+            <PublicOnly><CartDrawer /></PublicOnly>
+          </Suspense>
         </CartProvider>
+        </SiteDataProvider>
       </body>
     </html>
   );

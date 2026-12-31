@@ -6,6 +6,9 @@ import { field, Label, Shell } from "@/app/portal/ui";
 import { Button } from "@/components/ui/button";
 import { currentUser } from "@/lib/portal/auth";
 
+// Signed-in screen: always rendered on request.
+export const instant = false;
+
 export default async function LoginPage() {
   if (await currentUser()) redirect("/portal");
   return (

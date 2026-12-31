@@ -3,7 +3,7 @@ import Link from "next/link";
 import type { ReactNode } from "react";
 
 import JsonLd from "@/components/site/JsonLd";
-import { banners, type Panel } from "@/content/banners";
+import type { Panel } from "@/lib/cms/data";
 import { siteUrl } from "@/content/site";
 import { cn } from "@/lib/utils";
 
@@ -16,8 +16,7 @@ const specs = [
 
 /**
  * Inner-page header, laid out like an architect's drawing: a band of four photo
- * panels with a ruled title block over its lower edge. The photos come from
- * content/banners.ts, or from `panels` for pages that show named slabs.
+ * panels with a ruled title block over its lower edge.
  */
 export default function PageHero({
   crumbs,
@@ -31,11 +30,9 @@ export default function PageHero({
   eyebrow: string;
   title: ReactNode;
   lead?: ReactNode;
-  panels?: Panel[];
+  panels: Panel[];
   children?: ReactNode;
 }) {
-  const set = panels ?? banners[crumbs[crumbs.length - 1].label] ?? banners.Brands;
-
   return (
     <section className="relative border-b border-line bg-ivory pb-10 lg:pb-16">
       <JsonLd
@@ -52,9 +49,9 @@ export default function PageHero({
 
       <div className="relative h-[clamp(260px,50vh,560px)] overflow-hidden bg-forest-deep">
         <div className="absolute inset-0 flex gap-[3px] bg-off-white">
-          {set.map(([src, alt, position, caption, href], i) => (
+          {panels.map(({ src, alt, position, caption, href }, i) => (
             <div
-              key={src}
+              key={`${src}-${i}`}
               className={cn(
                 "group relative min-w-0 flex-1 overflow-hidden transition-[flex-grow] duration-700 ease-out lg:hover:grow-[1.8]",
                 i > 1 && "hidden md:block",
@@ -68,7 +65,7 @@ export default function PageHero({
                 fetchPriority={i === 0 ? "high" : undefined}
                 sizes="(min-width: 1024px) 40vw, 50vw"
                 className="hero-zoom object-cover"
-                style={{ objectPosition: position ?? "50% 50%" }}
+                style={{ objectPosition: position || "50% 50%" }}
               />
               <span className="slab-lift pointer-events-none absolute inset-0 bg-ivory" style={{ animationDelay: `${i * 0.12}s` }} aria-hidden="true" />
               {caption && (

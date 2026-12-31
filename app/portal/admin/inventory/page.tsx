@@ -1,16 +1,20 @@
 import { adjustStock } from "@/app/portal/actions";
 import { field, Label, Shell, Table, Unavailable } from "@/app/portal/ui";
 import { Button } from "@/components/ui/button";
-import { priceItems } from "@/content/pricing";
 import { portalEnabled, requireUser } from "@/lib/portal/auth";
-import { articleName } from "@/lib/portal/catalog";
+import { articleNames } from "@/lib/portal/catalog";
+import { getPriceItems } from "@/lib/cms/data";
 import { all } from "@/lib/portal/db";
+
+// Signed-in screen: always rendered on request.
+export const instant = false;
 
 export default async function InventoryPage() {
   if (!portalEnabled) return <Unavailable />;
   const user = await requireUser("manager", "warehouse");
-  const stock = new Map(all<{ article: string; on_hand: number; reserved: number }>("select * from stock").map((s) => [s.article, s]));
-  const log = all<{ id: number; article: string; change: number; reason: string; at: string; name: string | null }>(
+  const [priceItems, articleName] = await Promise.all([getPriceItems(), articleNames()]);
+  const stock = new Map((await all<{ article: string; on_hand: number; reserved: number }>("select * from stock")).map((s) => [s.article, s]));
+  const log = await all<{ id: number; article: string; change: number; reason: string; at: string; name: string | null }>(
     "select l.*, u.name from stock_log l left join users u on u.id = l.user_id order by l.id desc limit 15",
   );
   return (

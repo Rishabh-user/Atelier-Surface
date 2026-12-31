@@ -249,3 +249,7 @@
   .stack-table td:empty { display: none; }
   .stack-table td > span, .stack-table td input { max-width: 100%; }
 }
+
+/* Admin sidebar: a slim scrollbar without arrows that shows while the menu is in use. */
+.sidebar-scroll { scrollbar-width: thin; scrollbar-color: transparent transparent; }
+.sidebar-scroll:hover, .sidebar-scroll:focus-within { scrollbar-color: rgb(255 255 255 / 0.22) transparent; }

@@ -5,6 +5,9 @@ import { field, Label, Shell } from "@/app/portal/ui";
 import { Button } from "@/components/ui/button";
 import { MIN_PASSWORD } from "@/lib/portal/password";
 
+// The page depends on the one-time token in the address, so it always renders on request.
+export const instant = false;
+
 export default async function SetPasswordPage({ searchParams }: { searchParams: Promise<{ token?: string }> }) {
   await connection();
   const { token = "" } = await searchParams;

@@ -2,20 +2,24 @@ import type { Metadata } from "next";
 
 import CartView from "@/components/cart/CartView";
 import PageHero from "@/components/site/PageHero";
+import Rich from "@/components/site/Rich";
+import { getBanner, getPage } from "@/lib/cms/data";
 
-export const metadata: Metadata = {
-  title: "Your Quote Basket",
-  description: "Review the Florim Stone slabs you selected and send Atelier Surfaces a quote request.",
-};
+export async function generateMetadata(): Promise<Metadata> {
+  const { seo } = await getPage("quoteBasket");
+  return { title: seo.title, description: seo.description };
+}
 
-export default function CartPage() {
+export default async function CartPage() {
+  const t = await getPage("quoteBasket");
   return (
     <>
       <PageHero
-        crumbs={[{ label: "Quote Basket" }]}
-        eyebrow="Slabs · Quote request"
-        title={<>Your <em className="text-forest">quote basket.</em></>}
-        lead="Build a slab list and send it to us for a quote, samples or trade pricing."
+        panels={await getBanner("/quote-basket")}
+        crumbs={[{ label: t.hero.crumb }]}
+        eyebrow={t.hero.eyebrow}
+        title={<Rich text={t.hero.title} />}
+        lead={t.hero.lead}
       />
       <section className="section-pad">
         <CartView />

@@ -1,10 +1,10 @@
 "use client";
 
 import * as React from "react";
-import Link from "next/link";
 import { Send } from "lucide-react";
 
 import { FormStatus, Honeypot } from "@/components/site/FormStatus";
+import LinkedText from "@/components/site/LinkedText";
 import { Button } from "@/components/ui/button";
 import { useLead } from "@/lib/use-lead";
 
@@ -22,7 +22,7 @@ const inputs = [
   { name: "volume", label: "Estimated slabs per month" },
 ];
 
-export default function TradeAccountForm() {
+export default function TradeAccountForm({ note }: { note: string }) {
   const { status, send } = useLead("trade_account");
 
   function onSubmit(e: React.FormEvent<HTMLFormElement>) {
@@ -62,7 +62,7 @@ export default function TradeAccountForm() {
           <textarea name="message" rows={4} className={field} />
         </label>
       </div>
-      <p className="text-[13px] text-sage">Do not send tax ID numbers or documents here. We will ask for them securely. See our <Link href="/privacy" className="underline underline-offset-4">privacy policy</Link>.</p>
+      <p className="text-[13px] text-sage"><LinkedText text={note} /></p>
       <Button type="submit" size="lg" disabled={status === "sending"}>Submit application <Send /></Button>
       <FormStatus status={status} />
     </form>

@@ -8,28 +8,29 @@ import CtaBand from "@/components/site/CtaBand";
 import PageHero from "@/components/site/PageHero";
 import SlabCard from "@/components/site/SlabCard";
 import { buttonVariants } from "@/components/ui/button";
-import { applicationPages, getApplication } from "@/content/applications";
-import { getDesign } from "@/content/designs";
+import { getApplication, getApplications, getBanner, getProducts } from "@/lib/cms/data";
+import { slugParams } from "@/lib/cms/params";
 
 type Params = { params: Promise<{ slug: string }> };
 
-export function generateStaticParams() {
-  return applicationPages.map((a) => ({ slug: a.slug }));
+export async function generateStaticParams() {
+  return slugParams((await getApplications()).map((a) => a.slug));
 }
 
 export async function generateMetadata({ params }: Params): Promise<Metadata> {
-  const a = getApplication((await params).slug);
+  const a = await getApplication((await params).slug);
   return a ? a.seo : {};
 }
 
 async function ApplicationContent({ params }: Params) {
-  const a = getApplication((await params).slug);
+  const a = await getApplication((await params).slug);
   if (!a) notFound();
-  const picks = a.designs.map(getDesign).filter((d) => d !== undefined);
+  const products = await getProducts();
+  const picks = a.designs.flatMap((slug) => products.find((d) => d.slug === slug) ?? []);
 
   return (
     <>
-      <PageHero crumbs={[{ label: "Applications", href: "/applications" }, { label: a.name }]} eyebrow="Application" title={a.h1} lead={a.lead} />
+      <PageHero crumbs={[{ label: "Applications", href: "/applications" }, { label: a.name }]} eyebrow="Application" title={a.h1} lead={a.lead} panels={await getBanner(`/applications/${a.slug}`)} />
       <section className="section-pad">
         <ul className="mx-auto grid max-w-[1440px] gap-px border border-line bg-line md:grid-cols-3">
           {a.benefits.map((b) => (

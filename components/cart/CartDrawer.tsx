@@ -7,7 +7,7 @@ import { Minus, Plus, ShoppingBag, X } from "lucide-react";
 import { useCart, useCartDrawer } from "@/components/cart/CartProvider";
 import SlabVisual from "@/components/site/SlabVisual";
 import { buttonVariants } from "@/components/ui/button";
-import { getDesign } from "@/content/designs";
+import { useSite } from "@/components/site/SiteData";
 import { finishLabel } from "@/content/pricing";
 import { cn } from "@/lib/utils";
 
@@ -32,7 +32,7 @@ export function CartButton({ className }: { className?: string }) {
 }
 
 export function CartLineThumb({ slug, name }: { slug: string; name: string }) {
-  const d = getDesign(slug);
+  const d = useSite().products.find((p) => p.slug === slug);
   if (!d) return <div className="size-full bg-sand" />;
   return <SlabVisual id={`cart-${slug}`} image={d.image} palette={d.palette} look={d.look} alt={`${name} slab`} sizes="96px" />;
 }

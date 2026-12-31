@@ -3,18 +3,22 @@ import { notFound } from "next/navigation";
 import { issueLink, setException, updateAccount } from "@/app/portal/actions";
 import { field, Label, Shell, Table, Unavailable } from "@/app/portal/ui";
 import { Button } from "@/components/ui/button";
-import { priceItems } from "@/content/pricing";
 import { portalEnabled, requireUser, type User } from "@/lib/portal/auth";
-import { articleName } from "@/lib/portal/catalog";
+import { articleNames } from "@/lib/portal/catalog";
 import { all, get } from "@/lib/portal/db";
+import { getPriceItems } from "@/lib/cms/data";
 import { roles, tiers, usd } from "@/lib/portal/tiers";
+
+// Signed-in screen: always rendered on request.
+export const instant = false;
 
 export default async function AccountPage({ params }: { params: Promise<{ id: string }> }) {
   if (!portalEnabled) return <Unavailable />;
   const me = await requireUser("manager");
-  const u = get<User>("select id, email, name, company, role, tier, status from users where id = ?", Number((await params).id) || 0);
+  const u = await get<User>("select id, email, name, company, role, tier, status from users where id = ?", Number((await params).id) || 0);
   if (!u) notFound();
-  const special = all<{ article: string; price: number; note: string }>("select article, price, note from price_exceptions where user_id = ?", u.id);
+  const [priceItems, articleName] = await Promise.all([getPriceItems(), articleNames()]);
+  const special = await all<{ article: string; price: number; note: string }>("select article, price, note from price_exceptions where user_id = ?", u.id);
   return (
     <Shell title={u.name} user={me}>
       <p className="mb-6 text-sage">{u.email}</p>

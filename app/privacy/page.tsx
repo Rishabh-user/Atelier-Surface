@@ -1,70 +1,45 @@
 import type { Metadata } from "next";
 
+import LinkedText from "@/components/site/LinkedText";
 import PageHero from "@/components/site/PageHero";
+import Rich from "@/components/site/Rich";
 import { formsDeliveredByServer } from "@/content/integrations";
-import { contact } from "@/content/surfaces";
+import { getBanner, getPage, getSettings } from "@/lib/cms/data";
 
-// DRAFT: describes what the site does today. Needs legal review, and must be
-// updated when analytics, a form service or a CRM is added.
-export const metadata: Metadata = {
-  title: "Privacy Policy",
-  description: "How the Atelier Surfaces website handles the information you share with us.",
-};
+export async function generateMetadata(): Promise<Metadata> {
+  const { seo } = await getPage("privacy");
+  return { title: seo.title, description: seo.description };
+}
 
-const sections = [
-  {
-    h: "What you send us",
-    p: formsDeliveredByServer
-      ? "When you submit a sample, quote, trade or contact form, the website sends what you typed to Atelier Surfaces through an email or customer-management service. We use it to answer your request."
-      : "The sample, quote, trade and contact forms open a message in your own email app. The website does not store what you type. We receive it only if you send that email, and we use it to answer your request.",
-  },
-  {
-    h: "Your quote basket",
-    p: "The slabs you add to the quote basket are saved in your browser's local storage, on your device. Clearing the basket or your browser data removes them.",
-  },
-  {
-    h: "Videos and other services",
-    p: "YouTube videos load only after you press play, using YouTube's privacy-enhanced player. The FLORIM stone slab film is streamed from florim.com. Those services then receive technical data such as your IP address under their own policies.",
-  },
-  {
-    h: "Hosting logs",
-    p: "Our hosting provider may record technical data, such as IP address, browser type and pages requested, to run and protect the site.",
-  },
-  { h: "Trade accounts and orders", p: "If you apply for or use an account, we store your name, business, email, password (in hashed form), price tier and the orders you place, including delivery addresses, to run your account. Signing in sets a cookie that keeps you signed in for up to eight hours." },
-    {
-    h: "Analytics and advertising",
-    p: "We use Google Tag Manager and Google Analytics to see which pages are visited and which forms, phone links and downloads are used. Google sets cookies and receives technical data about your visit.",
-  },
-];
+export default async function PrivacyPage() {
+  const t = await getPage("privacy");
+  const { contact } = await getSettings();
+  const fill = (text: string) => text.replaceAll("{email}", contact.email).replaceAll("{address}", contact.address);
+  const sections = [
+    { heading: t.forms.heading, body: formsDeliveredByServer ? t.forms.bodyWithService : t.forms.bodyWithEmailApp },
+    ...t.sections,
+  ];
 
-export default function PrivacyPage() {
   return (
     <>
       <PageHero
-        crumbs={[{ label: "Privacy Policy" }]}
-        eyebrow="Your information"
-        title="Privacy policy"
-        lead="What this website collects, and what happens to it."
+        panels={await getBanner("/privacy")}
+        crumbs={[{ label: t.hero.crumb }]}
+        eyebrow={t.hero.eyebrow}
+        title={<Rich text={t.hero.title} />}
+        lead={t.hero.lead}
       />
       <section className="section-pad">
         <div className="mx-auto max-w-[760px]">
-          <p className="text-[13px] uppercase tracking-[0.16em] text-sage">
-            Draft, pending legal review · Last updated December 30, 2026
-          </p>
-          {sections.map((s) => (
-            <div key={s.h} className="mt-10">
-              <h2 className="font-serif text-[30px] leading-tight text-ink">{s.h}</h2>
-              <p className="mt-3 text-[16px] leading-[1.8] text-foreground/85">{s.p}</p>
+          <p className="text-[13px] uppercase tracking-[0.16em] text-sage">{t.note}</p>
+          {sections.map((s, i) => (
+            <div key={i} className="mt-10">
+              <h2 className="font-serif text-[30px] leading-tight text-ink">{s.heading}</h2>
+              {fill(s.body).split(/\r?\n\s*\n/).map((p, j) => (
+                <p key={j} className="mt-3 text-[16px] leading-[1.8] text-foreground/85"><LinkedText text={p} /></p>
+              ))}
             </div>
           ))}
-          <div className="mt-10">
-            <h2 className="font-serif text-[30px] leading-tight text-ink">Questions and requests</h2>
-            <p className="mt-3 text-[16px] leading-[1.8] text-foreground/85">
-              To ask what we hold about you, or to have it corrected or deleted, email{" "}
-              <a href={`mailto:${contact.email}`} className="underline underline-offset-4">{contact.email}</a>{" "}
-              or write to Atelier Surfaces, {contact.address}.
-            </p>
-          </div>
         </div>
       </section>
     </>

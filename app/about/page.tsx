@@ -4,77 +4,54 @@ import { ArrowRight } from "lucide-react";
 
 import CtaBand from "@/components/site/CtaBand";
 import PageHero from "@/components/site/PageHero";
+import Rich from "@/components/site/Rich";
 import { buttonVariants } from "@/components/ui/button";
-import { contact } from "@/content/surfaces";
+import { getBanner, getPage, getSettings } from "@/lib/cms/data";
+import { telHref } from "@/lib/cms/phone";
 
-export const metadata: Metadata = {
-  title: "Porcelain Slab Distributor in Georgia",
-  description:
-    "Premium surface distributor in Atlanta, supplying FLORIM porcelain slabs to Georgia designers, fabricators, showrooms, builders and homeowners.",
-};
+export async function generateMetadata(): Promise<Metadata> {
+  const t = await getPage("about");
+  return { title: t.seo.title, description: t.seo.description };
+}
 
-const facts = [
-  { n: "63″ × 126″", l: "Full slab size (160 × 320 cm)" },
-  { n: "12 mm", l: "Thickness, mesh-backed" },
-  { n: "55 sq ft", l: "Usable surface per slab" },
-  { n: "28", l: "Designs in 34 product codes" },
-];
-
-export default function AboutPage() {
+export default async function AboutPage() {
+  const t = await getPage("about");
+  const { contact } = await getSettings();
   return (
     <>
       <PageHero
-        crumbs={[{ label: "About" }]}
-        eyebrow="Atelier Surfaces · Atlanta"
-        title={
-          <>
-            Exceptional surfaces. <em className="text-forest">Local support.</em>
-          </>
-        }
-        lead="Atelier Surfaces is a Georgia distributor of premium architectural surfaces. Today we supply Florim Stone large-format porcelain slabs, made in Italy, for kitchens, baths, fireplaces, walls, bars and more."
+        panels={await getBanner("/about")}
+        crumbs={[{ label: t.hero.crumb }]}
+        eyebrow={t.hero.eyebrow}
+        title={<Rich text={t.hero.title} />}
+        lead={t.hero.lead}
       />
 
       <section className="section-pad">
         <div className="mx-auto grid max-w-[1440px] gap-14 lg:grid-cols-2 lg:gap-24">
           <div>
-            <p className="eyebrow mb-4 text-sage">Our approach</p>
-            <h2 className="display-h2">A surface sets the character of a space.</h2>
+            <p className="eyebrow mb-4 text-sage">{t.approach.eyebrow}</p>
+            <h2 className="display-h2"><Rich text={t.approach.title} /></h2>
           </div>
           <div className="space-y-6 text-[17px] leading-[1.8] text-foreground/85">
-            <p>
-              We curate a focused range of Florim Stone designs, each with a real story behind it: a quarry, a valley, a
-              city. That makes selection easier for designers and more meaningful for homeowners.
-            </p>
-            <p>
-              For the trade we offer samples, project pricing and hands-on coordination, from first drawing to material
-              handoff. For homeowners we offer a slab yard where you can see the exact slab before it is cut.
-            </p>
-            <p>
-              Because the slabs are large, light and non-porous, they open up what a surface can do: fewer seams on an
-              island, a continuous feature wall, a fireplace in a single piece.
-            </p>
+            {t.approach.paragraphs.map((x, i) => (
+              <p key={i}>{x}</p>
+            ))}
           </div>
         </div>
       </section>
 
       <section className="section-pad border-t border-line">
         <div className="mx-auto max-w-[1440px]">
-          <p className="eyebrow mb-4 text-sage">Distribution in Georgia</p>
-          <h2 className="display-h2 mb-6 max-w-[22ch]">Supply, product knowledge and support, close to your project.</h2>
-          <p className="mb-12 max-w-[68ch] text-[17px] leading-[1.8] text-foreground/85">
-            Based in Atlanta, we supply architects and interior designers, countertop fabricators, kitchen and bath showrooms,
-            builders and developers, remodeling contractors and homeowners.
-          </p>
+          <p className="eyebrow mb-4 text-sage">{t.distribution.eyebrow}</p>
+          <h2 className="display-h2 mb-6 max-w-[22ch]"><Rich text={t.distribution.title} /></h2>
+          <p className="mb-12 max-w-[68ch] text-[17px] leading-[1.8] text-foreground/85">{t.distribution.intro}</p>
           <ul className="grid gap-px border border-line bg-line md:grid-cols-3">
-            {[
-              { t: "Local supply", c: "Samples, slab quotes and availability checks from an Atlanta team, with material handoff coordinated with you.", h: "/contact?topic=inventory", l: "Check availability" },
-              { t: "Product expertise", c: "Guidance on designs, finishes, specifications and applications, backed by the manufacturer's documentation.", h: "/resources", l: "Technical resources" },
-              { t: "Professional support", c: "Project consultation and coordination for the trade, from first drawing to material handoff.", h: "/trade", l: "For the trade" },
-            ].map((x) => (
-              <li key={x.t} className="flex flex-col items-start bg-off-white p-8">
-                <h3 className="font-serif text-[30px] leading-tight">{x.t}</h3>
-                <p className="mb-6 mt-4 text-[15px] leading-[1.75] text-foreground/85">{x.c}</p>
-                <Link href={x.h} className="text-link mt-auto text-ink">{x.l}</Link>
+            {t.distribution.items.map((x) => (
+              <li key={x.title} className="flex flex-col items-start bg-off-white p-8">
+                <h3 className="font-serif text-[30px] leading-tight">{x.title}</h3>
+                <p className="mb-6 mt-4 text-[15px] leading-[1.75] text-foreground/85">{x.copy}</p>
+                <Link href={x.href} className="text-link mt-auto text-ink">{x.link}</Link>
               </li>
             ))}
           </ul>
@@ -83,10 +60,10 @@ export default function AboutPage() {
 
       <section className="bg-forest-deep px-[var(--edge)] py-20 text-off-white">
         <dl className="mx-auto grid max-w-[1440px] gap-px bg-off-white/15 sm:grid-cols-2 lg:grid-cols-4">
-          {facts.map((f) => (
-            <div key={f.l} className="bg-forest-deep p-8">
-              <dt className="font-serif text-[clamp(36px,3.6vw,54px)] leading-none">{f.n}</dt>
-              <dd className="eyebrow mt-4 text-champagne">{f.l}</dd>
+          {t.facts.items.map((f) => (
+            <div key={f.label} className="bg-forest-deep p-8">
+              <dt className="font-serif text-[clamp(36px,3.6vw,54px)] leading-none">{f.value}</dt>
+              <dd className="eyebrow mt-4 text-champagne">{f.label}</dd>
             </div>
           ))}
         </dl>
@@ -95,25 +72,22 @@ export default function AboutPage() {
       <section className="section-pad bg-ivory">
         <div className="mx-auto grid max-w-[1440px] gap-12 lg:grid-cols-2 lg:gap-24">
           <div>
-            <p className="eyebrow mb-4 text-sage">Visit the slab yard</p>
-            <h2 className="display-h2">See the slab before it is cut.</h2>
+            <p className="eyebrow mb-4 text-sage">{t.visit.eyebrow}</p>
+            <h2 className="display-h2"><Rich text={t.visit.title} /></h2>
             <address className="mt-8 border-l border-champagne pl-6 text-[17px] not-italic leading-[1.8] text-ink">
               Atelier Surfaces
               <br />
               {contact.address}
               <br />
-              <a href={contact.phoneHref} className="hover:underline">{contact.phone}</a>
+              <a href={telHref(contact.phone)} className="hover:underline">{contact.phone}</a>
               <br />
               <a href={`mailto:${contact.email}`} className="hover:underline">{contact.email}</a>
             </address>
           </div>
           <div className="flex flex-col items-start gap-6">
-            <p className="max-w-[48ch] text-[17px] leading-[1.8] text-foreground/85">
-              Call ahead and we will have your shortlisted designs ready. Bring drawings, elevations or inspiration, and we
-              will help shape a precise specification.
-            </p>
-            <Link href="/contact?topic=visit" className={buttonVariants({ size: "lg" })}>
-              Plan a visit <ArrowRight />
+            <p className="max-w-[48ch] text-[17px] leading-[1.8] text-foreground/85">{t.visit.copy}</p>
+            <Link href={t.visit.button.href} className={buttonVariants({ size: "lg" })}>
+              {t.visit.button.label} <ArrowRight />
             </Link>
           </div>
         </div>

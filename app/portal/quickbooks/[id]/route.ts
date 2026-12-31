@@ -3,7 +3,7 @@ import { buildInvoice } from "@/lib/portal/quickbooks";
 
 export async function GET(_: Request, { params }: { params: Promise<{ id: string }> }) {
   if ((await currentUser())?.role !== "manager") return new Response("Not found", { status: 404 });
-  const invoice = buildInvoice(Number((await params).id) || 0);
+  const invoice = await buildInvoice(Number((await params).id) || 0);
   if (!invoice || invoice.problems.length) return new Response("Not found", { status: 404 });
   return new Response(invoice.csv, {
     headers: {

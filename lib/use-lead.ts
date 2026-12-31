@@ -2,7 +2,7 @@
 
 import * as React from "react";
 
-import { contact } from "@/content/surfaces";
+import { useSite } from "@/components/site/SiteData";
 import { track } from "@/lib/track";
 
 export type LeadStatus = "idle" | "sending" | "sent" | "email_app" | "error";
@@ -12,6 +12,7 @@ export type LeadStatus = "idle" | "sending" | "sent" | "email_app" | "error";
  * falls back to opening the visitor's email app with the message filled in.
  */
 export function useLead(leadType: string) {
+  const { contact } = useSite();
   const [status, setStatus] = React.useState<LeadStatus>("idle");
   const opened = React.useRef(0);
   React.useEffect(() => {

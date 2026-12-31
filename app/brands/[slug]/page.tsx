@@ -9,24 +9,24 @@ import PageHero from "@/components/site/PageHero";
 import SlabCard from "@/components/site/SlabCard";
 import SpecList from "@/components/site/SpecList";
 import { buttonVariants } from "@/components/ui/button";
-import { brands, getBrand } from "@/content/brands";
-import { products } from "@/content/catalog";
+import { getBanner, getBrand, getBrands, getProducts } from "@/lib/cms/data";
+import { slugParams } from "@/lib/cms/params";
 
 type Params = { params: Promise<{ slug: string }> };
 
-export function generateStaticParams() {
-  return brands.map((b) => ({ slug: b.slug }));
+export async function generateStaticParams() {
+  return slugParams((await getBrands()).map((b) => b.slug));
 }
 
 export async function generateMetadata({ params }: Params): Promise<Metadata> {
-  const b = getBrand((await params).slug);
+  const b = await getBrand((await params).slug);
   return b ? b.seo : {};
 }
 
 async function BrandContent({ params }: Params) {
-  const b = getBrand((await params).slug);
+  const b = await getBrand((await params).slug);
   if (!b) notFound();
-  const items = products.filter((p) => p.brand === b.name);
+  const items = (await getProducts()).filter((p) => p.brandSlug === b.slug);
 
   return (
     <>
@@ -35,6 +35,7 @@ async function BrandContent({ params }: Params) {
         eyebrow={`${b.material} · Made in ${b.madeIn}`}
         title={b.name}
         lead={b.summary}
+        panels={await getBanner(`/brands/${b.slug}`)}
       />
       <section className="section-pad">
         <div className="mx-auto grid max-w-[1440px] gap-12 lg:grid-cols-2 lg:gap-24">

@@ -6,11 +6,14 @@ import { all } from "@/lib/portal/db";
 import type { Order } from "@/lib/portal/orders";
 import { usd } from "@/lib/portal/tiers";
 
+// Signed-in screen: always rendered on request.
+export const instant = false;
+
 export default async function OrdersPage() {
   if (!portalEnabled) return <Unavailable />;
-  const user = await requireUser();
+  const user = await requireUser("customer", "warehouse", "manager");
   const mine = user.role === "customer";
-  const rows = all<Order & { company: string; name: string; total: number; slabs: number }>(
+  const rows = await all<Order & { company: string; name: string; total: number; slabs: number }>(
     `select o.*, u.company, u.name, sum(l.qty * l.unit_price) total, sum(l.qty) slabs from orders o
      join users u on u.id = o.user_id join order_lines l on l.order_id = o.id
      ${mine ? "where o.user_id = ?" : ""} group by o.id order by o.id desc`,

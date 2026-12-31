@@ -3,17 +3,22 @@ import Link from "next/link";
 import { importQbItems } from "@/app/portal/actions";
 import { field, Label, Shell, Table, Unavailable } from "@/app/portal/ui";
 import { Button } from "@/components/ui/button";
-import { priceItems } from "@/content/pricing";
 import { portalEnabled, requireUser } from "@/lib/portal/auth";
-import { articleName } from "@/lib/portal/catalog";
+import { articleNames } from "@/lib/portal/catalog";
+import { getPriceItems } from "@/lib/cms/data";
 import { all } from "@/lib/portal/db";
 import { buildInvoice } from "@/lib/portal/quickbooks";
+
+// Signed-in screen: always rendered on request.
+export const instant = false;
 
 export default async function QuickBooksPage() {
   if (!portalEnabled) return <Unavailable />;
   const user = await requireUser("manager");
-  const items = new Map(all<{ article: string; item: string }>("select * from qb_items").map((q) => [q.article, q.item]));
-  const orders = all<{ id: number; po: string }>("select id, po from orders where status != 'cancelled' order by id desc limit 50");
+  const [priceItems, articleName] = await Promise.all([getPriceItems(), articleNames()]);
+  const items = new Map((await all<{ article: string; item: string }>("select * from qb_items")).map((q) => [q.article, q.item]));
+  const orders = await all<{ id: number; po: string }>("select id, po from orders where status != 'cancelled' order by id desc limit 50");
+  const invoices = await Promise.all(orders.map((o) => buildInvoice(o.id)));
   return (
     <Shell title="QuickBooks" user={user}>
       <p className="mb-8 max-w-[75ch] border-l-2 border-champagne bg-ivory px-5 py-4 text-[15px] leading-[1.7]">
@@ -25,8 +30,8 @@ export default async function QuickBooksPage() {
         <p className="mb-10 text-sage">No orders yet.</p>
       ) : (
         <Table head={["Order", "PO", "Check", "File"]}>
-          {orders.map((o) => {
-            const inv = buildInvoice(o.id)!;
+          {orders.map((o, n) => {
+            const inv = invoices[n]!;
             return (
               <tr key={o.id}>
                 <td>WEB-{o.id}</td>

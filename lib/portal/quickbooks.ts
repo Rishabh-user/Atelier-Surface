@@ -2,7 +2,7 @@
  * QuickBooks dry run. Builds what would be sent for an order and reports
  * problems. Nothing here talks to QuickBooks.
  */
-import { articleName } from "@/lib/portal/catalog";
+import { articleNames } from "@/lib/portal/catalog";
 import { all, get } from "@/lib/portal/db";
 import type { Order } from "@/lib/portal/orders";
 
@@ -12,13 +12,14 @@ const cell = (v: string | number) => {
   return `"${(/^[=+\-@]/.test(s) ? `'${s}` : s).replace(/"/g, '""')}"`;
 };
 
-export function buildInvoice(orderId: number) {
-  const order = get<Order & { email: string; company: string; name: string }>(
+export async function buildInvoice(orderId: number) {
+  const articleName = await articleNames();
+  const order = await get<Order & { email: string; company: string; name: string }>(
     "select o.*, u.email, u.company, u.name from orders o join users u on u.id = o.user_id where o.id = ?",
     orderId,
   );
   if (!order) return null;
-  const lines = all<{ article: string; qty: number; unit_price: number; item: string | null }>(
+  const lines = await all<{ article: string; qty: number; unit_price: number; item: string | null }>(
     "select l.article, l.qty, l.unit_price, q.item from order_lines l left join qb_items q on q.article = l.article where l.order_id = ?",
     orderId,
   );

@@ -4,36 +4,40 @@ import { Suspense } from "react";
 import CollectionBrowser from "@/components/site/CollectionBrowser";
 import CtaBand from "@/components/site/CtaBand";
 import PageHero from "@/components/site/PageHero";
-import { designs, productCodeCount } from "@/content/designs";
+import Rich from "@/components/site/Rich";
+import { getBanner, getPage, getProducts } from "@/lib/cms/data";
 
-export const metadata: Metadata = {
-  title: "Large-Format Porcelain Panels Atlanta",
-  description:
-    "28 designs in 34 product codes: Florim Stone 12 mm porcelain slabs, 63″ × 126″, in marble, stone and solid-color looks. Glossy, Matte, Silk and Leather finishes.",
-};
+/** Fills {designs} and {codes} with the current counts. */
+async function counter() {
+  const products = await getProducts();
+  const codes = products.reduce((n, p) => n + p.codes.length, 0);
+  return (text: string) => text.replaceAll("{designs}", String(products.length)).replaceAll("{codes}", String(codes));
+}
 
-export default function CollectionPage() {
+export async function generateMetadata(): Promise<Metadata> {
+  const { seo } = await getPage("collection");
+  const count = await counter();
+  return { title: count(seo.title), description: count(seo.description) };
+}
+
+export default async function CollectionPage() {
+  const t = await getPage("collection");
+  const count = await counter();
   return (
     <>
       <PageHero
-        crumbs={[{ label: "Collection" }]}
-        eyebrow="The material library"
-        title={
-          <>
-            Find your <em className="text-forest">expression.</em>
-          </>
-        }
-        lead={`${designs.length} designs in ${productCodeCount} product codes. Marble-inspired movement, tactile stone effects and quiet solid colors, all in 160 × 320 cm, 12 mm porcelain.`}
+        panels={await getBanner("/collection")}
+        crumbs={[{ label: t.hero.crumb }]}
+        eyebrow={t.hero.eyebrow}
+        title={<Rich text={t.hero.title} />}
+        lead={count(t.hero.lead)}
       />
       <section className="section-pad">
         <div className="mx-auto max-w-[1440px]">
           <Suspense fallback={<div className="h-96" />}>
             <CollectionBrowser />
           </Suspense>
-          <p className="mt-14 text-[12px] text-sage">
-            Slab photography courtesy of Florim. Request physical samples for true color and finish. Availability changes:
-            contact us for current stock.
-          </p>
+          <p className="mt-14 text-[12px] text-sage">{count(t.note)}</p>
         </div>
       </section>
       <CtaBand />

@@ -1,4 +1,6 @@
-import { contact } from "@/content/surfaces";
+"use client";
+
+import { useSite } from "@/components/site/SiteData";
 import type { LeadStatus } from "@/lib/use-lead";
 
 /** Hidden honeypot field: people never see it, form-filling bots do. */
@@ -14,6 +16,7 @@ export function Honeypot() {
 }
 
 export function FormStatus({ status }: { status: LeadStatus }) {
+  const { contact } = useSite();
   const text = {
     idle: "",
     sending: "Sending…",

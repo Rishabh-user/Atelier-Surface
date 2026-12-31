@@ -1,10 +1,12 @@
 import type { Metadata } from "next";
 
 import LandingPage from "@/components/site/LandingPage";
-import { landing } from "@/content/landing";
+import { getLanding } from "@/lib/cms/data";
 
-export const metadata: Metadata = landing.visit.seo;
+export async function generateMetadata(): Promise<Metadata> {
+  return (await getLanding("visit")).seo;
+}
 
-export default function Page() {
-  return <LandingPage page={landing.visit} />;
+export default async function Page() {
+  return <LandingPage page={await getLanding("visit")} />;
 }

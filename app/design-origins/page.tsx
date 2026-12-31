@@ -4,42 +4,38 @@ import { ArrowRight } from "lucide-react";
 
 import CtaBand from "@/components/site/CtaBand";
 import PageHero from "@/components/site/PageHero";
+import Rich from "@/components/site/Rich";
 import SlabVisual from "@/components/site/SlabVisual";
-import { basisCopy, designs, parts, type BasisTag } from "@/content/designs";
+import { getBanner, getPage, getParts, getProducts } from "@/lib/cms/data";
 
-export const metadata: Metadata = {
-  title: "Design Origins",
-  description:
-    "Every Florim Stone slab has a birthplace. Explore the Italian marbles, Brazilian quartzites and Spanish, French and Turkish stones behind 28 designs.",
-};
+export async function generateMetadata(): Promise<Metadata> {
+  const t = await getPage("designOrigins");
+  return { title: t.seo.title, description: t.seo.description };
+}
 
-const tags: BasisTag[] = ["FLORIM-STATED", "NAMED COUNTERPART", "VISUAL COMPARISON", "DESIGN COLOR"];
-
-export default function DesignOriginsPage() {
+export default async function DesignOriginsPage() {
+  const [t, parts, designs] = await Promise.all([getPage("designOrigins"), getParts(), getProducts()]);
   return (
     <>
       <PageHero
-        crumbs={[{ label: "Design Origins" }]}
-        eyebrow="The story in the stone"
-        title={
-          <>
-            Every slab has <em className="text-forest">a birthplace.</em>
-          </>
-        }
-        lead="Each design is Florim's interpretation of a natural stone, a place or a design idea. Verona, the Apuan Alps, Matera, Agra: a place makes the slab memorable."
+        panels={await getBanner("/design-origins")}
+        crumbs={[{ label: t.hero.crumb }]}
+        eyebrow={t.hero.eyebrow}
+        title={<Rich text={t.hero.title} />}
+        lead={t.hero.lead}
       />
 
       {/* basis explainer */}
       <section className="section-pad bg-off-white">
         <div className="mx-auto max-w-[1440px]">
-          <p className="eyebrow mb-4 text-sage">How we describe each comparison</p>
-          <h2 className="display-h2 mb-12 max-w-[20ch]">Honest about where each design comes from.</h2>
+          <p className="eyebrow mb-4 text-sage">{t.basis.eyebrow}</p>
+          <h2 className="display-h2 mb-12 max-w-[20ch]"><Rich text={t.basis.title} /></h2>
           <ul className="grid gap-px border border-line bg-line sm:grid-cols-2 lg:grid-cols-4">
-            {tags.map((t) => (
-              <li key={t} className="bg-off-white p-8">
-                <p className="eyebrow text-forest">{t.toLowerCase().replace("-", " ")}</p>
-                <p className="mt-6 font-serif text-[28px] leading-tight text-ink">&ldquo;{basisCopy[t].say}&hellip;&rdquo;</p>
-                <p className="mt-4 text-[14px] leading-[1.7] text-foreground/80">{basisCopy[t].note}</p>
+            {t.basis.items.map((b) => (
+              <li key={b.label} className="bg-off-white p-8">
+                <p className="eyebrow text-forest">{b.label}</p>
+                <p className="mt-6 font-serif text-[28px] leading-tight text-ink">&ldquo;{b.say}&hellip;&rdquo;</p>
+                <p className="mt-4 text-[14px] leading-[1.7] text-foreground/80">{b.note}</p>
               </li>
             ))}
           </ul>
@@ -99,13 +95,10 @@ export default function DesignOriginsPage() {
 
       <section className="section-pad bg-off-white">
         <div className="mx-auto flex max-w-[1440px] flex-col items-start gap-6 lg:flex-row lg:items-center lg:justify-between">
-          <h2 className="font-serif text-[clamp(28px,3.2vw,44px)] leading-tight">Names that open conversations.</h2>
-          <p className="max-w-[52ch] text-[16px] leading-[1.75] text-foreground/85">
-            Fior di pesco means peach blossom. Arena means sand. Conchiglia means seashell. Marfil means ivory. Pernice
-            means partridge.
-          </p>
-          <Link href="/collection" className="text-link text-ink">
-            Browse the collection <ArrowRight className="size-4" />
+          <h2 className="font-serif text-[clamp(28px,3.2vw,44px)] leading-tight"><Rich text={t.closing.title} /></h2>
+          <p className="max-w-[52ch] text-[16px] leading-[1.75] text-foreground/85">{t.closing.copy}</p>
+          <Link href={t.closing.link.href} className="text-link text-ink">
+            {t.closing.link.label} <ArrowRight className="size-4" />
           </Link>
         </div>
       </section>

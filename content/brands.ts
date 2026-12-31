@@ -49,3 +49,6 @@ export const brands: Brand[] = [
 ];
 
 export const getBrand = (slug: string) => brands.find((b) => b.slug === slug);
+
+/** FLORIM has its own landing page; other brands use the brand template. */
+export const brandHref = (slug: string) => (slug === "florim" ? "/florim-slabs" : `/brands/${slug}`);

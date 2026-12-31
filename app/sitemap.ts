@@ -1,11 +1,7 @@
 import type { MetadataRoute } from "next";
 
-import { applicationPages } from "@/content/applications";
-import { articles } from "@/content/articles";
-import { brands } from "@/content/brands";
-import { designSets } from "@/content/sets";
-import { designs } from "@/content/designs";
 import { siteUrl } from "@/content/site";
+import { getApplications, getArticles, getBrands, getCustomPages, getProducts, getSets } from "@/lib/cms/data";
 
 const pages = [
   "",
@@ -28,16 +24,20 @@ const pages = [
   "/inspiration",
   "/blog",
   "/trade/apply",
+  "/florim-slabs",
+  "/porcelain-slabs",
 ];
 
-export default function sitemap(): MetadataRoute.Sitemap {
+export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
+  const [products, sets, brands, applications, articles, custom] = await Promise.all([getProducts(), getSets(), getBrands(), getApplications(), getArticles(), getCustomPages()]);
   return [
     ...pages,
-    ...designs.map((d) => `/collection/${d.slug}`),
-    ...designSets.map((s) => `/collections/${s.id}`),
-    ...brands.map((b) => `/brands/${b.slug}`),
-    ...applicationPages.map((a) => `/applications/${a.slug}`),
+    ...products.map((d) => `/collection/${d.slug}`),
+    ...sets.map((s) => `/collections/${s.id}`),
+    ...brands.filter((b) => b.slug !== "florim").map((b) => `/brands/${b.slug}`),
+    ...applications.map((a) => `/applications/${a.slug}`),
     ...articles.map((a) => `/blog/${a.slug}`),
+    ...custom.map((p) => `/${p.id}`),
   ].map((path) => ({
     url: `${siteUrl}${path}`,
   }));

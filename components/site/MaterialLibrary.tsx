@@ -7,7 +7,9 @@ import { ArrowUpRight } from "lucide-react";
 import Reveal from "@/components/site/Reveal";
 import SlabVisual from "@/components/site/SlabVisual";
 import { Badge } from "@/components/ui/badge";
-import { surfaces, type Finish, type Look } from "@/content/surfaces";
+import Rich from "@/components/site/Rich";
+import { useSite } from "@/components/site/SiteData";
+import type { Finish, Look } from "@/content/designs";
 import { cn } from "@/lib/utils";
 
 const finishes: ("All" | Finish)[] = ["All", "Glossy", "Matte", "Silk", "Leather"];
@@ -31,7 +33,13 @@ function Chip({ active, onClick, children }: { active: boolean; onClick: () => v
   );
 }
 
-export default function MaterialLibrary() {
+export default function MaterialLibrary({
+  text,
+}: {
+  text: { eyebrow: string; title: string; intro: string; note: string; link: string; featured: string[] };
+}) {
+  const { products } = useSite();
+  const surfaces = text.featured.flatMap((slug) => products.find((p) => p.slug === slug) ?? []).map((d) => ({ ...d, sku: d.codes[0]?.sku, finish: d.codes[0]?.finish }));
   const [finish, setFinish] = React.useState<"All" | Finish>("All");
   const [look, setLook] = React.useState<"All" | Look>("All");
 
@@ -44,15 +52,12 @@ export default function MaterialLibrary() {
       <div className="mx-auto max-w-[1440px]">
         <Reveal className="grid gap-8 lg:grid-cols-[1fr_auto] lg:items-end">
           <div>
-            <p className="eyebrow mb-5 text-sage">01 / The material library</p>
+            <p className="eyebrow mb-5 text-sage">{text.eyebrow}</p>
             <h2 className="display-h2 max-w-[18ch]">
-              Find your <em className="text-forest">expression.</em>
+              <Rich text={text.title} />
             </h2>
           </div>
-          <p className="max-w-[46ch] text-[16px] leading-[1.75] text-foreground/85">
-            28 designs in 34 product codes. Marble-inspired movement, tactile stone effects and
-            quiet solid colors, all in 160 × 320 cm, 12 mm porcelain. A selection is shown below.
-          </p>
+          <p className="max-w-[46ch] text-[16px] leading-[1.75] text-foreground/85">{text.intro}</p>
         </Reveal>
 
         <div className="mt-12 flex flex-col gap-4 border-y border-line py-5 md:flex-row md:items-center md:justify-between">
@@ -103,14 +108,11 @@ export default function MaterialLibrary() {
 
         <div className="mt-12">
           <Link href="/collection" className="text-link text-ink">
-            View all 28 designs <ArrowUpRight className="size-4" />
+            {text.link} <ArrowUpRight className="size-4" />
           </Link>
         </div>
 
-        <p className="mt-8 text-[12px] text-sage">
-          Swatches are illustrative. Photography of the full slabs will replace them. Request
-          physical samples for true color and finish.
-        </p>
+        <p className="mt-8 text-[12px] text-sage">{text.note}</p>
       </div>
     </section>
   );
